@@ -1,4 +1,4 @@
-/* ui.js — DOM wiring + game layer for the Significance Test Calculator
+/* ui.js — DOM wiring for the Significance Test Calculator (the chart and verdict live in viz.js)
  * Uses SigStats from stats.js (unchanged). Classic script, no modules.
  * Author: Shyamkiran Kotnana · MIT
  *
@@ -84,6 +84,7 @@
       emptyResults();
       stampClear();
       setMeter(null, false);
+      if (window.SigViz) window.SigViz.clear();
       return;
     }
     err.textContent = "";
@@ -113,6 +114,7 @@
     state._lastSummary = propSummary(inp, res, confLabel);
 
     state._lastResult = { kind: "prop", p: res.pValue, sig: res.significant, diff: res.diff, conf: confLabel };
+    if (window.SigViz) window.SigViz.prop(inp, res, state.confidence);
     setMeter(res.pValue, res.significant);
     showStamp(res.significant);
     tickNumbers(".result-grid dd");
@@ -157,6 +159,7 @@
       emptyResults();
       stampClear();
       setMeter(null, false);
+      if (window.SigViz) window.SigViz.clear();
       return;
     }
     err.textContent = "";
@@ -189,6 +192,7 @@
       "Result: " + (res.significant ? "Significant" : "Not significant") + " at " + confLabel;
 
     state._lastResult = { kind: "mean", p: res.pValue, sig: res.significant, diff: res.diff, conf: confLabel };
+    if (window.SigViz) window.SigViz.mean(inp, res, state.confidence);
     setMeter(res.pValue, res.significant);
     showStamp(res.significant);
     tickNumbers(".result-grid dd");
@@ -270,6 +274,7 @@
       emptyResults();
       stampClear();
       setMeter(null, false);
+      if (window.SigViz) window.SigViz.clear();
       return;
     }
     err.textContent = "";
@@ -341,6 +346,7 @@
       if (p.sig95) anySig = true;
     });
     state._lastResult = { kind: "cross", p: minP, sig: anySig, conf: Math.round(state.confidence * 100) + "%" };
+    if (window.SigViz) window.SigViz.cross(inp, out);
     setMeter(minP, anySig);
     showStamp(anySig);
     // sticker pop for letters
@@ -357,6 +363,7 @@
 
   // ---------- Meter ----------
   function setMeter(p, isSig) {
+    if (!$("meter-fill")) return;
     var fill = $("meter-fill");
     var marker = $("meter-marker");
     var label = $("meter-value");
@@ -381,11 +388,13 @@
 
   // ---------- Stamp ----------
   function stampClear() {
+    if (!$("stamp")) return;
     var st = $("stamp");
     st.className = "stamp";
     st.textContent = "";
   }
   function showStamp(isSig) {
+    if (!$("stamp")) return;
     var st = $("stamp");
     st.textContent = isSig ? "SIGNIFICANT!" : "NOT SIGNIFICANT";
     st.className = "stamp " + (isSig ? "sig" : "nsig");
@@ -412,6 +421,7 @@
 
   // ---------- Sticker pop for cross letters ----------
   function popStickers() {
+    return; // serious tool: no sticker pops
     if (reduced || !hasAnime()) return;
     var els = document.querySelectorAll(".sig-letters-up, .sig-letters-lo");
     if (!els.length) return;
@@ -456,6 +466,7 @@
 
   // ---------- Confetti ----------
   function confettiBurst() {
+    return; // serious tool: no confetti
     if (reduced) return;
     var canvas = $("confetti");
     if (!canvas) return;
@@ -677,8 +688,8 @@
     var mbtn = $("mobile-bar-toggle");
     if (mbtn) {
       mbtn.addEventListener("click", function () {
-        var r = $("results");
-        if (r) r.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        var r = $("board") || $("results");
+        if (r) r.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       });
     }
   }
@@ -725,17 +736,10 @@
       }
       if (hasGsap() && window.ScrollTrigger) {
         window.gsap.registerPlugin(window.ScrollTrigger);
-        // Parallax decorative layers
-        window.gsap.to(".sun", { y: -40, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
-        window.gsap.to(".palm-l", { y: -20, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
-        window.gsap.to(".palm-r", { y: -30, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
-        window.gsap.to(".cloud-1", { x: 60, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
-        window.gsap.to(".cloud-2", { x: -80, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
-
         // Section reveals
-        window.gsap.utils.toArray(".card").forEach(function (card) {
+        window.gsap.utils.toArray(".reveal").forEach(function (card) {
           window.gsap.from(card, {
-            y: 40,
+            y: 24,
             opacity: 0,
             duration: 0.7,
             ease: "power2.out",
@@ -743,23 +747,9 @@
           });
         });
 
-        // Pinned storytelling: keep the first .prose section pinned briefly
-        var firstProse = document.querySelector(".prose");
-        if (firstProse) {
-          window.gsap.to(firstProse, {
-            backgroundColor: "#FFF3DC",
-            scrollTrigger: { trigger: firstProse, start: "top 20%", end: "+=300", pin: false, scrub: true },
-          });
-        }
       }
 
       if (hasAnime()) {
-        // Hero sticker reveal
-        window.anime({
-          targets: ".eyebrow.sticker",
-          scale: [0.6, 1], rotate: [-10, -3], opacity: [0, 1],
-          duration: 700, easing: "easeOutBack",
-        });
         window.anime({
           targets: ".display",
           translateY: [20, 0], opacity: [0, 1],
