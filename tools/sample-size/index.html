@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Size & Margin of Error Calculator with Quota Planner (Free) | Shyam Kotnana</title>
+  <meta name="description" content="Free sample size, margin of error and quota planner. Design effect, finite population, Kish weights, interlocked quotas and CSV export." />
+  <link rel="canonical" href="https://shyamkotnana.com/tools/sample-size/" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sample Size, Margin of Error & Quota Planner" />
+  <meta property="og:description" content="Free calculator for researchers: sample size, margin of error, design effect, finite population correction, quotas and Kish weights." />
+  <meta property="og:url" content="https://shyamkotnana.com/tools/sample-size/" />
+  <meta property="og:site_name" content="Shyam Kotnana" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sample Size, Margin of Error & Quota Planner" />
+  <meta name="twitter:description" content="Free calculator for researchers: sample size, margin of error, quotas and Kish weights." />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sample Size, Margin of Error & Quota Planner",
+    "url": "https://shyamkotnana.com/tools/sample-size/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Shyamkiran Kotnana", "url": "https://shyamkotnana.com/" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does the calculator keep showing 385?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 95% confidence, ±5 percentage points of margin of error and p = 50% (the most cautious proportion), the standard formula gives about 384.15, which rounds up to 385. Change the confidence, margin of error, p or add a population size and it will update."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does population size really matter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only for small populations. For a very large population the sample size depends on confidence, p and margin of error, not on how many people exist. The finite population correction trims the required sample when you survey a sizeable share of a small universe, for example an office of 1,000 people."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What design effect should I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you plan to weight the data or use clustered sampling, start with 1.2 to 1.5. Cluster surveys with intra-cluster correlation can push the design effect to 2 or more. Use 1.0 only for a simple random sample with no weighting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the minimum base per subgroup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A common rule of thumb in market research is a minimum readable base of 50 to 75 per subgroup, and 100 or more if you want to report percentages with reasonable confidence. The planner flags cells below 50 as too small to read."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I compute margin of error for a subgroup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the subgroup's own sample size in the margin of error formula. A city with 250 respondents at 95% confidence and p = 50% has a margin of error of about ±6.2 percentage points, which is much wider than the full sample."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I plan for online panel incidence?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your expected incidence or response rate in the sample size tab. The tool then shows how many invites or contacts you need to reach the required number of completes, for example 2,000 invites at a 20% incidence for 400 completes."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" aria-label="Shyam Kotnana home">Shyam Kotnana</a>
+      <a href="/tools/">Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Sample Size, Margin of Error &amp; Quota Planner</h1>
+    <p class="lede">Plan your survey. Work out how many completes you need, how precise the result will be, and how to split a sample across subgroups — with design effect, finite population correction and Kish weights built in.</p>
+
+    <section class="card" aria-label="Calculator">
+      <div class="tabs" role="tablist" aria-label="Choose a calculator">
+        <button class="tab" role="tab" id="tab-sample" aria-selected="true" aria-controls="panel-sample" data-testid="tab-sample">Sample size</button>
+        <button class="tab" role="tab" id="tab-moe" aria-selected="false" aria-controls="panel-moe" data-testid="tab-moe">Margin of error</button>
+        <button class="tab" role="tab" id="tab-quota" aria-selected="false" aria-controls="panel-quota" data-testid="tab-quota">Quota planner</button>
+      </div>
+
+      <!-- SAMPLE SIZE PANEL -->
+      <div id="panel-sample" class="tabpanel active" role="tabpanel" aria-labelledby="tab-sample">
+        <div class="grid cols-2" style="margin-top:14px">
+          <div class="field">
+            <label for="ss-conf">Confidence level</label>
+            <select id="ss-conf" data-testid="ss-conf">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+            <div class="hint">z = 1.6449, 1.9600 or 2.5758.</div>
+          </div>
+          <div class="field">
+            <label for="ss-moe">Margin of error (± percentage points)</label>
+            <input id="ss-moe" type="number" inputmode="decimal" step="0.1" min="0.1" max="50" value="5" data-testid="ss-moe" />
+            <div class="hint">How close to the real value you want to be.</div>
+          </div>
+          <div class="field">
+            <label for="ss-p">Expected proportion p (%)</label>
+            <input id="ss-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="ss-p" />
+            <div class="hint">50% is the most cautious choice.</div>
+          </div>
+          <div class="field">
+            <label for="ss-N">Population size (optional)</label>
+            <input id="ss-N" type="text" inputmode="decimal" placeholder="e.g. 10000 — leave blank for very large" data-testid="ss-N" />
+            <div class="hint">Use a number only when you survey a sizeable share of a small universe.</div>
+          </div>
+          <div class="field">
+            <label for="ss-deff">Design effect</label>
+            <input id="ss-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="ss-deff" />
+            <div class="hint">1.0 for simple random. 1.2–1.5 if weighting. 2+ for clustered.</div>
+          </div>
+          <div class="field">
+            <label for="ss-inc">Expected response or incidence rate (%, optional)</label>
+            <input id="ss-inc" type="number" inputmode="decimal" step="1" min="0.1" max="100" placeholder="e.g. 20" data-testid="ss-inc" />
+            <div class="hint">Used to estimate contacts or invites needed.</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn subtle" type="button" id="ss-copy" data-testid="ss-copy">Copy result</button>
+          <button class="btn subtle" type="button" id="ss-share" data-testid="ss-share">Share link</button>
+          <button class="btn subtle" type="button" id="ss-reset" data-testid="ss-reset">Reset</button>
+        </div>
+
+        <div id="ss-result" class="result" aria-live="polite" data-testid="ss-result"></div>
+
+        <div class="table-wrap">
+          <table class="data" id="ss-table" aria-label="Required n by margin of error">
+            <thead><tr><th>Margin of error (±%)</th><th>Required n</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MOE PANEL -->
+      <div id="panel-moe" class="tabpanel" role="tabpanel" aria-labelledby="tab-moe">
+        <div class="grid cols-2" style="margin-top:14px">
+          <div class="field">
+            <label for="moe-n">Completed sample n</label>
+            <input id="moe-n" type="number" inputmode="decimal" step="1" min="2" value="400" data-testid="moe-n" />
+          </div>
+          <div class="field">
+            <label for="moe-conf">Confidence level</label>
+            <select id="moe-conf" data-testid="moe-conf">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="moe-p">Expected proportion p (%)</label>
+            <input id="moe-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="moe-p" />
+          </div>
+          <div class="field">
+            <label for="moe-N">Population size (optional)</label>
+            <input id="moe-N" type="text" inputmode="decimal" placeholder="leave blank for very large" data-testid="moe-N" />
+          </div>
+          <div class="field">
+            <label for="moe-deff">Design effect</label>
+            <input id="moe-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="moe-deff" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn subtle" type="button" id="moe-copy" data-testid="moe-copy">Copy result</button>
+          <button class="btn subtle" type="button" id="moe-share" data-testid="moe-share">Share link</button>
+          <button class="btn subtle" type="button" id="moe-reset" data-testid="moe-reset">Reset</button>
+        </div>
+
+        <div id="moe-result" class="result" aria-live="polite" data-testid="moe-result"></div>
+      </div>
+
+      <!-- QUOTA PLANNER PANEL -->
+      <div id="panel-quota" class="tabpanel" role="tabpanel" aria-labelledby="tab-quota">
+        <div class="grid cols-2" style="margin-top:14px">
+          <div class="field">
+            <label for="q-total">Total sample size</label>
+            <input id="q-total" type="number" inputmode="decimal" step="1" min="1" value="1000" data-testid="q-total" />
+          </div>
+          <div class="field">
+            <label for="q-method">Allocation method</label>
+            <select id="q-method" data-testid="q-method">
+              <option value="proportional" selected>Proportional to population</option>
+              <option value="equal">Equal per cell</option>
+              <option value="min-base">Proportional with a minimum per cell</option>
+            </select>
+          </div>
+          <div class="field" id="q-minbase-field">
+            <label for="q-minbase">Minimum per cell</label>
+            <input id="q-minbase" type="number" inputmode="decimal" step="1" min="0" value="100" data-testid="q-minbase" />
+            <div class="hint">Used only for "Proportional with a minimum per cell".</div>
+          </div>
+          <div class="field">
+            <label for="q-conf">Confidence for cell MOE</label>
+            <select id="q-conf" data-testid="q-conf">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px">Cells (label + population share %)</h3>
+        <div id="q-cells" class="rowlist" data-testid="q-cells"></div>
+        <div class="btn-row">
+          <button class="btn subtle" type="button" id="q-add" data-testid="q-add">+ Add cell</button>
+          <button class="btn subtle" type="button" id="q-normalise" data-testid="q-normalise">Normalise shares to 100%</button>
+        </div>
+        <div id="q-share-alert"></div>
+
+        <div class="check-row">
+          <input id="q-interlock" type="checkbox" data-testid="q-interlock" />
+          <label for="q-interlock">Interlock with a second variable (e.g. city × NCCS)</label>
+        </div>
+        <div id="q-cols-wrap" hidden>
+          <h3>Second variable cells (label + share %)</h3>
+          <div id="q-cols" class="rowlist" data-testid="q-cols"></div>
+          <div class="btn-row">
+            <button class="btn subtle" type="button" id="q-col-add" data-testid="q-col-add">+ Add column</button>
+            <button class="btn subtle" type="button" id="q-col-normalise" data-testid="q-col-normalise">Normalise to 100%</button>
+          </div>
+          <div id="q-col-share-alert"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn subtle" type="button" id="q-copy" data-testid="q-copy">Copy result</button>
+          <button class="btn subtle" type="button" id="q-share" data-testid="q-share">Share link</button>
+          <button class="btn primary" type="button" id="q-csv" data-testid="q-csv">Download CSV</button>
+          <button class="btn subtle" type="button" id="q-reset" data-testid="q-reset">Reset</button>
+        </div>
+
+        <div id="q-result" class="result" aria-live="polite" data-testid="q-result"></div>
+        <div class="table-wrap">
+          <table class="data" id="q-table" aria-label="Quota plan">
+            <thead>
+              <tr>
+                <th>Cell</th>
+                <th>Population share</th>
+                <th>Planned n</th>
+                <th>Sample share</th>
+                <th>MOE (±%)</th>
+                <th>Weight</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="table-wrap" id="q-grid-wrap" hidden>
+          <h3>Interlocked grid (rows × columns)</h3>
+          <table class="data" id="q-grid" aria-label="Interlocked quotas">
+            <thead><tr><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Self-test region (hidden unless ?selftest=1) -->
+    <section id="selftest-wrap" hidden aria-label="Self-test results">
+      <div class="card">
+        <h2>Self-test</h2>
+        <div id="selftest" class="selftest" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <article class="prose">
+      <section>
+        <h2>How to use it</h2>
+        <p>Open the tab you need. In <strong>Sample size</strong>, enter your confidence level, the margin of error you are willing to live with, the proportion you expect (50% if you have no idea), and optionally the population size, design effect and expected response or incidence. The tool tells you how many completes you need and how many invites or contacts that works out to.</p>
+        <p>In <strong>Margin of error</strong>, enter the number of completes you have (or plan to have) and see how precise the headline result will be. This is the number to quote when a journalist, a client or a dissertation examiner asks "how accurate is that figure?".</p>
+        <p>In <strong>Quota planner</strong>, enter your total sample, add one row per cell (city, age group, NCCS, whatever matters), and the tool splits the sample across cells, flags cells that are too small to read, calculates the weight you would need to restore population share and shows you the overall effective sample size and design effect from weighting.</p>
+      </section>
+
+      <section>
+        <h2>How it's calculated</h2>
+        <p>For a proportion, the sample size for a simple random sample is:</p>
+        <p><code>n₀ = z² × p × (1 − p) / e²</code></p>
+        <p>where <code>z</code> is the critical value for your confidence (1.6449 at 90%, 1.9600 at 95%, 2.5758 at 99%), <code>p</code> is the expected proportion as a decimal and <code>e</code> is the margin of error as a decimal. At 95%, ±5 percentage points and p = 0.5, that gives n₀ ≈ 384.15, which rounds up to 385.</p>
+        <p>Multiply by the design effect to adjust for weighting or clustering: <code>n_eff = n₀ × DEFF</code>. Then apply the <strong>finite population correction</strong> when the universe is small:</p>
+        <p><code>n = n_eff / (1 + (n_eff − 1) / N)</code></p>
+        <p>Round up at the end. For a known response or incidence rate <em>r</em>, the number of invites or contacts you need is <code>⌈n / r⌉</code>.</p>
+        <p>The margin of error for an observed proportion is:</p>
+        <p><code>MOE = z × √(DEFF × p × (1 − p) / n)</code></p>
+        <p>multiplied by <code>√((N − n) / (N − 1))</code> when the population is finite. By convention it is reported in percentage points: a result of 40% with a ±3 point MOE means the true value is somewhere between roughly 37% and 43%.</p>
+      </section>
+
+      <section>
+        <h2>Worked example</h2>
+        <p>Suppose you want to run a national survey in India at 95% confidence with a ±5 point margin of error. You have no prior information so you set p = 50%. The calculator returns 385 completes, which is the number most people quote. If you plan to compare four cities equally — Mumbai, Delhi NCR, Bengaluru and Chennai — 385 is not enough: each city would have about 96 completes and a margin of error of around ±10 points, which is far too wide to tell cities apart.</p>
+        <p>Boosting to 1,000 completes split evenly across those four cities gives 250 per city. The MOE tab then reports roughly ±6.2 points per city at 95% confidence — still wide, but usable. If you then weight the cities back to their real population shares (say 40/30/20/10), the <strong>Kish</strong> formula shows the effective sample drops to about 833 and your overall design effect becomes 1.20 — the price you pay for an even sample is a modest loss of precision.</p>
+      </section>
+
+      <section>
+        <h2>Planning quotas for subgroups</h2>
+        <p>When you report numbers by subgroup — city, age, NCCS, gender, category of user — every subgroup needs its own readable base. A common rule of thumb in market research is a <strong>minimum of 50 to 75 completes</strong> per subgroup for exploratory reads and <strong>100 or more</strong> when you want to quote percentages with reasonable confidence. The planner flags cells below 50 as too small to read.</p>
+        <p>Use the "Proportional with a minimum per cell" method when real population shares would leave some cells too thin. The tool reserves the minimum for each cell first and distributes only the remainder proportionally. The largest-remainder rounding rule is used throughout so cells always sum back to your total.</p>
+      </section>
+
+      <section>
+        <h2>Weighting and effective sample size</h2>
+        <p>If your sample and population shares do not match, you weight the data. The weight for each cell is <code>population share / sample share</code>. Weights at or near 1 cost you nothing. Very large or very small weights are expensive because they cut the effective sample size.</p>
+        <p>The standard measure is the <strong>Kish effective sample size</strong>:</p>
+        <p><code>n_effective = (Σ nᵢ wᵢ)² / Σ (nᵢ wᵢ²)</code></p>
+        <p>and the resulting design effect is <code>n / n_effective</code>. In the four-city example with 250 per city and population shares 40/30/20/10, the weights are 1.6, 1.2, 0.8 and 0.4, n_effective is 833.3 and the design effect is 1.20. The quota planner shows all of this live as you edit shares.</p>
+      </section>
+
+      <section>
+        <h2>Frequently asked questions</h2>
+        <details><summary>Why does the calculator keep showing 385?</summary><p>At 95% confidence, ±5 percentage points and p = 50% (the most cautious choice), the standard formula gives about 384.15, which rounds up to 385. Change the confidence, margin of error, p or add a population size and it will update.</p></details>
+        <details><summary>Does population size really matter?</summary><p>Only for small populations. For a very large universe the sample size depends on confidence, p and margin of error, not on how many people exist. The finite population correction trims the required sample when you survey a sizeable share of a small universe, for example an office of 1,000 people.</p></details>
+        <details><summary>What design effect should I use?</summary><p>If you plan to weight the data or use clustered sampling, start with 1.2 to 1.5. Cluster surveys with intra-cluster correlation can push the design effect to 2 or more. Use 1.0 only for a simple random sample with no weighting.</p></details>
+        <details><summary>What is the minimum base per subgroup?</summary><p>A common rule of thumb is a minimum readable base of 50 to 75 per subgroup, and 100 or more if you want to report percentages with reasonable confidence. The planner flags cells below 50 as too small to read.</p></details>
+        <details><summary>How do I compute margin of error for a subgroup?</summary><p>Use the subgroup's own sample size in the margin of error formula. A city with 250 respondents at 95% confidence and p = 50% has a margin of error of about ±6.2 percentage points, which is much wider than the full sample.</p></details>
+        <details><summary>How do I plan for online panel incidence?</summary><p>Enter your expected incidence or response rate in the sample size tab. The tool then shows how many invites or contacts you need to reach the required number of completes, for example 2,000 invites at a 20% incidence for 400 completes.</p></details>
+      </section>
+
+      <section class="more-tools">
+        <h2>More free tools</h2>
+        <ul>
+          <li><a href="/tools/sig-test/">Significance Test Calculator</a></li>
+          <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
+          <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
+          <li><a href="/tools/income-tax-calculator/">Income Tax Calculator: Old vs New Regime</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Shyamkiran Kotnana · Free and open source (MIT)</span>
+      <span><a href="/">Home</a> · <a href="/tools/">Tools</a></span>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
