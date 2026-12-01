@@ -1,0 +1,992 @@
+{
+ "meta": {
+  "title": "Ritu & crop calendar data",
+  "updated": "2026-12-01",
+  "sources": [
+   {
+    "what": "Telugu month start/end dates (Parabhava 2026-27, Plavanga 2027-28)",
+    "url": "https://dekhopanchang.com/en/calendar/regional/telugu"
+   },
+   {
+    "what": "Ugadi 2027 = 7 April 2027",
+    "url": "https://www.drikpanchang.com/telugu/festivals/ugadi/ugadi-newyear-date.html"
+   },
+   {
+    "what": "Normal monsoon onset (1961-2019) and withdrawal (1971-2019) dates, IMD 2020",
+    "url": "https://mausam.imd.gov.in/backend/assets/press_release_pdf/IMD_Press_release_new_onset_and_withdrawal_dates%28Final%29.pdf"
+   },
+   {
+    "what": "Cropping seasons (kharif, rabi, zaid)",
+    "url": "https://drishtiias.com/paper3/cropping-patterns-and-major-crops-of-india-part-one"
+   },
+   {
+    "what": "Tamil Nadu Cauvery delta rice seasons",
+    "url": "https://pyaaragaon.in/blog/kharif-rabi-zaid-crop-seasons"
+   },
+   {
+    "what": "India state boundaries (official outline), DataMeet maps, MIT",
+    "url": "https://github.com/datameet/maps"
+   }
+  ],
+  "note": "Crop windows are typical ranges. Exact dates vary by district, variety, irrigation and each year's rainfall."
+ },
+ "ritus": [
+  {
+   "id": "vasanta",
+   "en": "Vasanta",
+   "te": "వసంత ఋతువు",
+   "hi": "वसंत ऋतु",
+   "kn": "ವಸಂತ ಋತು",
+   "english": "Spring",
+   "months_te": [
+    "చైత్రం",
+    "వైశాఖం"
+   ],
+   "months_en": [
+    "Chaitra",
+    "Vaishakha"
+   ],
+   "sky": "Warm days, mango and neem in bloom",
+   "farm": "North India harvests wheat and mustard; summer (zaid) vegetables and pulses go in where water is available.",
+   "festivals": [
+    "Ugadi",
+    "Sri Rama Navami"
+   ],
+   "colour": "#00C9A7"
+  },
+  {
+   "id": "grishma",
+   "en": "Grishma",
+   "te": "గ్రీష్మ ఋతువు",
+   "hi": "ग्रीष्म ऋतु",
+   "kn": "ಗ್ರೀಷ್ಮ ಋತು",
+   "english": "Summer",
+   "months_te": [
+    "జ్యేష్ఠం",
+    "ఆషాఢం"
+   ],
+   "months_en": [
+    "Jyeshtha",
+    "Ashadha"
+   ],
+   "sky": "Peak heat, then the southwest monsoon arrives (Kerala 1 June, Hyderabad 8 June, Mumbai 11 June)",
+   "farm": "Fields are ploughed; kharif nurseries and sowing start as the first monsoon rains land.",
+   "festivals": [
+    "Bonalu (Ashadha, Telangana)"
+   ],
+   "colour": "#FF7A1A"
+  },
+  {
+   "id": "varsha",
+   "en": "Varsha",
+   "te": "వర్ష ఋతువు",
+   "hi": "वर्षा ऋतु",
+   "kn": "ವರ್ಷ ಋತು",
+   "english": "Monsoon",
+   "months_te": [
+    "శ్రావణం",
+    "భాద్రపదం"
+   ],
+   "months_en": [
+    "Shravana",
+    "Bhadrapada"
+   ],
+   "sky": "Steady monsoon rain across most of India",
+   "farm": "Kharif paddy is transplanted; cotton, soybean, maize, pulses and groundnut grow with the rains.",
+   "festivals": [
+    "Varalakshmi Vratam",
+    "Vinayaka Chavithi"
+   ],
+   "colour": "#3FA9F5"
+  },
+  {
+   "id": "sharad",
+   "en": "Sharad",
+   "te": "శరదృతువు",
+   "hi": "शरद ऋतु",
+   "kn": "ಶರದ್ ಋತು",
+   "english": "Autumn",
+   "months_te": [
+    "ఆశ్వయుజం",
+    "కార్తీకం"
+   ],
+   "months_en": [
+    "Ashvayuja",
+    "Kartika"
+   ],
+   "sky": "Clear skies as the southwest monsoon withdraws (Hyderabad about 14 October); northeast monsoon rains reach Tamil Nadu and south coastal Andhra",
+   "farm": "Kharif harvest begins; rabi sowing of wheat, gram and mustard starts as soils cool.",
+   "festivals": [
+    "Bathukamma",
+    "Dasara",
+    "Deepavali",
+    "Karthika Pournami"
+   ],
+   "colour": "#FFC93C"
+  },
+  {
+   "id": "hemanta",
+   "en": "Hemanta",
+   "te": "హేమంత ఋతువు",
+   "hi": "हेमंत ऋतु",
+   "kn": "ಹೇಮಂತ ಋತು",
+   "english": "Early winter",
+   "months_te": [
+    "మార్గశిరం",
+    "పుష్యం"
+   ],
+   "months_en": [
+    "Margashira",
+    "Pushya"
+   ],
+   "sky": "Cool mornings and dew",
+   "farm": "Rabi crops grow; paddy harvest wraps up and is celebrated at Sankranti.",
+   "festivals": [
+    "Sankranti",
+    "Bhogi"
+   ],
+   "colour": "#FF3D81"
+  },
+  {
+   "id": "shishira",
+   "en": "Shishira",
+   "te": "శిశిర ఋతువు",
+   "hi": "शिशिर ऋतु",
+   "kn": "ಶಿಶಿರ ಋತು",
+   "english": "Late winter",
+   "months_te": [
+    "మాఘం",
+    "ఫాల్గుణం"
+   ],
+   "months_en": [
+    "Magha",
+    "Phalguna"
+   ],
+   "sky": "Dry, cold nights; trees shed leaves",
+   "farm": "Rabi crops ripen; harvest of gram and early wheat begins by March.",
+   "festivals": [
+    "Maha Shivaratri",
+    "Holi"
+   ],
+   "colour": "#5B2A86"
+  }
+ ],
+ "years": [
+  {
+   "en": "Parabhava",
+   "te": "పరాభవ",
+   "start": "2026-03-19",
+   "end": "2027-04-06",
+   "note": "This year has an extra (adhika) Jyeshtha month, so Grishma runs three lunar months.",
+   "months": [
+    {
+     "en": "Chaitra",
+     "te": "చైత్రం",
+     "start": "2026-03-19",
+     "end": "2026-04-17",
+     "ritu": "vasanta"
+    },
+    {
+     "en": "Vaishakha",
+     "te": "వైశాఖం",
+     "start": "2026-04-18",
+     "end": "2026-05-16",
+     "ritu": "vasanta"
+    },
+    {
+     "en": "Adhika Jyeshtha",
+     "te": "అధిక జ్యేష్ఠం",
+     "start": "2026-05-17",
+     "end": "2026-06-14",
+     "ritu": "grishma"
+    },
+    {
+     "en": "Jyeshtha",
+     "te": "జ్యేష్ఠం",
+     "start": "2026-06-15",
+     "end": "2026-07-14",
+     "ritu": "grishma"
+    },
+    {
+     "en": "Ashadha",
+     "te": "ఆషాఢం",
+     "start": "2026-07-15",
+     "end": "2026-08-12",
+     "ritu": "grishma"
+    },
+    {
+     "en": "Shravana",
+     "te": "శ్రావణం",
+     "start": "2026-08-13",
+     "end": "2026-09-11",
+     "ritu": "varsha"
+    },
+    {
+     "en": "Bhadrapada",
+     "te": "భాద్రపదం",
+     "start": "2026-09-12",
+     "end": "2026-10-10",
+     "ritu": "varsha"
+    },
+    {
+     "en": "Ashvayuja",
+     "te": "ఆశ్వయుజం",
+     "start": "2026-10-11",
+     "end": "2026-11-09",
+     "ritu": "sharad"
+    },
+    {
+     "en": "Kartika",
+     "te": "కార్తీకం",
+     "start": "2026-11-10",
+     "end": "2026-12-08",
+     "ritu": "sharad"
+    },
+    {
+     "en": "Margashira",
+     "te": "మార్గశిరం",
+     "start": "2026-12-09",
+     "end": "2027-01-07",
+     "ritu": "hemanta"
+    },
+    {
+     "en": "Pushya",
+     "te": "పుష్యం",
+     "start": "2027-01-08",
+     "end": "2027-02-06",
+     "ritu": "hemanta"
+    },
+    {
+     "en": "Magha",
+     "te": "మాఘం",
+     "start": "2027-02-07",
+     "end": "2027-03-08",
+     "ritu": "shishira"
+    },
+    {
+     "en": "Phalguna",
+     "te": "ఫాల్గుణం",
+     "start": "2027-03-09",
+     "end": "2027-04-06",
+     "ritu": "shishira"
+    }
+   ]
+  },
+  {
+   "en": "Plavanga",
+   "te": "ప్లవంగ",
+   "start": "2027-04-07",
+   "end": "2028-03-26",
+   "note": "Ugadi falls on 7 April 2027.",
+   "months": [
+    {
+     "en": "Chaitra",
+     "te": "చైత్రం",
+     "start": "2027-04-07",
+     "end": "2027-05-06",
+     "ritu": "vasanta"
+    },
+    {
+     "en": "Vaishakha",
+     "te": "వైశాఖం",
+     "start": "2027-05-07",
+     "end": "2027-06-04",
+     "ritu": "vasanta"
+    },
+    {
+     "en": "Jyeshtha",
+     "te": "జ్యేష్ఠం",
+     "start": "2027-06-05",
+     "end": "2027-07-03",
+     "ritu": "grishma"
+    },
+    {
+     "en": "Ashadha",
+     "te": "ఆషాఢం",
+     "start": "2027-07-04",
+     "end": "2027-08-02",
+     "ritu": "grishma"
+    },
+    {
+     "en": "Shravana",
+     "te": "శ్రావణం",
+     "start": "2027-08-03",
+     "end": "2027-08-31",
+     "ritu": "varsha"
+    },
+    {
+     "en": "Bhadrapada",
+     "te": "భాద్రపదం",
+     "start": "2027-09-01",
+     "end": "2027-09-29",
+     "ritu": "varsha"
+    },
+    {
+     "en": "Ashvayuja",
+     "te": "ఆశ్వయుజం",
+     "start": "2027-09-30",
+     "end": "2027-10-29",
+     "ritu": "sharad"
+    },
+    {
+     "en": "Kartika",
+     "te": "కార్తీకం",
+     "start": "2027-10-30",
+     "end": "2027-11-28",
+     "ritu": "sharad"
+    },
+    {
+     "en": "Margashira",
+     "te": "మార్గశిరం",
+     "start": "2027-11-29",
+     "end": "2027-12-27",
+     "ritu": "hemanta"
+    },
+    {
+     "en": "Pushya",
+     "te": "పుష్యం",
+     "start": "2027-12-28",
+     "end": "2028-01-26",
+     "ritu": "hemanta"
+    },
+    {
+     "en": "Magha",
+     "te": "మాఘం",
+     "start": "2028-01-27",
+     "end": "2028-02-25",
+     "ritu": "shishira"
+    },
+    {
+     "en": "Phalguna",
+     "te": "ఫాల్గుణం",
+     "start": "2028-02-26",
+     "end": "2028-03-26",
+     "ritu": "shishira"
+    }
+   ]
+  }
+ ],
+ "monsoon": {
+  "note": "Normal dates. Onset: IMD 1961-2019 normals; withdrawal: 1971-2019 normals. null withdrawal = southwest monsoon gives way to the northeast monsoon there.",
+  "stations": [
+   {
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "lat": 8.52,
+    "lng": 76.94,
+    "onset": "06-01",
+    "withdrawal": null
+   },
+   {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "lat": 13.08,
+    "lng": 80.27,
+    "onset": "06-04",
+    "withdrawal": null
+   },
+   {
+    "city": "Udupi",
+    "state": "Karnataka",
+    "lat": 13.34,
+    "lng": 74.75,
+    "onset": "06-04",
+    "withdrawal": null
+   },
+   {
+    "city": "Panaji",
+    "state": "Goa",
+    "lat": 15.5,
+    "lng": 73.83,
+    "onset": "06-07",
+    "withdrawal": "10-14"
+   },
+   {
+    "city": "Ongole",
+    "state": "Andhra Pradesh",
+    "lat": 15.5,
+    "lng": 80.05,
+    "onset": "06-08",
+    "withdrawal": null
+   },
+   {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "lat": 17.39,
+    "lng": 78.49,
+    "onset": "06-08",
+    "withdrawal": "10-14"
+   },
+   {
+    "city": "Machilipatnam",
+    "state": "Andhra Pradesh",
+    "lat": 16.19,
+    "lng": 81.14,
+    "onset": "06-13",
+    "withdrawal": null
+   },
+   {
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "lat": 17.69,
+    "lng": 83.22,
+    "onset": "06-11",
+    "withdrawal": "10-14"
+   },
+   {
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.52,
+    "lng": 73.86,
+    "onset": "06-10",
+    "withdrawal": "10-11"
+   },
+   {
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "lat": 19.08,
+    "lng": 72.88,
+    "onset": "06-11",
+    "withdrawal": "10-08"
+   },
+   {
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "lat": 21.15,
+    "lng": 79.09,
+    "onset": "06-15",
+    "withdrawal": "10-06"
+   },
+   {
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "lat": 22.57,
+    "lng": 88.36,
+    "onset": "06-11",
+    "withdrawal": "10-12"
+   },
+   {
+    "city": "Cuttack",
+    "state": "Odisha",
+    "lat": 20.46,
+    "lng": 85.88,
+    "onset": "06-12",
+    "withdrawal": "10-12"
+   },
+   {
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "lat": 21.25,
+    "lng": 81.63,
+    "onset": "06-16",
+    "withdrawal": "10-09"
+   },
+   {
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "lat": 23.02,
+    "lng": 72.57,
+    "onset": "06-21",
+    "withdrawal": "09-30"
+   },
+   {
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "lat": 23.26,
+    "lng": 77.41,
+    "onset": "06-22",
+    "withdrawal": "09-30"
+   },
+   {
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "lat": 25.32,
+    "lng": 82.97,
+    "onset": "06-20",
+    "withdrawal": "10-05"
+   },
+   {
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "lat": 26.85,
+    "lng": 80.95,
+    "onset": "06-23",
+    "withdrawal": "10-03"
+   },
+   {
+    "city": "Gaya",
+    "state": "Bihar",
+    "lat": 24.79,
+    "lng": 85.0,
+    "onset": "06-16",
+    "withdrawal": "10-08"
+   },
+   {
+    "city": "Guwahati",
+    "state": "Assam",
+    "lat": 26.14,
+    "lng": 91.74,
+    "onset": "06-04",
+    "withdrawal": "10-14"
+   },
+   {
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "lat": 26.91,
+    "lng": 75.79,
+    "onset": "07-01",
+    "withdrawal": "09-22"
+   },
+   {
+    "city": "Jaisalmer",
+    "state": "Rajasthan",
+    "lat": 26.92,
+    "lng": 70.91,
+    "onset": "07-08",
+    "withdrawal": "09-17"
+   },
+   {
+    "city": "New Delhi",
+    "state": "Delhi",
+    "lat": 28.61,
+    "lng": 77.21,
+    "onset": "06-27",
+    "withdrawal": "09-25"
+   },
+   {
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "lat": 30.73,
+    "lng": 76.78,
+    "onset": "06-26",
+    "withdrawal": "09-22"
+   },
+   {
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "lat": 31.33,
+    "lng": 75.58,
+    "onset": "06-28",
+    "withdrawal": "09-21"
+   },
+   {
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "lat": 31.1,
+    "lng": 77.17,
+    "onset": "06-24",
+    "withdrawal": "09-24"
+   },
+   {
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "lat": 32.73,
+    "lng": 74.86,
+    "onset": "06-28",
+    "withdrawal": "09-21"
+   }
+  ]
+ },
+ "regions": [
+  {
+   "id": "telugu",
+   "name": "Telangana & Andhra Pradesh",
+   "states": [
+    "Telangana",
+    "Andhra Pradesh"
+   ],
+   "seasons": [
+    {
+     "name": "Vanakalam / Kharif",
+     "te": "వానాకాలం",
+     "sow": "Jun-Jul",
+     "harvest": "Oct-Dec",
+     "crops": [
+      "Paddy",
+      "Cotton",
+      "Maize",
+      "Red gram",
+      "Groundnut",
+      "Soybean"
+     ]
+    },
+    {
+     "name": "Yasangi / Rabi",
+     "te": "యాసంగి",
+     "sow": "Nov-Jan",
+     "harvest": "Mar-May",
+     "crops": [
+      "Paddy (irrigated)",
+      "Maize",
+      "Bengal gram",
+      "Groundnut",
+      "Jowar"
+     ]
+    }
+   ],
+   "note": "Coastal Andhra and Rayalaseema also get northeast-monsoon rain from October to December."
+  },
+  {
+   "id": "tamil",
+   "name": "Tamil Nadu (Cauvery delta)",
+   "states": [
+    "Tamil Nadu",
+    "Puducherry"
+   ],
+   "seasons": [
+    {
+     "name": "Kuruvai",
+     "sow": "Jun",
+     "harvest": "Sep",
+     "crops": [
+      "Short-duration paddy"
+     ]
+    },
+    {
+     "name": "Samba",
+     "sow": "Aug",
+     "harvest": "Jan",
+     "crops": [
+      "Long-duration paddy"
+     ]
+    },
+    {
+     "name": "Thaladi",
+     "sow": "Oct",
+     "harvest": "Jan",
+     "crops": [
+      "Paddy"
+     ]
+    }
+   ],
+   "note": "Most of Tamil Nadu's rain comes from the northeast monsoon, October to December."
+  },
+  {
+   "id": "kerala",
+   "name": "Kerala",
+   "states": [
+    "Kerala",
+    "Lakshadweep"
+   ],
+   "seasons": [
+    {
+     "name": "Virippu",
+     "sow": "Apr-May",
+     "harvest": "Aug-Sep",
+     "crops": [
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Mundakan",
+     "sow": "Sep-Oct",
+     "harvest": "Dec-Jan",
+     "crops": [
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Puncha",
+     "sow": "Dec-Jan",
+     "harvest": "Mar-Apr",
+     "crops": [
+      "Paddy"
+     ]
+    }
+   ],
+   "note": "The monsoon reaches India here first, around 1 June."
+  },
+  {
+   "id": "karnataka",
+   "name": "Karnataka & Goa",
+   "states": [
+    "Karnataka",
+    "Goa"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Sep-Nov",
+     "crops": [
+      "Ragi",
+      "Maize",
+      "Paddy",
+      "Red gram"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Feb-Mar",
+     "crops": [
+      "Jowar",
+      "Bengal gram",
+      "Wheat"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "maharashtra",
+   "name": "Maharashtra",
+   "states": [
+    "Maharashtra",
+    "Dadra and Nagar Haveli and Daman and Diu"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Sep-Dec",
+     "crops": [
+      "Soybean",
+      "Cotton",
+      "Red gram",
+      "Jowar",
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Feb-Mar",
+     "crops": [
+      "Rabi jowar",
+      "Bengal gram",
+      "Wheat"
+     ]
+    }
+   ],
+   "note": "Sugarcane is planted in several windows through the year."
+  },
+  {
+   "id": "central",
+   "name": "Madhya Pradesh & Chhattisgarh",
+   "states": [
+    "Madhya Pradesh",
+    "Chhattisgarh"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Sep-Oct",
+     "crops": [
+      "Soybean",
+      "Paddy",
+      "Maize"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Mar-Apr",
+     "crops": [
+      "Wheat",
+      "Bengal gram",
+      "Mustard"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "west",
+   "name": "Gujarat & Rajasthan",
+   "states": [
+    "Gujarat",
+    "Rajasthan"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Sep-Nov",
+     "crops": [
+      "Groundnut",
+      "Cotton",
+      "Bajra"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Feb-Apr",
+     "crops": [
+      "Wheat",
+      "Mustard",
+      "Cumin"
+     ]
+    }
+   ],
+   "note": "West Rajasthan gets the monsoon last, around 8 July, and loses it first."
+  },
+  {
+   "id": "northwest",
+   "name": "Punjab, Haryana & Delhi",
+   "states": [
+    "Punjab",
+    "Haryana",
+    "Delhi",
+    "Chandigarh"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Oct",
+     "crops": [
+      "Paddy",
+      "Cotton",
+      "Maize"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Apr",
+     "crops": [
+      "Wheat",
+      "Mustard"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "gangetic",
+   "name": "Uttar Pradesh, Bihar & Jharkhand",
+   "states": [
+    "Uttar Pradesh",
+    "Bihar",
+    "Jharkhand"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "Jun-Jul",
+     "harvest": "Oct-Nov",
+     "crops": [
+      "Paddy",
+      "Maize",
+      "Pulses"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Nov-Dec",
+     "harvest": "Mar-Apr",
+     "crops": [
+      "Wheat",
+      "Lentil",
+      "Mustard"
+     ]
+    }
+   ],
+   "note": "Sugarcane is a major crop in western Uttar Pradesh."
+  },
+  {
+   "id": "east",
+   "name": "West Bengal & Odisha",
+   "states": [
+    "West Bengal",
+    "Odisha",
+    "Andaman & Nicobar"
+   ],
+   "seasons": [
+    {
+     "name": "Aman (main kharif rice)",
+     "sow": "Jun-Jul",
+     "harvest": "Nov-Dec",
+     "crops": [
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Boro (irrigated rice)",
+     "sow": "Nov-Jan",
+     "harvest": "Apr-May",
+     "crops": [
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Jute",
+     "sow": "Mar-May",
+     "harvest": "Jul-Sep",
+     "crops": [
+      "Jute"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "northeast",
+   "name": "Assam & the North East",
+   "states": [
+    "Assam",
+    "Arunachal Pradesh",
+    "Meghalaya",
+    "Manipur",
+    "Mizoram",
+    "Nagaland",
+    "Tripura",
+    "Sikkim"
+   ],
+   "seasons": [
+    {
+     "name": "Sali (winter rice)",
+     "sow": "Jun-Jul",
+     "harvest": "Nov-Dec",
+     "crops": [
+      "Paddy"
+     ]
+    },
+    {
+     "name": "Ahu (autumn rice)",
+     "sow": "Mar-Apr",
+     "harvest": "Jun-Jul",
+     "crops": [
+      "Paddy"
+     ]
+    }
+   ],
+   "note": "Tea plucking runs from spring to late autumn."
+  },
+  {
+   "id": "himalaya",
+   "name": "Himalayan states",
+   "states": [
+    "Himachal Pradesh",
+    "Uttarakhand",
+    "Jammu & Kashmir",
+    "Ladakh"
+   ],
+   "seasons": [
+    {
+     "name": "Kharif",
+     "sow": "May-Jun",
+     "harvest": "Sep-Oct",
+     "crops": [
+      "Maize",
+      "Paddy",
+      "Apples (harvest Jul-Oct)"
+     ]
+    },
+    {
+     "name": "Rabi",
+     "sow": "Oct-Nov",
+     "harvest": "Apr-May",
+     "crops": [
+      "Wheat",
+      "Barley"
+     ]
+    }
+   ],
+   "note": "Ladakh has a single short growing season in summer."
+  }
+ ]
+}
