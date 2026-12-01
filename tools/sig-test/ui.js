@@ -1,9 +1,18 @@
-/* app.js — DOM wiring for the Significance Test Calculator
- * Uses SigStats from stats.js. No DOM access in stats.js. */
+/* ui.js — DOM wiring + game layer for the Significance Test Calculator
+ * Uses SigStats from stats.js (unchanged). Classic script, no modules.
+ * Author: Shyamkiran Kotnana · MIT
+ *
+ * Behaviour (defaults, validation messages, URL params, copy/share/reset,
+ * self-test) matches the original app.js. The UI is new. */
 
 (function () {
   "use strict";
   var S = window.SigStats;
+
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasAnime = function () { return typeof window.anime === "function"; };
+  var hasGsap  = function () { return typeof window.gsap  !== "undefined"; };
+  var hasLenis = function () { return typeof window.Lenis !== "undefined"; };
 
   var state = {
     mode: "prop",
@@ -13,6 +22,8 @@
       { label: "B", n: 280, p: 38 },
       { label: "C", n: 320, p: 52 },
     ],
+    _lastSummary: "",
+    _lastResult: null, // for meter
   };
 
   // ---------- helpers ----------
@@ -70,8 +81,9 @@
     var err = $("p-err");
     if (inp.errs.length) {
       err.textContent = inp.errs.join(" ");
-      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
-      $("results").classList.add("empty");
+      emptyResults();
+      stampClear();
+      setMeter(null, false);
       return;
     }
     err.textContent = "";
@@ -99,6 +111,12 @@
     $("results").classList.remove("empty");
     $("results").innerHTML = html;
     state._lastSummary = propSummary(inp, res, confLabel);
+
+    state._lastResult = { kind: "prop", p: res.pValue, sig: res.significant, diff: res.diff, conf: confLabel };
+    setMeter(res.pValue, res.significant);
+    showStamp(res.significant);
+    tickNumbers(".result-grid dd");
+    updateMobileBar(res.significant, "Prop · diff " + fmtPp(res.diff) + " · p=" + fmt(res.pValue, 4));
   }
 
   function propSummary(inp, res, confLabel) {
@@ -136,8 +154,9 @@
     var err = $("m-err");
     if (inp.errs.length) {
       err.textContent = inp.errs.join(" ");
-      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
-      $("results").classList.add("empty");
+      emptyResults();
+      stampClear();
+      setMeter(null, false);
       return;
     }
     err.textContent = "";
@@ -168,11 +187,17 @@
       "t = " + fmt(res.t, 4) + ", df = " + fmt(res.df, 2) + ", p = " + fmt(res.pValue, 4) + "\n" +
       "CI of difference: " + fmt(res.ciLow, 4) + " to " + fmt(res.ciHigh, 4) + "\n" +
       "Result: " + (res.significant ? "Significant" : "Not significant") + " at " + confLabel;
+
+    state._lastResult = { kind: "mean", p: res.pValue, sig: res.significant, diff: res.diff, conf: confLabel };
+    setMeter(res.pValue, res.significant);
+    showStamp(res.significant);
+    tickNumbers(".result-grid dd");
+    updateMobileBar(res.significant, "Mean · Δ=" + fmt(res.diff, 3) + " · p=" + fmt(res.pValue, 4));
   }
 
   // ---------- Crosstab ----------
   function defaultLabel(i) {
-    return String.fromCharCode(65 + i); // A, B, ...
+    return String.fromCharCode(65 + i);
   }
   function renderCrossRows() {
     var host = $("cross-rows");
@@ -182,12 +207,12 @@
       row.className = "cross-row";
       row.innerHTML =
         '<div><label>Label</label><input type="text" maxlength="4" data-idx="' + idx +
-        '" data-field="label" value="' + esc(col.label) + '" aria-label="Column ' + (idx + 1) + ' label"></div>' +
+        '" data-field="label" value="' + esc(col.label) + '" aria-label="Column ' + (idx + 1) + ' label" data-testid="cross-label-' + idx + '"></div>' +
         '<div><label>Base n</label><input type="number" inputmode="decimal" min="2" step="1" data-idx="' +
-        idx + '" data-field="n" value="' + col.n + '" aria-label="Column ' + (idx + 1) + ' base"></div>' +
+        idx + '" data-field="n" value="' + col.n + '" aria-label="Column ' + (idx + 1) + ' base" data-testid="cross-n-' + idx + '"></div>' +
         '<div><label>%</label><input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-idx="' +
-        idx + '" data-field="p" value="' + col.p + '" aria-label="Column ' + (idx + 1) + ' percent"></div>' +
-        '<button type="button" class="remove" data-remove="' + idx + '" aria-label="Remove column ' + (idx + 1) + '" title="Remove column">×</button>';
+        idx + '" data-field="p" value="' + col.p + '" aria-label="Column ' + (idx + 1) + ' percent" data-testid="cross-p-' + idx + '"></div>' +
+        '<button type="button" class="remove" data-remove="' + idx + '" aria-label="Remove column ' + (idx + 1) + '" title="Remove column" data-testid="cross-remove-' + idx + '">×</button>';
       host.appendChild(row);
     });
 
@@ -242,8 +267,9 @@
     var err = $("c-err");
     if (inp.errs.length) {
       err.textContent = inp.errs.join(" ");
-      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
-      $("results").classList.add("empty");
+      emptyResults();
+      stampClear();
+      setMeter(null, false);
       return;
     }
     err.textContent = "";
@@ -306,6 +332,189 @@
         " (z=" + fmt(p.z, 3) + ", p=" + fmt(p.pValue, 4) + ", " + (p.sig95 ? "95%" : "90%") + ")");
     });
     state._lastSummary = lines.join("\n");
+
+    // Meter: smallest p across all pairs drives the dial. Sig = any sig95.
+    var minP = 1;
+    var anySig = false;
+    out.pairs.forEach(function (p) {
+      if (p.pValue < minP) minP = p.pValue;
+      if (p.sig95) anySig = true;
+    });
+    state._lastResult = { kind: "cross", p: minP, sig: anySig, conf: Math.round(state.confidence * 100) + "%" };
+    setMeter(minP, anySig);
+    showStamp(anySig);
+    // sticker pop for letters
+    popStickers();
+    updateMobileBar(anySig, "Crosstab · " + sigPairs.length + " sig pair" + (sigPairs.length === 1 ? "" : "s"));
+  }
+
+  // ---------- empty helper ----------
+  function emptyResults() {
+    var r = $("results");
+    r.innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
+    r.classList.add("empty");
+  }
+
+  // ---------- Meter ----------
+  function setMeter(p, isSig) {
+    var fill = $("meter-fill");
+    var marker = $("meter-marker");
+    var label = $("meter-value");
+    if (p == null || !isFinite(p)) {
+      marker.style.left = "0%";
+      fill.style.width = "0%";
+      label.textContent = "—";
+      return;
+    }
+    // Map p-value to a 0..100% meter from same-same (p near 1) to clearly different (p near 0).
+    // Use pct = (1 - p)^2 so small p-values push very close to 100.
+    var ratio = Math.max(0, Math.min(1, 1 - p));
+    var pct = Math.round(Math.pow(ratio, 1.6) * 100);
+    marker.style.left = pct + "%";
+    fill.style.width = pct + "%";
+    var txt;
+    if (isSig)       txt = "Clearly different · p = " + fmt(p, 4);
+    else if (p < 0.2) txt = "Leaning different · p = " + fmt(p, 4);
+    else              txt = "Same-same · p = " + fmt(p, 4);
+    label.textContent = txt;
+  }
+
+  // ---------- Stamp ----------
+  function stampClear() {
+    var st = $("stamp");
+    st.className = "stamp";
+    st.textContent = "";
+  }
+  function showStamp(isSig) {
+    var st = $("stamp");
+    st.textContent = isSig ? "SIGNIFICANT!" : "NOT SIGNIFICANT";
+    st.className = "stamp " + (isSig ? "sig" : "nsig");
+    // force reflow and animate
+    void st.offsetWidth;
+    if (!reduced && hasAnime()) {
+      window.anime.remove(st);
+      window.anime({
+        targets: st,
+        opacity: [0, 0.95],
+        scale: [2, 1],
+        rotate: isSig ? [-20, -8] : [8, 2],
+        duration: 450,
+        easing: "easeOutBack",
+      });
+      st.classList.add("show");
+      if (isSig) confettiBurst();
+    } else {
+      st.classList.add("show");
+      st.style.opacity = 0.92;
+      st.style.transform = isSig ? "rotate(-8deg) scale(1)" : "rotate(2deg) scale(1)";
+    }
+  }
+
+  // ---------- Sticker pop for cross letters ----------
+  function popStickers() {
+    if (reduced || !hasAnime()) return;
+    var els = document.querySelectorAll(".sig-letters-up, .sig-letters-lo");
+    if (!els.length) return;
+    window.anime({
+      targets: els,
+      scale: [0.3, 1],
+      opacity: [0, 1],
+      delay: window.anime.stagger(40),
+      duration: 400,
+      easing: "easeOutBack",
+    });
+  }
+
+  // ---------- Number ticking ----------
+  function tickNumbers(sel) {
+    if (reduced || !hasAnime()) return;
+    var dds = document.querySelectorAll(sel);
+    dds.forEach(function (dd) {
+      var raw = dd.textContent;
+      // Match leading sign/number (e.g. "+10.0 pp", "2.0410", "-0.0123")
+      var m = raw.match(/^([+\-]?\d+(?:\.\d+)?)/);
+      if (!m) return;
+      var end = parseFloat(m[1]);
+      if (!isFinite(end)) return;
+      var rest = raw.slice(m[1].length);
+      var obj = { v: 0 };
+      var decimals = (m[1].split(".")[1] || "").length;
+      window.anime({
+        targets: obj,
+        v: end,
+        round: decimals === 0 ? 1 : null,
+        duration: 500,
+        easing: "easeOutCubic",
+        update: function () {
+          var val = decimals ? obj.v.toFixed(decimals) : String(Math.round(obj.v));
+          if (end > 0 && raw.charAt(0) === "+") val = "+" + val.replace(/^-/, "");
+          dd.textContent = val + rest;
+        },
+      });
+    });
+  }
+
+  // ---------- Confetti ----------
+  function confettiBurst() {
+    if (reduced) return;
+    var canvas = $("confetti");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width = window.innerWidth;
+    var h = canvas.height = window.innerHeight;
+    var pieces = [];
+    var colors = ["#FF3D81", "#FF7A1A", "#FFC93C", "#00C9A7", "#3FA9F5", "#5B2A86"];
+    var N = 80;
+    for (var i = 0; i < N; i++) {
+      pieces.push({
+        x: w / 2 + (Math.random() - 0.5) * 80,
+        y: h / 2 - 60 + (Math.random() - 0.5) * 60,
+        vx: (Math.random() - 0.5) * 10,
+        vy: Math.random() * -14 - 4,
+        g: 0.5 + Math.random() * 0.3,
+        s: 6 + Math.random() * 8,
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        life: 90 + Math.random() * 30,
+      });
+    }
+    var t = 0;
+    function step() {
+      t++;
+      ctx.clearRect(0, 0, w, h);
+      var alive = 0;
+      pieces.forEach(function (p) {
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += p.vr;
+        if (t < p.life && p.y < h + 40) {
+          alive++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.strokeStyle = "#170B26";
+          ctx.lineWidth = 2;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.strokeRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        }
+      });
+      if (alive > 0 && t < 160) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- Mobile sticky bar ----------
+  function updateMobileBar(isSig, text) {
+    var dot = $("mb-dot");
+    var txt = $("mb-text");
+    if (!dot || !txt) return;
+    dot.className = "mb-dot " + (isSig ? "sig" : "nsig");
+    txt.textContent = (isSig ? "SIG · " : "Not sig · ") + text;
   }
 
   // ---------- recalc dispatcher ----------
@@ -333,7 +542,6 @@
       q.set("m2", $("m-m2").value);
       q.set("s2", $("m-s2").value);
     } else {
-      // columns as "L:n:p|L:n:p|..."
       var cols = state.cross.map(function (c) {
         return encodeURIComponent(c.label) + ":" + c.n + ":" + c.p;
       }).join("|");
@@ -389,6 +597,9 @@
     document.querySelectorAll(".tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
         selectTab(btn.getAttribute("data-mode"));
+        if (!reduced && hasAnime()) {
+          window.anime({ targets: btn, scale: [0.94, 1], duration: 220, easing: "easeOutBack" });
+        }
       });
     });
 
@@ -461,6 +672,15 @@
       history.replaceState(null, "", window.location.pathname);
       selectTab("prop");
     });
+
+    // Mobile bar: tap to scroll to results
+    var mbtn = $("mobile-bar-toggle");
+    if (mbtn) {
+      mbtn.addEventListener("click", function () {
+        var r = $("results");
+        if (r) r.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      });
+    }
   }
 
   // ---------- self-test ----------
@@ -468,7 +688,15 @@
     var box = $("selftest");
     box.hidden = false;
     var r = S.selfTest();
-    var lines = ["SELFTEST: " + (r.pass ? "PASS ✓" : "FAIL ✗"), ""];
+    var total = r.results.length;
+    var passed = r.results.filter(function (x) { return x.pass; }).length;
+    var lines = [];
+    if (r.pass) {
+      lines.push("SELFTEST PASS " + passed + "/" + total);
+    } else {
+      lines.push("SELFTEST FAIL " + (total - passed) + "/" + total);
+    }
+    lines.push("");
     r.results.forEach(function (item) {
       lines.push(
         (item.pass ? "  ✓ " : "  ✗ ") + item.name +
@@ -481,7 +709,66 @@
     box.classList.toggle("pass", r.pass);
     box.classList.toggle("fail", !r.pass);
     if (window.console) {
-      console[r.pass ? "log" : "error"]("Self test: " + (r.pass ? "PASS" : "FAIL"), r);
+      if (r.pass) console.log("SELFTEST PASS " + passed + "/" + total, r);
+      else console.error("SELFTEST FAIL " + (total - passed) + "/" + total, r);
+    }
+  }
+
+  // ---------- GSAP + Lenis setup ----------
+  function initMotion() {
+    if (reduced) return;
+    try {
+      if (hasLenis() && hasGsap()) {
+        var lenis = new window.Lenis({ duration: 1.1, smoothWheel: true, smoothTouch: false });
+        window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        window.gsap.ticker.lagSmoothing(0);
+      }
+      if (hasGsap() && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        // Parallax decorative layers
+        window.gsap.to(".sun", { y: -40, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
+        window.gsap.to(".palm-l", { y: -20, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
+        window.gsap.to(".palm-r", { y: -30, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
+        window.gsap.to(".cloud-1", { x: 60, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
+        window.gsap.to(".cloud-2", { x: -80, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom top", scrub: true } });
+
+        // Section reveals
+        window.gsap.utils.toArray(".card").forEach(function (card) {
+          window.gsap.from(card, {
+            y: 40,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: { trigger: card, start: "top 85%" },
+          });
+        });
+
+        // Pinned storytelling: keep the first .prose section pinned briefly
+        var firstProse = document.querySelector(".prose");
+        if (firstProse) {
+          window.gsap.to(firstProse, {
+            backgroundColor: "#FFF3DC",
+            scrollTrigger: { trigger: firstProse, start: "top 20%", end: "+=300", pin: false, scrub: true },
+          });
+        }
+      }
+
+      if (hasAnime()) {
+        // Hero sticker reveal
+        window.anime({
+          targets: ".eyebrow.sticker",
+          scale: [0.6, 1], rotate: [-10, -3], opacity: [0, 1],
+          duration: 700, easing: "easeOutBack",
+        });
+        window.anime({
+          targets: ".display",
+          translateY: [20, 0], opacity: [0, 1],
+          duration: 900, easing: "easeOutCubic",
+        });
+      }
+    } catch (e) {
+      // CDN failure or script error: keep the page functional without motion.
+      if (window.console) console.warn("Motion disabled:", e);
     }
   }
 
@@ -493,6 +780,8 @@
     recalc();
     var q = new URLSearchParams(window.location.search);
     if (q.get("selftest") === "1") runSelfTest();
+    // Motion runs after a short delay so CDN scripts can load (they are deferred).
+    setTimeout(initMotion, 50);
   }
 
   if (document.readyState === "loading") {

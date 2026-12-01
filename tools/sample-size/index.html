@@ -6,7 +6,7 @@
   <title>Sample Size & Margin of Error Calculator with Quota Planner (Free) | Shyam Kotnana</title>
   <meta name="description" content="Free sample size, margin of error and quota planner. Design effect, finite population, Kish weights, interlocked quotas and CSV export." />
   <link rel="canonical" href="https://shyamkotnana.com/tools/sample-size/" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#FF3D81" />
   <meta name="robots" content="index,follow" />
 
   <meta property="og:type" content="website" />
@@ -14,11 +14,17 @@
   <meta property="og:description" content="Free calculator for researchers: sample size, margin of error, design effect, finite population correction, quotas and Kish weights." />
   <meta property="og:url" content="https://shyamkotnana.com/tools/sample-size/" />
   <meta property="og:site_name" content="Shyam Kotnana" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://shyamkotnana.com/tools/sample-size/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sample Size, Margin of Error & Quota Planner" />
   <meta name="twitter:description" content="Free calculator for researchers: sample size, margin of error, quotas and Kish weights." />
+  <meta name="twitter:image" content="https://shyamkotnana.com/tools/sample-size/og.png" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
 
   <script type="application/ld+json">
   {
@@ -94,254 +100,370 @@
 </head>
 
 <body>
+  <!-- SVG defs: grain, halftone pattern, sun stripes -->
+  <svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <defs>
+      <pattern id="halftone" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.6" fill="rgba(23,11,38,0.14)"/>
+      </pattern>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.04  0 0 0 0 0.15  0 0 0 0.08 0"/></filter>
+    </defs>
+  </svg>
+
+  <!-- Parallax sky scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__stars"></div>
+    <div class="scene__sun">
+      <svg viewBox="0 0 400 400"><defs>
+        <linearGradient id="sunGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#FFC93C"/><stop offset="0.5" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF3D81"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="160" fill="url(#sunGrad)" stroke="#170B26" stroke-width="6"/>
+      <rect x="40" y="220" width="320" height="10" fill="#170B26"/>
+      <rect x="40" y="250" width="320" height="8" fill="#170B26"/>
+      <rect x="40" y="276" width="320" height="6" fill="#170B26"/>
+      <rect x="40" y="298" width="320" height="4" fill="#170B26"/>
+      </svg>
+    </div>
+    <div class="scene__cloud scene__cloud--1"></div>
+    <div class="scene__cloud scene__cloud--2"></div>
+    <div class="scene__palms">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="none">
+        <polygon points="0,300 1600,300 1600,230 1400,210 1200,235 1000,215 800,240 600,220 400,235 200,215 0,230" fill="#2B0F4C" stroke="#170B26" stroke-width="4"/>
+        <g fill="#170B26">
+          <g transform="translate(140,230)"><rect x="-4" y="-80" width="8" height="80"/><path d="M0,-80 Q-40,-90 -60,-70 M0,-80 Q40,-90 60,-70 M0,-80 Q-30,-110 -10,-120 M0,-80 Q30,-110 10,-120"/></g>
+          <g transform="translate(480,215)"><rect x="-4" y="-100" width="8" height="100"/><path d="M0,-100 Q-50,-110 -70,-85 M0,-100 Q50,-110 70,-85 M0,-100 Q-35,-135 -12,-145 M0,-100 Q35,-135 12,-145" stroke="#170B26" stroke-width="2" fill="none"/></g>
+          <g transform="translate(1100,220)"><rect x="-4" y="-90" width="8" height="90"/></g>
+          <g transform="translate(1420,210)"><rect x="-4" y="-110" width="8" height="110"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="scene__grain"></div>
+  </div>
+
   <header class="site-header">
     <div class="wrap">
-      <a href="/" aria-label="Shyam Kotnana home">Shyam Kotnana</a>
-      <a href="/tools/">Tools</a>
+      <a class="logo-sticker" href="/tools/" aria-label="Shyam Kotnana Tools">
+        <span class="logo-sticker__inner">
+          <span class="logo-sticker__shyam">SHYAM KOTNANA</span>
+          <span class="logo-sticker__dot">·</span>
+          <span class="logo-sticker__tools">TOOLS</span>
+        </span>
+      </a>
+      <nav>
+        <a href="/" class="chip">Home</a>
+        <a href="/tools/" class="chip chip--alt">All tools</a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <h1>Sample Size, Margin of Error &amp; Quota Planner</h1>
-    <p class="lede">Plan your survey. Work out how many completes you need, how precise the result will be, and how to split a sample across subgroups — with design effect, finite population correction and Kish weights built in.</p>
-
-    <section class="card" aria-label="Calculator">
-      <div class="tabs" role="tablist" aria-label="Choose a calculator">
-        <button class="tab" role="tab" id="tab-sample" aria-selected="true" aria-controls="panel-sample" data-testid="tab-sample">Sample size</button>
-        <button class="tab" role="tab" id="tab-moe" aria-selected="false" aria-controls="panel-moe" data-testid="tab-moe">Margin of error</button>
-        <button class="tab" role="tab" id="tab-quota" aria-selected="false" aria-controls="panel-quota" data-testid="tab-quota">Quota planner</button>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__tag">
+        <span class="stamp stamp--mango">ARCADE EDITION</span>
+        <span class="stamp stamp--lagoon">FREE · MIT</span>
       </div>
+      <h1 class="hero__title">
+        <span class="t-shadow" data-text="SURVEY">SURVEY</span>
+        <span class="t-shadow t-shadow--alt" data-text="SAMPLER">SAMPLER</span>
+      </h1>
+      <p class="hero__lede">Pick your target. Fire the right number of surveys. Win with confidence — sample size, margin of error and quotas, playfully done.</p>
 
-      <!-- SAMPLE SIZE PANEL -->
-      <div id="panel-sample" class="tabpanel active" role="tabpanel" aria-labelledby="tab-sample">
-        <div class="grid cols-2" style="margin-top:14px">
-          <div class="field">
-            <label for="ss-conf">Confidence level</label>
-            <select id="ss-conf" data-testid="ss-conf">
-              <option value="90">90%</option>
-              <option value="95" selected>95%</option>
-              <option value="99">99%</option>
-            </select>
-            <div class="hint">z = 1.6449, 1.9600 or 2.5758.</div>
+      <!-- HERO GAME PANEL: the main game sits above the fold -->
+      <section class="arcade" aria-label="Calculator arcade">
+        <div class="tabs" role="tablist" aria-label="Choose a calculator">
+          <button class="tab" role="tab" id="tab-sample" aria-selected="true" aria-controls="panel-sample" data-testid="tab-sample"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>Sample size</button>
+          <button class="tab" role="tab" id="tab-moe" aria-selected="false" aria-controls="panel-moe" data-testid="tab-moe"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M14 4h6v6"/><path d="M4 14l3 3-3 3"/></svg></span>Margin of error</button>
+          <button class="tab" role="tab" id="tab-quota" aria-selected="false" aria-controls="panel-quota" data-testid="tab-quota"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 15.5c2.8-.6 6 1.3 6 4.5"/></svg></span>Quota planner</button>
+        </div>
+
+        <!-- SAMPLE SIZE PANEL -->
+        <div id="panel-sample" class="tabpanel active" role="tabpanel" aria-labelledby="tab-sample">
+          <div class="arcade__grid">
+            <div class="panel panel--inputs">
+              <div class="panel__head"><span class="stamp stamp--flamingo">PLAYER SETUP</span></div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="ss-conf">Confidence level <small>difficulty</small></label>
+                  <div class="seg" role="radiogroup" aria-label="Confidence">
+                    <select id="ss-conf" data-testid="ss-conf" class="seg__select">
+                      <option value="90">90%</option>
+                      <option value="95" selected>95%</option>
+                      <option value="99">99%</option>
+                    </select>
+                  </div>
+                  <div class="hint">z = 1.6449, 1.9600 or 2.5758</div>
+                </div>
+                <div class="field">
+                  <label for="ss-moe">Margin of error (± pp)</label>
+                  <input id="ss-moe" type="number" inputmode="decimal" step="0.1" min="0.1" max="50" value="5" data-testid="ss-moe" />
+                  <div class="hint">How close to real value you want</div>
+                </div>
+                <div class="field">
+                  <label for="ss-p">Expected proportion p (%)</label>
+                  <input id="ss-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="ss-p" />
+                  <div class="hint">50% is the most cautious choice</div>
+                </div>
+                <div class="field">
+                  <label for="ss-N">Population size (optional)</label>
+                  <input id="ss-N" type="text" inputmode="decimal" placeholder="e.g. 10000 — blank = very large" data-testid="ss-N" />
+                  <div class="hint">Only matters for small universes</div>
+                </div>
+                <div class="field">
+                  <label for="ss-deff">Design effect</label>
+                  <input id="ss-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="ss-deff" />
+                  <div class="hint">1.0 SRS · 1.2–1.5 weighted · 2+ clustered</div>
+                </div>
+                <div class="field">
+                  <label for="ss-inc">Incidence / response rate (%)</label>
+                  <input id="ss-inc" type="number" inputmode="decimal" step="1" min="0.1" max="100" placeholder="e.g. 20" data-testid="ss-inc" />
+                  <div class="hint">Used to estimate invites/contacts needed</div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn--key" type="button" id="ss-copy" data-testid="ss-copy">Copy result</button>
+                <button class="btn btn--key" type="button" id="ss-share" data-testid="ss-share">Share link</button>
+                <button class="btn btn--key" type="button" id="ss-reset" data-testid="ss-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="panel panel--result">
+              <div class="panel__head"><span class="stamp stamp--sunset">THE CROWD</span></div>
+              <div id="ss-result" class="result" aria-live="polite" data-testid="ss-result"></div>
+              <div class="crowd" id="ss-crowd" aria-hidden="true"></div>
+            </div>
           </div>
-          <div class="field">
-            <label for="ss-moe">Margin of error (± percentage points)</label>
-            <input id="ss-moe" type="number" inputmode="decimal" step="0.1" min="0.1" max="50" value="5" data-testid="ss-moe" />
-            <div class="hint">How close to the real value you want to be.</div>
-          </div>
-          <div class="field">
-            <label for="ss-p">Expected proportion p (%)</label>
-            <input id="ss-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="ss-p" />
-            <div class="hint">50% is the most cautious choice.</div>
-          </div>
-          <div class="field">
-            <label for="ss-N">Population size (optional)</label>
-            <input id="ss-N" type="text" inputmode="decimal" placeholder="e.g. 10000 — leave blank for very large" data-testid="ss-N" />
-            <div class="hint">Use a number only when you survey a sizeable share of a small universe.</div>
-          </div>
-          <div class="field">
-            <label for="ss-deff">Design effect</label>
-            <input id="ss-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="ss-deff" />
-            <div class="hint">1.0 for simple random. 1.2–1.5 if weighting. 2+ for clustered.</div>
-          </div>
-          <div class="field">
-            <label for="ss-inc">Expected response or incidence rate (%, optional)</label>
-            <input id="ss-inc" type="number" inputmode="decimal" step="1" min="0.1" max="100" placeholder="e.g. 20" data-testid="ss-inc" />
-            <div class="hint">Used to estimate contacts or invites needed.</div>
+
+          <div class="table-wrap">
+            <div class="panel__head"><span class="stamp stamp--grape">TARGET CHART · N vs MOE</span></div>
+            <table class="data" id="ss-table" aria-label="Required n by margin of error">
+              <thead><tr><th>Margin of error (±%)</th><th>Required n</th></tr></thead>
+              <tbody></tbody>
+            </table>
           </div>
         </div>
 
-        <div class="btn-row">
-          <button class="btn subtle" type="button" id="ss-copy" data-testid="ss-copy">Copy result</button>
-          <button class="btn subtle" type="button" id="ss-share" data-testid="ss-share">Share link</button>
-          <button class="btn subtle" type="button" id="ss-reset" data-testid="ss-reset">Reset</button>
-        </div>
+        <!-- MOE PANEL -->
+        <div id="panel-moe" class="tabpanel" role="tabpanel" aria-labelledby="tab-moe">
+          <div class="arcade__grid">
+            <div class="panel panel--inputs">
+              <div class="panel__head"><span class="stamp stamp--flamingo">AIM</span></div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="moe-n">Completed sample n</label>
+                  <input id="moe-n" type="number" inputmode="decimal" step="1" min="2" value="400" data-testid="moe-n" />
+                </div>
+                <div class="field">
+                  <label for="moe-conf">Confidence level <small>difficulty</small></label>
+                  <select id="moe-conf" data-testid="moe-conf">
+                    <option value="90">90%</option>
+                    <option value="95" selected>95%</option>
+                    <option value="99">99%</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="moe-p">Expected proportion p (%)</label>
+                  <input id="moe-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="moe-p" />
+                </div>
+                <div class="field">
+                  <label for="moe-N">Population size (optional)</label>
+                  <input id="moe-N" type="text" inputmode="decimal" placeholder="leave blank for very large" data-testid="moe-N" />
+                </div>
+                <div class="field">
+                  <label for="moe-deff">Design effect</label>
+                  <input id="moe-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="moe-deff" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--key" type="button" id="moe-copy" data-testid="moe-copy">Copy result</button>
+                <button class="btn btn--key" type="button" id="moe-share" data-testid="moe-share">Share link</button>
+                <button class="btn btn--key" type="button" id="moe-reset" data-testid="moe-reset">Reset</button>
+              </div>
+            </div>
 
-        <div id="ss-result" class="result" aria-live="polite" data-testid="ss-result"></div>
-
-        <div class="table-wrap">
-          <table class="data" id="ss-table" aria-label="Required n by margin of error">
-            <thead><tr><th>Margin of error (±%)</th><th>Required n</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- MOE PANEL -->
-      <div id="panel-moe" class="tabpanel" role="tabpanel" aria-labelledby="tab-moe">
-        <div class="grid cols-2" style="margin-top:14px">
-          <div class="field">
-            <label for="moe-n">Completed sample n</label>
-            <input id="moe-n" type="number" inputmode="decimal" step="1" min="2" value="400" data-testid="moe-n" />
-          </div>
-          <div class="field">
-            <label for="moe-conf">Confidence level</label>
-            <select id="moe-conf" data-testid="moe-conf">
-              <option value="90">90%</option>
-              <option value="95" selected>95%</option>
-              <option value="99">99%</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="moe-p">Expected proportion p (%)</label>
-            <input id="moe-p" type="number" inputmode="decimal" step="1" min="1" max="99" value="50" data-testid="moe-p" />
-          </div>
-          <div class="field">
-            <label for="moe-N">Population size (optional)</label>
-            <input id="moe-N" type="text" inputmode="decimal" placeholder="leave blank for very large" data-testid="moe-N" />
-          </div>
-          <div class="field">
-            <label for="moe-deff">Design effect</label>
-            <input id="moe-deff" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="1.0" data-testid="moe-deff" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn subtle" type="button" id="moe-copy" data-testid="moe-copy">Copy result</button>
-          <button class="btn subtle" type="button" id="moe-share" data-testid="moe-share">Share link</button>
-          <button class="btn subtle" type="button" id="moe-reset" data-testid="moe-reset">Reset</button>
-        </div>
-
-        <div id="moe-result" class="result" aria-live="polite" data-testid="moe-result"></div>
-      </div>
-
-      <!-- QUOTA PLANNER PANEL -->
-      <div id="panel-quota" class="tabpanel" role="tabpanel" aria-labelledby="tab-quota">
-        <div class="grid cols-2" style="margin-top:14px">
-          <div class="field">
-            <label for="q-total">Total sample size</label>
-            <input id="q-total" type="number" inputmode="decimal" step="1" min="1" value="1000" data-testid="q-total" />
-          </div>
-          <div class="field">
-            <label for="q-method">Allocation method</label>
-            <select id="q-method" data-testid="q-method">
-              <option value="proportional" selected>Proportional to population</option>
-              <option value="equal">Equal per cell</option>
-              <option value="min-base">Proportional with a minimum per cell</option>
-            </select>
-          </div>
-          <div class="field" id="q-minbase-field">
-            <label for="q-minbase">Minimum per cell</label>
-            <input id="q-minbase" type="number" inputmode="decimal" step="1" min="0" value="100" data-testid="q-minbase" />
-            <div class="hint">Used only for "Proportional with a minimum per cell".</div>
-          </div>
-          <div class="field">
-            <label for="q-conf">Confidence for cell MOE</label>
-            <select id="q-conf" data-testid="q-conf">
-              <option value="90">90%</option>
-              <option value="95" selected>95%</option>
-              <option value="99">99%</option>
-            </select>
+            <div class="panel panel--result">
+              <div class="panel__head"><span class="stamp stamp--sunset">THE TARGET</span></div>
+              <div class="target-wrap">
+                <svg id="moe-target" class="target" viewBox="0 0 320 320" aria-hidden="true">
+                  <circle cx="160" cy="160" r="150" fill="#FFF3DC" stroke="#170B26" stroke-width="4"/>
+                  <circle id="ring-4" cx="160" cy="160" r="130" fill="#3FA9F5" stroke="#170B26" stroke-width="3"/>
+                  <circle id="ring-3" cx="160" cy="160" r="100" fill="#FF7A1A" stroke="#170B26" stroke-width="3"/>
+                  <circle id="ring-2" cx="160" cy="160" r="70" fill="#FFC93C" stroke="#170B26" stroke-width="3"/>
+                  <circle id="ring-1" cx="160" cy="160" r="38" fill="#FF3D81" stroke="#170B26" stroke-width="3"/>
+                  <circle id="ring-0" cx="160" cy="160" r="14" fill="#170B26"/>
+                  <g id="arrow" transform="translate(220,90) rotate(45)">
+                    <rect x="-55" y="-3" width="55" height="6" fill="#5B2A86" stroke="#170B26" stroke-width="2"/>
+                    <polygon points="0,-8 14,0 0,8" fill="#170B26"/>
+                    <polygon points="-55,-6 -65,0 -55,6" fill="#FFC93C" stroke="#170B26" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div id="moe-result" class="result" aria-live="polite" data-testid="moe-result"></div>
+            </div>
           </div>
         </div>
 
-        <h3 style="margin-top:16px">Cells (label + population share %)</h3>
-        <div id="q-cells" class="rowlist" data-testid="q-cells"></div>
-        <div class="btn-row">
-          <button class="btn subtle" type="button" id="q-add" data-testid="q-add">+ Add cell</button>
-          <button class="btn subtle" type="button" id="q-normalise" data-testid="q-normalise">Normalise shares to 100%</button>
-        </div>
-        <div id="q-share-alert"></div>
+        <!-- QUOTA PLANNER PANEL -->
+        <div id="panel-quota" class="tabpanel" role="tabpanel" aria-labelledby="tab-quota">
+          <div class="arcade__grid">
+            <div class="panel panel--inputs">
+              <div class="panel__head"><span class="stamp stamp--flamingo">TEAM BUILDER</span></div>
+              <div class="grid cols-2">
+                <div class="field">
+                  <label for="q-total">Total sample size</label>
+                  <input id="q-total" type="number" inputmode="decimal" step="1" min="1" value="1000" data-testid="q-total" />
+                </div>
+                <div class="field">
+                  <label for="q-method">Allocation method</label>
+                  <select id="q-method" data-testid="q-method">
+                    <option value="proportional" selected>Proportional to population</option>
+                    <option value="equal">Equal per cell</option>
+                    <option value="min-base">Proportional with a minimum per cell</option>
+                  </select>
+                </div>
+                <div class="field" id="q-minbase-field">
+                  <label for="q-minbase">Minimum per cell</label>
+                  <input id="q-minbase" type="number" inputmode="decimal" step="1" min="0" value="100" data-testid="q-minbase" />
+                  <div class="hint">Only used with "Proportional with a minimum per cell"</div>
+                </div>
+                <div class="field">
+                  <label for="q-conf">Confidence for cell MOE</label>
+                  <select id="q-conf" data-testid="q-conf">
+                    <option value="90">90%</option>
+                    <option value="95" selected>95%</option>
+                    <option value="99">99%</option>
+                  </select>
+                </div>
+              </div>
 
-        <div class="check-row">
-          <input id="q-interlock" type="checkbox" data-testid="q-interlock" />
-          <label for="q-interlock">Interlock with a second variable (e.g. city × NCCS)</label>
-        </div>
-        <div id="q-cols-wrap" hidden>
-          <h3>Second variable cells (label + share %)</h3>
-          <div id="q-cols" class="rowlist" data-testid="q-cols"></div>
-          <div class="btn-row">
-            <button class="btn subtle" type="button" id="q-col-add" data-testid="q-col-add">+ Add column</button>
-            <button class="btn subtle" type="button" id="q-col-normalise" data-testid="q-col-normalise">Normalise to 100%</button>
+              <h3 class="section-title">Cells <small>(label + population share %)</small></h3>
+              <div id="q-cells" class="rowlist stickerlist" data-testid="q-cells"></div>
+              <div class="btn-row">
+                <button class="btn btn--key" type="button" id="q-add" data-testid="q-add">+ Add cell</button>
+                <button class="btn btn--key" type="button" id="q-normalise" data-testid="q-normalise">Normalise to 100%</button>
+              </div>
+              <div id="q-share-alert"></div>
+
+              <div class="check-row">
+                <input id="q-interlock" type="checkbox" data-testid="q-interlock" />
+                <label for="q-interlock">Interlock with a second variable (e.g. city × NCCS)</label>
+              </div>
+              <div id="q-cols-wrap" hidden>
+                <h3 class="section-title">Second variable <small>(label + share %)</small></h3>
+                <div id="q-cols" class="rowlist stickerlist" data-testid="q-cols"></div>
+                <div class="btn-row">
+                  <button class="btn btn--key" type="button" id="q-col-add" data-testid="q-col-add">+ Add column</button>
+                  <button class="btn btn--key" type="button" id="q-col-normalise" data-testid="q-col-normalise">Normalise to 100%</button>
+                </div>
+                <div id="q-col-share-alert"></div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn--key" type="button" id="q-copy" data-testid="q-copy">Copy result</button>
+                <button class="btn btn--key" type="button" id="q-share" data-testid="q-share">Share link</button>
+                <button class="btn btn--key btn--primary" type="button" id="q-csv" data-testid="q-csv">Download CSV</button>
+                <button class="btn btn--key" type="button" id="q-reset" data-testid="q-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="panel panel--result">
+              <div class="panel__head"><span class="stamp stamp--sunset">THE ROSTER</span></div>
+              <div id="q-result" class="result" aria-live="polite" data-testid="q-result"></div>
+            </div>
           </div>
-          <div id="q-col-share-alert"></div>
-        </div>
 
-        <div class="btn-row">
-          <button class="btn subtle" type="button" id="q-copy" data-testid="q-copy">Copy result</button>
-          <button class="btn subtle" type="button" id="q-share" data-testid="q-share">Share link</button>
-          <button class="btn primary" type="button" id="q-csv" data-testid="q-csv">Download CSV</button>
-          <button class="btn subtle" type="button" id="q-reset" data-testid="q-reset">Reset</button>
+          <div class="table-wrap">
+            <div class="panel__head"><span class="stamp stamp--grape">PLAN TABLE</span></div>
+            <table class="data" id="q-table" aria-label="Quota plan">
+              <thead>
+                <tr>
+                  <th>Cell</th>
+                  <th>Pop share</th>
+                  <th>Planned n</th>
+                  <th>Sample share</th>
+                  <th>MOE (±%)</th>
+                  <th>Weight</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-wrap" id="q-grid-wrap" hidden>
+            <div class="panel__head"><span class="stamp stamp--lagoon">INTERLOCK GRID</span></div>
+            <table class="data" id="q-grid" aria-label="Interlocked quotas">
+              <thead><tr><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
+      </section>
 
-        <div id="q-result" class="result" aria-live="polite" data-testid="q-result"></div>
-        <div class="table-wrap">
-          <table class="data" id="q-table" aria-label="Quota plan">
-            <thead>
-              <tr>
-                <th>Cell</th>
-                <th>Population share</th>
-                <th>Planned n</th>
-                <th>Sample share</th>
-                <th>MOE (±%)</th>
-                <th>Weight</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <div class="table-wrap" id="q-grid-wrap" hidden>
-          <h3>Interlocked grid (rows × columns)</h3>
-          <table class="data" id="q-grid" aria-label="Interlocked quotas">
-            <thead><tr><th></th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
+      <!-- Mobile sticky result bar -->
+      <div class="stickybar" id="stickybar" aria-hidden="true">
+        <button class="stickybar__toggle" type="button" aria-expanded="false" id="stickybar-toggle">
+          <span class="stickybar__label" id="stickybar-label">N</span>
+          <span class="stickybar__value" id="stickybar-value">—</span>
+          <span class="stickybar__caret">▲</span>
+        </button>
+        <div class="stickybar__body" id="stickybar-body"></div>
       </div>
     </section>
 
     <!-- Self-test region (hidden unless ?selftest=1) -->
     <section id="selftest-wrap" hidden aria-label="Self-test results">
-      <div class="card">
-        <h2>Self-test</h2>
+      <div class="panel">
+        <div class="panel__head"><span class="stamp stamp--lagoon">SELF-TEST</span></div>
         <div id="selftest" class="selftest" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- CONTENT -->
+    <!-- CONTENT: comic panels -->
     <article class="prose">
-      <section>
-        <h2>How to use it</h2>
+      <section class="comic">
+        <h2><span class="comic__title">How to use it</span></h2>
         <p>Open the tab you need. In <strong>Sample size</strong>, enter your confidence level, the margin of error you are willing to live with, the proportion you expect (50% if you have no idea), and optionally the population size, design effect and expected response or incidence. The tool tells you how many completes you need and how many invites or contacts that works out to.</p>
         <p>In <strong>Margin of error</strong>, enter the number of completes you have (or plan to have) and see how precise the headline result will be. This is the number to quote when a journalist, a client or a dissertation examiner asks "how accurate is that figure?".</p>
         <p>In <strong>Quota planner</strong>, enter your total sample, add one row per cell (city, age group, NCCS, whatever matters), and the tool splits the sample across cells, flags cells that are too small to read, calculates the weight you would need to restore population share and shows you the overall effective sample size and design effect from weighting.</p>
       </section>
 
-      <section>
-        <h2>How it's calculated</h2>
+      <section class="comic comic--alt">
+        <h2><span class="comic__title">How it's calculated</span></h2>
         <p>For a proportion, the sample size for a simple random sample is:</p>
-        <p><code>n₀ = z² × p × (1 − p) / e²</code></p>
+        <p class="formula"><code>n₀ = z² × p × (1 − p) / e²</code></p>
         <p>where <code>z</code> is the critical value for your confidence (1.6449 at 90%, 1.9600 at 95%, 2.5758 at 99%), <code>p</code> is the expected proportion as a decimal and <code>e</code> is the margin of error as a decimal. At 95%, ±5 percentage points and p = 0.5, that gives n₀ ≈ 384.15, which rounds up to 385.</p>
         <p>Multiply by the design effect to adjust for weighting or clustering: <code>n_eff = n₀ × DEFF</code>. Then apply the <strong>finite population correction</strong> when the universe is small:</p>
-        <p><code>n = n_eff / (1 + (n_eff − 1) / N)</code></p>
+        <p class="formula"><code>n = n_eff / (1 + (n_eff − 1) / N)</code></p>
         <p>Round up at the end. For a known response or incidence rate <em>r</em>, the number of invites or contacts you need is <code>⌈n / r⌉</code>.</p>
         <p>The margin of error for an observed proportion is:</p>
-        <p><code>MOE = z × √(DEFF × p × (1 − p) / n)</code></p>
+        <p class="formula"><code>MOE = z × √(DEFF × p × (1 − p) / n)</code></p>
         <p>multiplied by <code>√((N − n) / (N − 1))</code> when the population is finite. By convention it is reported in percentage points: a result of 40% with a ±3 point MOE means the true value is somewhere between roughly 37% and 43%.</p>
       </section>
 
-      <section>
-        <h2>Worked example</h2>
+      <section class="comic">
+        <h2><span class="comic__title">Worked example</span></h2>
         <p>Suppose you want to run a national survey in India at 95% confidence with a ±5 point margin of error. You have no prior information so you set p = 50%. The calculator returns 385 completes, which is the number most people quote. If you plan to compare four cities equally — Mumbai, Delhi NCR, Bengaluru and Chennai — 385 is not enough: each city would have about 96 completes and a margin of error of around ±10 points, which is far too wide to tell cities apart.</p>
         <p>Boosting to 1,000 completes split evenly across those four cities gives 250 per city. The MOE tab then reports roughly ±6.2 points per city at 95% confidence — still wide, but usable. If you then weight the cities back to their real population shares (say 40/30/20/10), the <strong>Kish</strong> formula shows the effective sample drops to about 833 and your overall design effect becomes 1.20 — the price you pay for an even sample is a modest loss of precision.</p>
       </section>
 
-      <section>
-        <h2>Planning quotas for subgroups</h2>
+      <section class="comic comic--alt">
+        <h2><span class="comic__title">Planning quotas for subgroups</span></h2>
         <p>When you report numbers by subgroup — city, age, NCCS, gender, category of user — every subgroup needs its own readable base. A common rule of thumb in market research is a <strong>minimum of 50 to 75 completes</strong> per subgroup for exploratory reads and <strong>100 or more</strong> when you want to quote percentages with reasonable confidence. The planner flags cells below 50 as too small to read.</p>
         <p>Use the "Proportional with a minimum per cell" method when real population shares would leave some cells too thin. The tool reserves the minimum for each cell first and distributes only the remainder proportionally. The largest-remainder rounding rule is used throughout so cells always sum back to your total.</p>
       </section>
 
-      <section>
-        <h2>Weighting and effective sample size</h2>
+      <section class="comic">
+        <h2><span class="comic__title">Weighting and effective sample size</span></h2>
         <p>If your sample and population shares do not match, you weight the data. The weight for each cell is <code>population share / sample share</code>. Weights at or near 1 cost you nothing. Very large or very small weights are expensive because they cut the effective sample size.</p>
         <p>The standard measure is the <strong>Kish effective sample size</strong>:</p>
-        <p><code>n_effective = (Σ nᵢ wᵢ)² / Σ (nᵢ wᵢ²)</code></p>
+        <p class="formula"><code>n_effective = (Σ nᵢ wᵢ)² / Σ (nᵢ wᵢ²)</code></p>
         <p>and the resulting design effect is <code>n / n_effective</code>. In the four-city example with 250 per city and population shares 40/30/20/10, the weights are 1.6, 1.2, 0.8 and 0.4, n_effective is 833.3 and the design effect is 1.20. The quota planner shows all of this live as you edit shares.</p>
       </section>
 
-      <section>
-        <h2>Frequently asked questions</h2>
+      <section class="comic comic--alt">
+        <h2><span class="comic__title">Frequently asked questions</span></h2>
         <details><summary>Why does the calculator keep showing 385?</summary><p>At 95% confidence, ±5 percentage points and p = 50% (the most cautious choice), the standard formula gives about 384.15, which rounds up to 385. Change the confidence, margin of error, p or add a population size and it will update.</p></details>
         <details><summary>Does population size really matter?</summary><p>Only for small populations. For a very large universe the sample size depends on confidence, p and margin of error, not on how many people exist. The finite population correction trims the required sample when you survey a sizeable share of a small universe, for example an office of 1,000 people.</p></details>
         <details><summary>What design effect should I use?</summary><p>If you plan to weight the data or use clustered sampling, start with 1.2 to 1.5. Cluster surveys with intra-cluster correlation can push the design effect to 2 or more. Use 1.0 only for a simple random sample with no weighting.</p></details>
@@ -351,12 +473,12 @@
       </section>
 
       <section class="more-tools">
-        <h2>More free tools</h2>
+        <h2><span class="comic__title">More free tools</span></h2>
         <ul>
-          <li><a href="/tools/sig-test/">Significance Test Calculator</a></li>
-          <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
-          <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
-          <li><a href="/tools/income-tax-calculator/">Income Tax Calculator: Old vs New Regime</a></li>
+          <li><a href="/tools/sig-test/" class="tool-chip">Significance Test Calculator</a></li>
+          <li><a href="/tools/nccs-isec/" class="tool-chip">NCCS &amp; ISEC Classifier</a></li>
+          <li><a href="/tools/8th-pay-commission/" class="tool-chip">8th Pay Commission Calculator</a></li>
+          <li><a href="/tools/income-tax-calculator/" class="tool-chip">Income Tax Calculator: Old vs New Regime</a></li>
         </ul>
       </section>
     </article>
@@ -369,7 +491,14 @@
     </div>
   </footer>
 
-  <script src="calc.js"></script>
-  <script src="app.js"></script>
+  <!-- Libraries (pinned, deferred). Page works without motion if any CDN fails. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+
+  <script src="./calc.js"></script>
+  <script src="./fx.js" defer></script>
+  <script src="./ui.js" defer></script>
 </body>
 </html>

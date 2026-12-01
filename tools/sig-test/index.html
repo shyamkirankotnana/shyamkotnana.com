@@ -7,16 +7,24 @@
     <meta name="description" content="Free online significance test calculator for survey crosstabs: two proportions, two means and pairwise sig letters. Works in your browser." />
     <link rel="canonical" href="https://shyamkotnana.com/tools/sig-test/" />
     <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#FF3D81" />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Significance Test Calculator for Survey Crosstabs" />
     <meta property="og:description" content="Free online significance test calculator for survey crosstabs: two proportions, two means and pairwise sig letters." />
     <meta property="og:url" content="https://shyamkotnana.com/tools/sig-test/" />
     <meta property="og:site_name" content="Shyam Kotnana" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://shyamkotnana.com/tools/sig-test/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Significance Test Calculator for Survey Crosstabs" />
     <meta name="twitter:description" content="Free online significance test calculator for survey crosstabs with sig letters." />
+    <meta name="twitter:image" content="https://shyamkotnana.com/tools/sig-test/og.png" />
 
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./styles.css" />
 
     <script type="application/ld+json">
       {
@@ -100,174 +108,272 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Decorative sunset sky -->
+    <div class="sky" aria-hidden="true">
+      <div class="sky-gradient"></div>
+      <svg class="sun" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <clipPath id="sunClip"><circle cx="200" cy="200" r="150"/></clipPath>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="#FFC93C" stroke="#170B26" stroke-width="6"/>
+        <g clip-path="url(#sunClip)" stroke="#170B26" stroke-width="6">
+          <rect x="50" y="210" width="300" height="12" fill="#FF7A1A"/>
+          <rect x="50" y="240" width="300" height="10" fill="#FF7A1A"/>
+          <rect x="50" y="266" width="300" height="8" fill="#FF3D81"/>
+          <rect x="50" y="288" width="300" height="6" fill="#FF3D81"/>
+          <rect x="50" y="306" width="300" height="5" fill="#5B2A86"/>
+        </g>
+      </svg>
+      <svg class="palm palm-l" viewBox="0 0 200 400" aria-hidden="true">
+        <rect x="90" y="150" width="20" height="250" fill="#170B26"/>
+        <path d="M100 150 C 20 120, 10 60, 40 20 C 50 60, 90 90, 100 140 Z" fill="#170B26"/>
+        <path d="M100 150 C 180 120, 190 60, 160 20 C 150 60, 110 90, 100 140 Z" fill="#170B26"/>
+        <path d="M100 150 C 30 170, 0 220, 20 260 C 50 220, 90 200, 100 160 Z" fill="#170B26"/>
+        <path d="M100 150 C 170 170, 200 220, 180 260 C 150 220, 110 200, 100 160 Z" fill="#170B26"/>
+      </svg>
+      <svg class="palm palm-r" viewBox="0 0 200 400" aria-hidden="true">
+        <rect x="90" y="150" width="20" height="250" fill="#170B26"/>
+        <path d="M100 150 C 20 120, 10 60, 40 20 C 50 60, 90 90, 100 140 Z" fill="#170B26"/>
+        <path d="M100 150 C 180 120, 190 60, 160 20 C 150 60, 110 90, 100 140 Z" fill="#170B26"/>
+        <path d="M100 150 C 30 170, 0 220, 20 260 C 50 220, 90 200, 100 160 Z" fill="#170B26"/>
+        <path d="M100 150 C 170 170, 200 220, 180 260 C 150 220, 110 200, 100 160 Z" fill="#170B26"/>
+      </svg>
+      <svg class="cloud cloud-1" viewBox="0 0 220 80" aria-hidden="true">
+        <g stroke="#170B26" stroke-width="4" fill="#FFF3DC">
+          <ellipse cx="60" cy="50" rx="50" ry="25"/>
+          <ellipse cx="120" cy="40" rx="40" ry="28"/>
+          <ellipse cx="170" cy="55" rx="40" ry="20"/>
+        </g>
+      </svg>
+      <svg class="cloud cloud-2" viewBox="0 0 220 80" aria-hidden="true">
+        <g stroke="#170B26" stroke-width="4" fill="#FFF3DC">
+          <ellipse cx="60" cy="50" rx="50" ry="25"/>
+          <ellipse cx="120" cy="40" rx="40" ry="28"/>
+          <ellipse cx="170" cy="55" rx="40" ry="20"/>
+        </g>
+      </svg>
+      <svg class="star star-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14l-6-4.5h7.5z" fill="#FFF3DC" stroke="#170B26" stroke-width="2"/></svg>
+      <svg class="star star-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14l-6-4.5h7.5z" fill="#FFC93C" stroke="#170B26" stroke-width="2"/></svg>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">Shyam Kotnana</a>
-        <a class="nav-link" href="/tools/">Tools</a>
+        <a class="brand" href="/tools/" data-testid="brand-logo">
+          <span class="brand-top">SHYAM KOTNANA</span>
+          <span class="brand-bot">· TOOLS</span>
+        </a>
+        <a class="nav-link" href="/tools/" data-testid="nav-tools">All tools →</a>
       </div>
     </header>
 
     <main id="main" class="container">
-      <h1>Significance Test Calculator for Survey Crosstabs</h1>
-      <p class="lede">A free, private, in-browser calculator for the two tests market researchers run all day: two proportions, two means, and pairwise sig letters across a crosstab row.</p>
+      <section class="hero">
+        <div class="eyebrow sticker">FREE · IN-BROWSER · NO SIGN-UP</div>
+        <h1 class="display">SIG&nbsp;TEST<span class="amp">·</span>ARCADE</h1>
+        <p class="lede">Settle the fight between two numbers. Two proportions, two means, or a whole crosstab row — your <strong>banner table</strong> decided in one tap.</p>
+      </section>
 
-      <section class="card" aria-label="Calculator">
+      <!-- Main calculator panel -->
+      <section class="card calc-card" aria-label="Calculator" data-testid="calc-card">
+        <div class="card-ribbon">VERSUS MODE</div>
+
         <div class="tabs" role="tablist" aria-label="Test type">
-          <button class="tab" role="tab" aria-selected="true" id="tab-prop" aria-controls="panel-prop" data-mode="prop">Two proportions</button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-mean" aria-controls="panel-mean" data-mode="mean" tabindex="-1">Two means</button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-cross" aria-controls="panel-cross" data-mode="cross" tabindex="-1">Crosstab row (sig letters)</button>
+          <button class="tab" role="tab" aria-selected="true" id="tab-prop" aria-controls="panel-prop" data-mode="prop" data-testid="tab-prop">Two proportions</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-mean" aria-controls="panel-mean" data-mode="mean" tabindex="-1" data-testid="tab-mean">Two means</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-cross" aria-controls="panel-cross" data-mode="cross" tabindex="-1" data-testid="tab-cross">Crosstab row</button>
         </div>
 
         <div class="confidence-row">
           <label for="confidence">Confidence</label>
-          <select id="confidence" aria-label="Confidence level">
+          <select id="confidence" aria-label="Confidence level" data-testid="confidence-select">
             <option value="0.90">90%</option>
             <option value="0.95" selected>95%</option>
             <option value="0.99">99%</option>
           </select>
+          <span class="hint-inline">higher = stricter</span>
         </div>
 
         <!-- Two proportions panel -->
         <section id="panel-prop" class="panel" role="tabpanel" aria-labelledby="tab-prop">
-          <div class="grid-2col">
-            <fieldset>
-              <legend>Group 1</legend>
+          <div class="versus">
+            <fieldset class="fighter fighter-pink" data-testid="fighter-1">
+              <legend><span class="corner-dot"></span>GROUP 1</legend>
               <label for="p-n1">Base n<sub>1</sub></label>
-              <input id="p-n1" type="number" inputmode="decimal" min="2" step="1" value="200" />
+              <input id="p-n1" type="number" inputmode="decimal" min="2" step="1" value="200" data-testid="p-n1" />
               <label for="p-p1">%</label>
-              <input id="p-p1" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="45" />
+              <input id="p-p1" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="45" data-testid="p-p1" />
             </fieldset>
-            <fieldset>
-              <legend>Group 2</legend>
+            <div class="vs-badge" aria-hidden="true">VS</div>
+            <fieldset class="fighter fighter-blue" data-testid="fighter-2">
+              <legend><span class="corner-dot"></span>GROUP 2</legend>
               <label for="p-n2">Base n<sub>2</sub></label>
-              <input id="p-n2" type="number" inputmode="decimal" min="2" step="1" value="200" />
+              <input id="p-n2" type="number" inputmode="decimal" min="2" step="1" value="200" data-testid="p-n2" />
               <label for="p-p2">%</label>
-              <input id="p-p2" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="35" />
+              <input id="p-p2" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="35" data-testid="p-p2" />
             </fieldset>
           </div>
-          <p class="errmsg" id="p-err" role="status"></p>
+          <p class="errmsg" id="p-err" role="status" data-testid="p-err"></p>
         </section>
 
         <!-- Two means panel -->
         <section id="panel-mean" class="panel" role="tabpanel" aria-labelledby="tab-mean" hidden>
-          <div class="grid-2col">
-            <fieldset>
-              <legend>Group 1</legend>
+          <div class="versus">
+            <fieldset class="fighter fighter-pink">
+              <legend><span class="corner-dot"></span>GROUP 1</legend>
               <label for="m-n1">Base n<sub>1</sub></label>
-              <input id="m-n1" type="number" inputmode="decimal" min="2" step="1" value="50" />
+              <input id="m-n1" type="number" inputmode="decimal" min="2" step="1" value="50" data-testid="m-n1" />
               <label for="m-m1">Mean</label>
-              <input id="m-m1" type="number" inputmode="decimal" step="0.01" value="7.2" />
+              <input id="m-m1" type="number" inputmode="decimal" step="0.01" value="7.2" data-testid="m-m1" />
               <label for="m-s1">Std. deviation</label>
-              <input id="m-s1" type="number" inputmode="decimal" min="0" step="0.01" value="1.5" />
+              <input id="m-s1" type="number" inputmode="decimal" min="0" step="0.01" value="1.5" data-testid="m-s1" />
             </fieldset>
-            <fieldset>
-              <legend>Group 2</legend>
+            <div class="vs-badge" aria-hidden="true">VS</div>
+            <fieldset class="fighter fighter-blue">
+              <legend><span class="corner-dot"></span>GROUP 2</legend>
               <label for="m-n2">Base n<sub>2</sub></label>
-              <input id="m-n2" type="number" inputmode="decimal" min="2" step="1" value="60" />
+              <input id="m-n2" type="number" inputmode="decimal" min="2" step="1" value="60" data-testid="m-n2" />
               <label for="m-m2">Mean</label>
-              <input id="m-m2" type="number" inputmode="decimal" step="0.01" value="6.6" />
+              <input id="m-m2" type="number" inputmode="decimal" step="0.01" value="6.6" data-testid="m-m2" />
               <label for="m-s2">Std. deviation</label>
-              <input id="m-s2" type="number" inputmode="decimal" min="0" step="0.01" value="1.8" />
+              <input id="m-s2" type="number" inputmode="decimal" min="0" step="0.01" value="1.8" data-testid="m-s2" />
             </fieldset>
           </div>
-          <p class="errmsg" id="m-err" role="status"></p>
+          <p class="errmsg" id="m-err" role="status" data-testid="m-err"></p>
         </section>
 
         <!-- Crosstab panel -->
         <section id="panel-cross" class="panel" role="tabpanel" aria-labelledby="tab-cross" hidden>
-          <p class="hint">Add 2 to 10 columns. UPPERCASE letters = significantly higher at 95%, lowercase = at 90%.</p>
-          <div id="cross-rows" class="cross-rows"></div>
+          <p class="hint">Add 2 to 10 columns. <b>UPPERCASE</b> letters = significantly higher at 95%, <b>lowercase</b> = at 90%.</p>
+          <div id="cross-rows" class="cross-rows" data-testid="cross-rows"></div>
           <div class="cross-buttons">
-            <button type="button" id="cross-add" class="btn-ghost">+ Add column</button>
+            <button type="button" id="cross-add" class="btn-ghost" data-testid="cross-add">+ Add column</button>
           </div>
-          <p class="errmsg" id="c-err" role="status"></p>
+          <p class="errmsg" id="c-err" role="status" data-testid="c-err"></p>
         </section>
 
-        <div class="actions">
-          <button type="button" id="btn-copy" class="btn">Copy result</button>
-          <button type="button" id="btn-share" class="btn">Share link</button>
-          <button type="button" id="btn-reset" class="btn-ghost">Reset</button>
+        <!-- The meter: the big readable answer -->
+        <div class="meter-wrap" data-testid="meter">
+          <div class="meter-labels"><span>same–same</span><span>clearly different</span></div>
+          <div class="meter-track">
+            <div class="meter-fill" id="meter-fill"></div>
+            <div class="meter-marker" id="meter-marker"></div>
+          </div>
+          <div class="meter-value" id="meter-value" aria-live="polite">—</div>
         </div>
 
-        <div id="results" class="results" aria-live="polite" aria-atomic="true"></div>
+        <div class="actions">
+          <button type="button" id="btn-copy" class="btn" data-testid="btn-copy">Copy result</button>
+          <button type="button" id="btn-share" class="btn" data-testid="btn-share">Share link</button>
+          <button type="button" id="btn-reset" class="btn-ghost" data-testid="btn-reset">Reset</button>
+        </div>
+
+        <!-- Stamp slams over the result -->
+        <div class="stamp-wrap" aria-hidden="true">
+          <div class="stamp" id="stamp"></div>
+        </div>
+
+        <div id="results" class="results" aria-live="polite" aria-atomic="true" data-testid="results"></div>
       </section>
 
-      <section class="card prose" aria-label="Guide">
-        <h2>How to use this calculator</h2>
+      <!-- Sticky mobile result bar -->
+      <div class="mobile-bar" id="mobile-bar" data-testid="mobile-bar" aria-hidden="true">
+        <button type="button" class="mobile-bar-toggle" id="mobile-bar-toggle">
+          <span class="mb-dot" id="mb-dot"></span>
+          <span class="mb-text" id="mb-text">Tap to see the full result</span>
+          <span class="mb-arrow">▲</span>
+        </button>
+      </div>
+
+      <!-- Guide panels -->
+      <section class="card prose comic" aria-label="Guide">
+        <h2 class="panel-head"><span class="panel-tag">PANEL 1</span>How to use this calculator</h2>
         <p>Pick a tab for the test you need. For percentage questions (yes/no, top-2-box, brand consideration) use <strong>Two proportions</strong>. For rating or scale means use <strong>Two means</strong>. For a whole crosstab row where you want to see which columns are significantly higher than which, use <strong>Crosstab row</strong>. Type your base sizes and values straight from your banner table. Everything recalculates as you type. Nothing is uploaded; the maths runs in your browser.</p>
 
-        <h2>How it is calculated</h2>
+        <h2 class="panel-head"><span class="panel-tag">PANEL 2</span>How it is calculated</h2>
         <p><strong>Two proportions.</strong> Under the null hypothesis the two groups share one true proportion, so we pool them to estimate it. With x<sub>1</sub>=n<sub>1</sub>p<sub>1</sub> and x<sub>2</sub>=n<sub>2</sub>p<sub>2</sub>:</p>
-        <pre>p = (x1 + x2) / (n1 + n2)
+        <pre class="code-sticker">p = (x1 + x2) / (n1 + n2)
 SE_pooled = sqrt( p (1 − p) (1/n1 + 1/n2) )
 z = (p1 − p2) / SE_pooled
 p-value = 2 · (1 − Φ(|z|))</pre>
         <p>The confidence interval of the difference uses the unpooled standard error, because the interval is about the difference itself and makes no null assumption:</p>
-        <pre>SE_unpooled = sqrt( p1(1−p1)/n1 + p2(1−p2)/n2 )
+        <pre class="code-sticker">SE_unpooled = sqrt( p1(1−p1)/n1 + p2(1−p2)/n2 )
 CI = (p1 − p2) ± z* · SE_unpooled</pre>
         <p><strong>Two means (Welch).</strong> When variances may differ, Welch's t-test is the honest choice:</p>
-        <pre>SE = sqrt( s1²/n1 + s2²/n2 )
+        <pre class="code-sticker">SE = sqrt( s1²/n1 + s2²/n2 )
 t = (m1 − m2) / SE
 df = (s1²/n1 + s2²/n2)² / ( (s1²/n1)²/(n1−1) + (s2²/n2)²/(n2−1) )</pre>
         <p>The Student-t CDF here is computed from the regularized incomplete beta function evaluated with a Lentz continued fraction, so p-values and critical values are accurate to many decimals without needing a table.</p>
 
-        <h2>Worked example</h2>
+        <h2 class="panel-head"><span class="panel-tag">PANEL 3</span>Worked example</h2>
         <p>Suppose column A has a top-2-box of 45% on a base of 200 and column B has 35% on a base of 200. Pooled proportion is 0.40, pooled SE is √(0.24·0.01) = 0.04899, so z = 0.10 / 0.04899 = 2.041 and the two-tailed p-value is 0.0412. That is below 0.05, so A is significantly higher than B at 95%. The unpooled SE for the interval is √(0.45·0.55/200 + 0.35·0.65/200) = 0.04873, giving a 95% confidence interval of the difference of +0.4 to +19.6 percentage points. In a banner table A would get an uppercase B next to it.</p>
 
-        <h2>Reading sig letters in a crosstab</h2>
+        <h2 class="panel-head"><span class="panel-tag">PANEL 4</span>Reading sig letters in a crosstab</h2>
         <p>Each column is given a letter (A, B, C …). Under a column's percentage, you see the letters of the columns it is significantly <em>higher</em> than. Uppercase means the test cleared the 95% level, lowercase means it only cleared 90%. The letters are read from the column you are looking at, outwards; a column never prints its own letter. The pairwise comparisons here are stand-alone two-proportion z-tests; they do not apply a multiple-comparison correction by default, which matches how most banner table software behaves.</p>
 
-        <h2>Common mistakes</h2>
+        <h2 class="panel-head"><span class="panel-tag">PANEL 5</span>Common mistakes</h2>
         <p><strong>Dependent samples.</strong> If both columns come from the same respondents (say pre and post), a two-sample test is wrong. You want a paired test, usually McNemar's for proportions. <strong>Multiple comparisons.</strong> Running many pairwise tests inflates the chance of a false positive. For a wide crosstab, treat anything that is only borderline significant as directional. <strong>Tiny bases.</strong> If n·p or n·(1−p) is below 5, the normal approximation breaks down; the calculator warns you. Consider Fisher's exact test or wider confidence intervals. <strong>Weighting and design effect.</strong> Always test on the effective base (weighted base divided by the design effect), not the raw weighted base, or you will overstate significance.</p>
+      </section>
 
-        <h2>FAQ</h2>
-        <details>
+      <section class="card prose comic" aria-label="FAQ">
+        <h2 class="panel-head"><span class="panel-tag faq-tag">FAQ</span>Questions people ask</h2>
+        <details class="faq-sticker" open>
           <summary>What is the difference between 90% and 95% confidence?</summary>
           <p>A 95% test is stricter. It requires stronger evidence before calling a difference real, so you will see fewer significant differences but you are less likely to be fooled by noise. A 90% test is more lenient and useful for flagging directional reads in exploratory tables, which is why banner tables often show 95% in UPPERCASE letters and 90% in lowercase letters.</p>
         </details>
-        <details>
+        <details class="faq-sticker">
           <summary>Why use the pooled standard error for the test but unpooled for the confidence interval?</summary>
           <p>The null hypothesis says the two proportions are equal, so under the null we should estimate one common proportion by pooling both groups. That gives the most accurate standard error for the test statistic. The confidence interval describes the difference itself with no such assumption, so it uses each group's own proportion in an unpooled standard error.</p>
         </details>
-        <details>
+        <details class="faq-sticker">
           <summary>What if my base size is small?</summary>
           <p>The normal approximation underlying the z-test becomes unreliable when any of n·p or n·(1−p) is below 5. The calculator warns you in that case. With very small bases, prefer an exact test such as Fisher's exact test, and treat the numbers as directional only.</p>
         </details>
-        <details>
+        <details class="faq-sticker">
           <summary>What does the p-value actually mean?</summary>
           <p>The p-value is the probability of seeing a difference at least as large as the one you observed, if the two groups actually had the same underlying percentage. A small p-value means the data would be surprising under "no real difference", which is why we take it as evidence that a real difference exists.</p>
         </details>
-        <details>
+        <details class="faq-sticker">
           <summary>Can I use weighted bases?</summary>
           <p>Yes, but with care. Enter the effective base size, not the raw count. The effective base is the weighted base divided by the design effect from your weights. Using the raw weighted base will overstate significance because it ignores the loss of precision from weighting.</p>
         </details>
-        <details>
+        <details class="faq-sticker">
           <summary>Does this work for top-2-box or NPS-style scores?</summary>
           <p>For top-2-box or any percentage-based summary (yes to a statement, buy intent top-2, brand consideration), use the two proportions tab: enter the percentage and the base of each column. For mean ratings on a scale, use the two means tab with the mean, standard deviation and base. NPS as a net score has its own variance; a two-proportion test on promoters alone is often a safer practical approach.</p>
         </details>
       </section>
 
-      <section class="card" aria-label="More tools">
-        <h2>More free tools</h2>
+      <section class="card tools-card" aria-label="More tools">
+        <h2 class="panel-head"><span class="panel-tag">BONUS</span>More free tools</h2>
         <ul class="tool-list">
-          <li><a href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
-          <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
-          <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
-          <li><a href="/tools/income-tax-calculator/">Income Tax Calculator: Old vs New Regime</a></li>
+          <li><a href="/tools/sample-size/" data-testid="link-sample-size">Sample Size &amp; Quota Planner</a></li>
+          <li><a href="/tools/nccs-isec/" data-testid="link-nccs">NCCS &amp; ISEC Classifier</a></li>
+          <li><a href="/tools/8th-pay-commission/" data-testid="link-8pc">8th Pay Commission Calculator</a></li>
+          <li><a href="/tools/income-tax-calculator/" data-testid="link-tax">Income Tax Calculator: Old vs New Regime</a></li>
         </ul>
       </section>
 
-      <div id="selftest" class="card selftest" hidden></div>
+      <div id="selftest" class="card selftest" data-testid="selftest" hidden></div>
     </main>
 
     <footer class="site-footer">
-      <div class="container">
+      <div class="container footer-inner">
         <p>© 2026 Shyamkiran Kotnana · Free and open source (MIT)</p>
         <p><a href="/">Home</a> · <a href="/tools/">All tools</a></p>
       </div>
     </footer>
 
-    <script src="stats.js"></script>
-    <script src="app.js"></script>
+    <!-- Confetti canvas -->
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Libraries (pinned via jsDelivr). The page still works if any of these fail. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+
+    <!-- Core maths (byte-for-byte from source). Classic script before ui.js. -->
+    <script src="./stats.js"></script>
+    <script src="./ui.js" defer></script>
   </body>
 </html>

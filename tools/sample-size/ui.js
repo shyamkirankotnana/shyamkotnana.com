@@ -1,10 +1,14 @@
-/* app.js — DOM wiring for the Sample Size, MOE & Quota Planner.
- * Pure vanilla JS. Reads/writes URL query string, live recalculates,
- * supports copy/share/reset, and runs ?selftest=1 against calc.js.
+/* ui.js — DOM wiring for the Sunset Arcade edition.
+ * Mirrors every input, output, URL param, copy/share/reset, CSV export
+ * and self-test from the original app.js, adds playful feedback.
+ * Pure vanilla JS. Reads window.SSCalc (from calc.js).
+ * MIT © 2026 Shyamkiran Kotnana
  */
 (function () {
   "use strict";
   var C = window.SSCalc;
+  var FX = window.FX || {};
+
   var $ = function (id) { return document.getElementById(id); };
   var fmtN = function (x) {
     if (x == null || !isFinite(x)) return "—";
@@ -12,11 +16,15 @@
   };
   var fmt2 = function (x) { return (Math.round(x * 100) / 100).toFixed(2); };
   var fmt1 = function (x) { return (Math.round(x * 10) / 10).toFixed(1); };
+  function escapeAttr(s) { return String(s).replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function escapeHTML(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   // ---------- Tabs ----------
   var tabs = document.querySelectorAll('.tab');
   var panels = { sample: $("panel-sample"), moe: $("panel-moe"), quota: $("panel-quota") };
+  var activeTab = "sample";
   function activate(name) {
+    activeTab = name;
     tabs.forEach(function (t) {
       var on = t.id === "tab-" + name;
       t.setAttribute("aria-selected", on ? "true" : "false");
@@ -25,11 +33,10 @@
       panels[k].classList.toggle("active", k === name);
     });
     try { history.replaceState(null, "", setQuery({ tab: name })); } catch (e) {}
+    updateStickybar();
   }
   tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      activate(t.id.replace("tab-", ""));
-    });
+    t.addEventListener("click", function () { activate(t.id.replace("tab-", "")); });
   });
 
   // ---------- URL state ----------
@@ -72,14 +79,19 @@
       } catch (e) { flash(btn, "Press Ctrl+C"); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash(btn, "Copied"); }).catch(fallback);
-    } else { fallback(); }
+      navigator.clipboard.writeText(text).then(function () { flash(btn, "Copied"); burstFrom(btn); }).catch(fallback);
+    } else { fallback(); burstFrom(btn); }
   }
   function flash(btn, msg) {
     if (!btn) return;
     var old = btn.textContent;
     btn.textContent = msg;
     setTimeout(function () { btn.textContent = old; }, 1200);
+  }
+  function burstFrom(el) {
+    if (!el || !FX.confetti) return;
+    var r = el.getBoundingClientRect();
+    FX.confetti(r.left + r.width / 2, r.top + r.height / 2);
   }
 
   // ==================================================
@@ -106,11 +118,13 @@
     tbody.innerHTML = "";
     if (r.error) {
       box.innerHTML = '<div class="alert err">' + r.error + "</div>";
+      $("ss-crowd").innerHTML = "";
+      updateStickybar();
       return;
     }
     var parts = [];
     parts.push('<div class="label">Required completes</div>');
-    parts.push('<div class="big" data-testid="ss-n">' + fmtN(r.n) + '</div>');
+    parts.push('<div class="big" id="ss-big" data-testid="ss-n">' + fmtN(r.n) + '</div>');
     var meta = [];
     meta.push("at " + opts.confidence + "% confidence");
     meta.push("±" + fmt1(opts.moePct) + "% MOE");
@@ -134,6 +148,38 @@
       tr.innerHTML = "<td>±" + row.moe + "%</td><td>" + fmtN(row.n) + "</td>";
       tbody.appendChild(tr);
     });
+
+    // Tick the big number
+    var bigEl = $("ss-big");
+    if (FX.tickTo && bigEl) {
+      bigEl.textContent = "0";
+      FX.tickTo(bigEl, r.n, { duration: 650 });
+    }
+
+    renderCrowd(r.n);
+    updateStickybar();
+  }
+
+  // One icon per ~N/120 respondents (cap ~120 icons)
+  function renderCrowd(n) {
+    var crowd = $("ss-crowd");
+    if (!crowd) return;
+    crowd.innerHTML = "";
+    if (!n || n <= 0) return;
+    var MAX = 120;
+    var step = Math.max(1, Math.ceil(n / MAX));
+    var count = Math.min(MAX, Math.ceil(n / step));
+    var classes = ["", "c-f", "c-l", "c-s", "c-g", "c-m"];
+    var nodes = [];
+    for (var i = 0; i < count; i++) {
+      var d = document.createElement("div");
+      d.className = "crowd__p " + classes[i % classes.length];
+      d.title = "~" + step + " respondents";
+      crowd.appendChild(d);
+      nodes.push(d);
+    }
+    if (FX.popIn) FX.popIn(nodes);
+    else nodes.forEach(function (n) { n.style.opacity = 1; n.style.transform = "none"; });
   }
 
   function syncSSFromQuery(q) {
@@ -190,7 +236,7 @@
   });
 
   // ==================================================
-  // TAB 2 — Margin of error
+  // TAB 2 — Margin of error (with archery target)
   // ==================================================
   var moeInputs = ["moe-n", "moe-conf", "moe-p", "moe-N", "moe-deff"];
 
@@ -208,10 +254,10 @@
     var opts = readMOE();
     var r = C.marginOfError(opts);
     var box = $("moe-result");
-    if (r.error) { box.innerHTML = '<div class="alert err">' + r.error + "</div>"; return; }
+    if (r.error) { box.innerHTML = '<div class="alert err">' + r.error + "</div>"; updateStickybar(); return; }
     var parts = [];
     parts.push('<div class="label">Margin of error</div>');
-    parts.push('<div class="big" data-testid="moe-value">±' + fmt2(r.moePct) + ' pp</div>');
+    parts.push('<div class="big" id="moe-big" data-testid="moe-value">±' + fmt2(r.moePct) + ' pp</div>');
     var meta = [];
     meta.push("n = " + fmtN(opts.n));
     meta.push(opts.confidence + "% confidence");
@@ -224,6 +270,26 @@
     if (opts.N) parts.push("<dt>Without finite population correction</dt><dd>±" + fmt2(r.moePctNoFPC) + " pp</dd>");
     parts.push("</dl>");
     box.innerHTML = parts.join("");
+
+    // Target: rings shrink as moePct shrinks. Arrow moves towards bullseye.
+    // moePct range: ~0.3 (near perfect) to ~15 (very loose)
+    var moe = r.moePct || 0.1;
+    // Scale ring radii. Baseline: ring-4 starts at 130, ring-1 at 38.
+    var scale = Math.min(1.1, Math.max(0.35, moe / 5)); // at ±5 pp -> 1.0
+    function sr(id, base) { var c = $(id); if (c) c.setAttribute("r", String(Math.round(base * scale))); }
+    sr("ring-4", 130); sr("ring-3", 100); sr("ring-2", 70); sr("ring-1", 38);
+    // Arrow: closer to center when moe is small, confidence is high.
+    var dist = Math.min(120, Math.max(8, moe * 10));
+    var arrow = $("arrow");
+    if (arrow) {
+      // Position arrow at angle 45deg from centre (160,160)
+      var ang = -45 * Math.PI / 180;
+      var cx = 160 + Math.cos(ang) * dist;
+      var cy = 160 + Math.sin(ang) * dist;
+      arrow.setAttribute("transform", "translate(" + cx + "," + cy + ") rotate(45)");
+    }
+
+    updateStickybar();
   }
 
   moeInputs.forEach(function (id) {
@@ -318,9 +384,9 @@
         onChange();
       });
     });
+    // Pop-in sticker feedback
+    if (FX.popIn) FX.popIn(container.querySelectorAll(".row"));
   }
-  function escapeAttr(s) { return String(s).replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
-  function escapeHTML(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   function sumShares(arr) { return arr.reduce(function (a, b) { return a + (Number(b.share) || 0); }, 0); }
 
@@ -328,10 +394,10 @@
     var sum = sumShares(arr);
     var box = $(targetId);
     if (Math.abs(sum - 100) < 0.05) {
-      box.innerHTML = '<div class="alert ok">Shares add to 100%.</div>';
+      box.innerHTML = '<div class="alert ok">Shares add to 100%. ✓</div>';
       return;
     }
-    box.innerHTML = '<div class="alert warn">Shares add to ' + fmt2(sum) + '%. <button class="btn subtle" type="button" data-normalise="' + normaliseId + '">Normalise</button></div>';
+    box.innerHTML = '<div class="alert warn">Shares add to ' + fmt2(sum) + '%. <button class="btn btn--small" type="button" data-normalise="' + normaliseId + '">Normalise</button></div>';
     var btn = box.querySelector("[data-normalise]");
     if (btn) btn.addEventListener("click", function () { $(normaliseId).click(); });
   }
@@ -377,7 +443,7 @@
     var box = $("q-result");
     var parts = [];
     parts.push('<div class="label">Plan summary</div>');
-    parts.push('<div class="big" data-testid="q-sum">' + fmtN(sumAlloc) + ' total</div>');
+    parts.push('<div class="big" id="q-big" data-testid="q-sum">' + fmtN(sumAlloc) + ' total</div>');
     parts.push('<dl class="kv">');
     parts.push("<dt>Cells</dt><dd>" + alloc.length + "</dd>");
     parts.push("<dt>Smallest cell</dt><dd>" + fmtN(Math.min.apply(null, alloc.map(function (a) { return a.n; }))) + "</dd>");
@@ -388,6 +454,24 @@
       parts.push('<div class="alert warn">Rounded allocation sums to ' + fmtN(sumAlloc) + " vs requested " + fmtN(total) + ". Check shares.</div>");
     }
     box.innerHTML = parts.join("");
+
+    var bigEl = $("q-big");
+    if (FX.tickTo && bigEl) {
+      bigEl.textContent = "0 total";
+      var target = sumAlloc;
+      // custom tick preserving " total" suffix
+      if (window.anime && !(FX.reduced)) {
+        var obj = { v: 0 };
+        window.anime.remove(obj);
+        window.anime({
+          targets: obj, v: target, duration: 650, easing: "easeOutCubic", round: 1,
+          update: function () { bigEl.textContent = Math.round(obj.v).toLocaleString("en-IN") + " total"; },
+          complete: function () { bigEl.textContent = target.toLocaleString("en-IN") + " total"; }
+        });
+      } else {
+        bigEl.textContent = target.toLocaleString("en-IN") + " total";
+      }
+    }
 
     // Interlock
     var interlockOn = $("q-interlock").checked;
@@ -412,6 +496,7 @@
     }
 
     try { history.replaceState(null, "", setQuery(qQueryObj())); } catch (e) {}
+    updateStickybar();
   }
 
   function qQueryObj() {
@@ -546,11 +631,52 @@
     a.href = url; a.download = "quota-plan.csv";
     document.body.appendChild(a); a.click();
     setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+    burstFrom(this);
   });
   function csvEsc(s) {
     s = String(s == null ? "" : s);
     if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
+  }
+
+  // ==================================================
+  // STICKY BAR — mobile only, mirrors active tab result
+  // ==================================================
+  function updateStickybar() {
+    var bar = $("stickybar");
+    if (!bar) return;
+    var label = $("stickybar-label");
+    var value = $("stickybar-value");
+    var body = $("stickybar-body");
+    if (activeTab === "sample") {
+      var r = C.sampleSize(readSS());
+      if (r.error) { label.textContent = "N"; value.textContent = "—"; body.textContent = r.error; return; }
+      label.textContent = "COMPLETES";
+      value.textContent = fmtN(r.n);
+      body.textContent = r.contacts != null
+        ? "Invites: " + fmtN(r.contacts) + " at " + fmt1(r.incidencePct) + "% incidence"
+        : "Tap the tabs above to switch calculators.";
+    } else if (activeTab === "moe") {
+      var m = C.marginOfError(readMOE());
+      if (m.error) { label.textContent = "MOE"; value.textContent = "—"; body.textContent = m.error; return; }
+      label.textContent = "MOE";
+      value.textContent = "±" + fmt2(m.moePct) + " pp";
+      body.textContent = "Range: " + fmt2(m.low) + "% to " + fmt2(m.high) + "%";
+    } else {
+      var tot = Math.max(0, Math.round(Number($("q-total").value) || 0));
+      label.textContent = "PLAN";
+      value.textContent = fmtN(tot);
+      body.textContent = cells.length + " cells allocated.";
+    }
+  }
+  var sbToggle = $("stickybar-toggle");
+  if (sbToggle) {
+    sbToggle.addEventListener("click", function () {
+      var bar = $("stickybar");
+      var on = !bar.classList.contains("is-open");
+      bar.classList.toggle("is-open", on);
+      sbToggle.setAttribute("aria-expanded", on ? "true" : "false");
+    });
   }
 
   // ==================================================
@@ -567,6 +693,7 @@
     renderCells();
     renderCols();
     renderQuota();
+    updateStickybar();
 
     if (q.selftest === "1") runSelfTest();
   }
@@ -585,9 +712,13 @@
       lines.push('<div class="' + cls + '">[' + tag + '] ' + escapeHTML(r.name) + ' — got ' + escapeHTML(String(r.got)) + ' (expected ' + escapeHTML(String(r.expected)) + ')</div>');
       try { console.log("[selftest] " + tag + " " + r.name + " got=" + r.got + " expected=" + r.expected); } catch (e) {}
     });
-    var head = '<div><strong>' + (failed === 0 ? "All tests PASS" : failed + " FAIL / " + passed + " PASS") + '</strong></div>';
+    var total = results.length;
+    var headline = failed === 0
+      ? "SELFTEST PASS " + passed + "/" + total
+      : "SELFTEST FAIL " + failed + "/" + total + " (passed " + passed + "/" + total + ")";
+    var head = '<div><strong>' + headline + '</strong></div>';
     box.innerHTML = head + lines.join("");
-    try { console.log("[selftest] summary: " + passed + " pass, " + failed + " fail"); } catch (e) {}
+    try { console.log("[selftest] " + headline); } catch (e) {}
   }
 
   if (document.readyState === "loading") {
