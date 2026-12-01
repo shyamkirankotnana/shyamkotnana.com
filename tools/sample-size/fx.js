@@ -34,7 +34,7 @@
       window.gsap.registerPlugin(window.ScrollTrigger);
       window.gsap.utils.toArray(".comic").forEach(function (el, i) {
         window.gsap.from(el, {
-          opacity: 0, y: 40, rotate: (i % 2 === 0 ? -1.5 : 1.5), duration: .7, ease: "back.out(1.6)",
+          opacity: 0, y: 24, duration: .6, ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 85%" }
         });
       });
@@ -44,14 +44,6 @@
           scrollTrigger: { trigger: el, start: "top 90%" }
         });
       });
-      // Parallax: sun + palms
-      var sun = document.querySelector(".scene__sun");
-      var palms = document.querySelector(".scene__palms");
-      if (sun) window.gsap.to(sun, { y: -120, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom top", scrub: true } });
-      if (palms) window.gsap.to(palms, { y: 40, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom top", scrub: true } });
-      // Cloud drift
-      window.gsap.to(".scene__cloud--1", { x: "+=80", duration: 18, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      window.gsap.to(".scene__cloud--2", { x: "-=70", duration: 22, repeat: -1, yoyo: true, ease: "sine.inOut" });
     } catch (e) { /* no-op */ }
   }
 
@@ -112,6 +104,7 @@
 
   // Confetti burst (small, from a point)
   FX.confetti = function (x, y) {
+    return; // serious tool: no confetti
     if (reduced || !FX.hasAnime()) return;
     var colours = ["#FF3D81", "#FF7A1A", "#FFC93C", "#00C9A7", "#3FA9F5", "#5B2A86"];
     var pieces = [];

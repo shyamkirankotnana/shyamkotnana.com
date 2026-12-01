@@ -118,7 +118,7 @@
     tbody.innerHTML = "";
     if (r.error) {
       box.innerHTML = '<div class="alert err">' + r.error + "</div>";
-      $("ss-crowd").innerHTML = "";
+      if (window.Crowd) window.Crowd.show(0); else $("ss-crowd").innerHTML = "";
       updateStickybar();
       return;
     }
@@ -162,6 +162,7 @@
 
   // One icon per ~N/120 respondents (cap ~120 icons)
   function renderCrowd(n) {
+    if (window.Crowd) { window.Crowd.show(n); return; }
     var crowd = $("ss-crowd");
     if (!crowd) return;
     crowd.innerHTML = "";
@@ -255,6 +256,7 @@
     var r = C.marginOfError(opts);
     var box = $("moe-result");
     if (r.error) { box.innerHTML = '<div class="alert err">' + r.error + "</div>"; updateStickybar(); return; }
+    if (window.Range) window.Range.show(opts.pPct, r.moePct, r.low, r.high);
     var parts = [];
     parts.push('<div class="label">Margin of error</div>');
     parts.push('<div class="big" id="moe-big" data-testid="moe-value">±' + fmt2(r.moePct) + ' pp</div>');
@@ -270,24 +272,6 @@
     if (opts.N) parts.push("<dt>Without finite population correction</dt><dd>±" + fmt2(r.moePctNoFPC) + " pp</dd>");
     parts.push("</dl>");
     box.innerHTML = parts.join("");
-
-    // Target: rings shrink as moePct shrinks. Arrow moves towards bullseye.
-    // moePct range: ~0.3 (near perfect) to ~15 (very loose)
-    var moe = r.moePct || 0.1;
-    // Scale ring radii. Baseline: ring-4 starts at 130, ring-1 at 38.
-    var scale = Math.min(1.1, Math.max(0.35, moe / 5)); // at ±5 pp -> 1.0
-    function sr(id, base) { var c = $(id); if (c) c.setAttribute("r", String(Math.round(base * scale))); }
-    sr("ring-4", 130); sr("ring-3", 100); sr("ring-2", 70); sr("ring-1", 38);
-    // Arrow: closer to center when moe is small, confidence is high.
-    var dist = Math.min(120, Math.max(8, moe * 10));
-    var arrow = $("arrow");
-    if (arrow) {
-      // Position arrow at angle 45deg from centre (160,160)
-      var ang = -45 * Math.PI / 180;
-      var cx = 160 + Math.cos(ang) * dist;
-      var cy = 160 + Math.sin(ang) * dist;
-      arrow.setAttribute("transform", "translate(" + cx + "," + cy + ") rotate(45)");
-    }
 
     updateStickybar();
   }
