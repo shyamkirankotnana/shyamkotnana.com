@@ -1,0 +1,503 @@
+/* app.js — DOM wiring for the Significance Test Calculator
+ * Uses SigStats from stats.js. No DOM access in stats.js. */
+
+(function () {
+  "use strict";
+  var S = window.SigStats;
+
+  var state = {
+    mode: "prop",
+    confidence: 0.95,
+    cross: [
+      { label: "A", n: 300, p: 45 },
+      { label: "B", n: 280, p: 38 },
+      { label: "C", n: 320, p: 52 },
+    ],
+  };
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, d) { d = d == null ? 4 : d; return Number(x).toFixed(d); }
+  function fmtPct(x, d) { d = d == null ? 1 : d; return Number(x * 100).toFixed(d) + "%"; }
+  function fmtPp(x, d) { d = d == null ? 1 : d; return (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + " pp"; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function clampInt(v, min) {
+    v = parseFloat(v);
+    if (!isFinite(v)) return NaN;
+    v = Math.floor(v);
+    if (v < min) return NaN;
+    return v;
+  }
+  function numOrNaN(v) {
+    v = parseFloat(v);
+    return isFinite(v) ? v : NaN;
+  }
+
+  // ---------- tabs ----------
+  function selectTab(mode) {
+    state.mode = mode;
+    ["prop", "mean", "cross"].forEach(function (m) {
+      var tab = $("tab-" + m);
+      var panel = $("panel-" + m);
+      var on = m === mode;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.setAttribute("tabindex", on ? "0" : "-1");
+      panel.hidden = !on;
+    });
+    recalc();
+  }
+
+  // ---------- Two proportions ----------
+  function readProp() {
+    var n1 = clampInt($("p-n1").value, 2);
+    var p1 = numOrNaN($("p-p1").value);
+    var n2 = clampInt($("p-n2").value, 2);
+    var p2 = numOrNaN($("p-p2").value);
+    var errs = [];
+    if (!isFinite(n1)) errs.push("Base n₁ must be an integer ≥ 2.");
+    if (!isFinite(n2)) errs.push("Base n₂ must be an integer ≥ 2.");
+    if (!(p1 >= 0 && p1 <= 100)) errs.push("% for group 1 must be between 0 and 100.");
+    if (!(p2 >= 0 && p2 <= 100)) errs.push("% for group 2 must be between 0 and 100.");
+    return { n1: n1, p1: p1, n2: n2, p2: p2, errs: errs };
+  }
+
+  function renderProp() {
+    var inp = readProp();
+    var err = $("p-err");
+    if (inp.errs.length) {
+      err.textContent = inp.errs.join(" ");
+      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
+      $("results").classList.add("empty");
+      return;
+    }
+    err.textContent = "";
+    var res = S.twoProportionTest(inp.n1, inp.p1 / 100, inp.n2, inp.p2 / 100, state.confidence);
+    var confLabel = Math.round(state.confidence * 100) + "%";
+    var sigBadge = res.significant
+      ? '<span class="badge sig">Significant at ' + confLabel + "</span>"
+      : '<span class="badge nsig">Not significant at ' + confLabel + "</span>";
+
+    var html =
+      "<h3>Two proportions result</h3>" +
+      '<dl class="result-grid">' +
+      "<dt>Difference (p₁ − p₂)</dt><dd>" + fmtPp(res.diff) + "</dd>" +
+      "<dt>z</dt><dd>" + fmt(res.z, 4) + "</dd>" +
+      "<dt>Two-tailed p-value</dt><dd>" + fmt(res.pValue, 4) + "</dd>" +
+      "<dt>Pooled SE</dt><dd>" + fmt(res.sePooled, 5) + "</dd>" +
+      "<dt>Unpooled SE</dt><dd>" + fmt(res.seUnpooled, 5) + "</dd>" +
+      "<dt>" + confLabel + " CI of difference</dt><dd>" +
+      fmtPp(res.ciLow) + " to " + fmtPp(res.ciHigh) + "</dd>" +
+      "<dt>Significance</dt><dd>" + sigBadge + "</dd>" +
+      "</dl>";
+    if (res.smallBase) {
+      html += '<div class="warn-box">Warning: at least one group has n·p or n·(1−p) below 5. The normal approximation may be unreliable; consider Fisher\'s exact test.</div>';
+    }
+    $("results").classList.remove("empty");
+    $("results").innerHTML = html;
+    state._lastSummary = propSummary(inp, res, confLabel);
+  }
+
+  function propSummary(inp, res, confLabel) {
+    return (
+      "Two proportions (" + confLabel + " confidence)\n" +
+      "Group 1: n=" + inp.n1 + ", p=" + inp.p1 + "%\n" +
+      "Group 2: n=" + inp.n2 + ", p=" + inp.p2 + "%\n" +
+      "Difference: " + fmtPp(res.diff) + "\n" +
+      "z = " + fmt(res.z, 4) + ", p = " + fmt(res.pValue, 4) + "\n" +
+      "CI of difference: " + fmtPp(res.ciLow) + " to " + fmtPp(res.ciHigh) + "\n" +
+      "Result: " + (res.significant ? "Significant" : "Not significant") + " at " + confLabel
+    );
+  }
+
+  // ---------- Two means ----------
+  function readMean() {
+    var n1 = clampInt($("m-n1").value, 2);
+    var m1 = numOrNaN($("m-m1").value);
+    var s1 = numOrNaN($("m-s1").value);
+    var n2 = clampInt($("m-n2").value, 2);
+    var m2 = numOrNaN($("m-m2").value);
+    var s2 = numOrNaN($("m-s2").value);
+    var errs = [];
+    if (!isFinite(n1)) errs.push("Base n₁ must be an integer ≥ 2.");
+    if (!isFinite(n2)) errs.push("Base n₂ must be an integer ≥ 2.");
+    if (!isFinite(m1)) errs.push("Mean 1 is required.");
+    if (!isFinite(m2)) errs.push("Mean 2 is required.");
+    if (!(s1 > 0)) errs.push("SD 1 must be greater than 0.");
+    if (!(s2 > 0)) errs.push("SD 2 must be greater than 0.");
+    return { n1: n1, m1: m1, s1: s1, n2: n2, m2: m2, s2: s2, errs: errs };
+  }
+
+  function renderMean() {
+    var inp = readMean();
+    var err = $("m-err");
+    if (inp.errs.length) {
+      err.textContent = inp.errs.join(" ");
+      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
+      $("results").classList.add("empty");
+      return;
+    }
+    err.textContent = "";
+    var res = S.welchTTest(inp.n1, inp.m1, inp.s1, inp.n2, inp.m2, inp.s2, state.confidence);
+    var confLabel = Math.round(state.confidence * 100) + "%";
+    var sigBadge = res.significant
+      ? '<span class="badge sig">Significant at ' + confLabel + "</span>"
+      : '<span class="badge nsig">Not significant at ' + confLabel + "</span>";
+
+    var html =
+      "<h3>Two means result (Welch)</h3>" +
+      '<dl class="result-grid">' +
+      "<dt>Difference (m₁ − m₂)</dt><dd>" + fmt(res.diff, 4) + "</dd>" +
+      "<dt>t</dt><dd>" + fmt(res.t, 4) + "</dd>" +
+      "<dt>df (Welch–Satterthwaite)</dt><dd>" + fmt(res.df, 2) + "</dd>" +
+      "<dt>Two-tailed p-value</dt><dd>" + fmt(res.pValue, 4) + "</dd>" +
+      "<dt>SE of difference</dt><dd>" + fmt(res.se, 5) + "</dd>" +
+      "<dt>" + confLabel + " CI of difference</dt><dd>" + fmt(res.ciLow, 4) + " to " + fmt(res.ciHigh, 4) + "</dd>" +
+      "<dt>Significance</dt><dd>" + sigBadge + "</dd>" +
+      "</dl>";
+    $("results").classList.remove("empty");
+    $("results").innerHTML = html;
+    state._lastSummary =
+      "Two means (Welch, " + confLabel + " confidence)\n" +
+      "Group 1: n=" + inp.n1 + ", mean=" + inp.m1 + ", SD=" + inp.s1 + "\n" +
+      "Group 2: n=" + inp.n2 + ", mean=" + inp.m2 + ", SD=" + inp.s2 + "\n" +
+      "Difference: " + fmt(res.diff, 4) + "\n" +
+      "t = " + fmt(res.t, 4) + ", df = " + fmt(res.df, 2) + ", p = " + fmt(res.pValue, 4) + "\n" +
+      "CI of difference: " + fmt(res.ciLow, 4) + " to " + fmt(res.ciHigh, 4) + "\n" +
+      "Result: " + (res.significant ? "Significant" : "Not significant") + " at " + confLabel;
+  }
+
+  // ---------- Crosstab ----------
+  function defaultLabel(i) {
+    return String.fromCharCode(65 + i); // A, B, ...
+  }
+  function renderCrossRows() {
+    var host = $("cross-rows");
+    host.innerHTML = "";
+    state.cross.forEach(function (col, idx) {
+      var row = document.createElement("div");
+      row.className = "cross-row";
+      row.innerHTML =
+        '<div><label>Label</label><input type="text" maxlength="4" data-idx="' + idx +
+        '" data-field="label" value="' + esc(col.label) + '" aria-label="Column ' + (idx + 1) + ' label"></div>' +
+        '<div><label>Base n</label><input type="number" inputmode="decimal" min="2" step="1" data-idx="' +
+        idx + '" data-field="n" value="' + col.n + '" aria-label="Column ' + (idx + 1) + ' base"></div>' +
+        '<div><label>%</label><input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-idx="' +
+        idx + '" data-field="p" value="' + col.p + '" aria-label="Column ' + (idx + 1) + ' percent"></div>' +
+        '<button type="button" class="remove" data-remove="' + idx + '" aria-label="Remove column ' + (idx + 1) + '" title="Remove column">×</button>';
+      host.appendChild(row);
+    });
+
+    host.querySelectorAll("input").forEach(function (el) {
+      el.addEventListener("input", onCrossInput);
+    });
+    host.querySelectorAll("button.remove").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-remove"), 10);
+        if (state.cross.length <= 2) return;
+        state.cross.splice(idx, 1);
+        renderCrossRows();
+        recalc();
+      });
+    });
+  }
+
+  function onCrossInput(e) {
+    var idx = parseInt(e.target.getAttribute("data-idx"), 10);
+    var field = e.target.getAttribute("data-field");
+    var val = e.target.value;
+    if (field === "label") state.cross[idx].label = val.slice(0, 4) || defaultLabel(idx);
+    else if (field === "n") state.cross[idx].n = val === "" ? NaN : parseFloat(val);
+    else if (field === "p") state.cross[idx].p = val === "" ? NaN : parseFloat(val);
+    recalc();
+  }
+
+  function addCrossColumn() {
+    if (state.cross.length >= 10) return;
+    state.cross.push({ label: defaultLabel(state.cross.length), n: 300, p: 40 });
+    renderCrossRows();
+    recalc();
+  }
+
+  function readCross() {
+    var errs = [];
+    var cleaned = [];
+    state.cross.forEach(function (c, idx) {
+      var n = clampInt(c.n, 2);
+      var p = numOrNaN(c.p);
+      if (!isFinite(n)) errs.push("Column " + (idx + 1) + ": base must be an integer ≥ 2.");
+      if (!(p >= 0 && p <= 100)) errs.push("Column " + (idx + 1) + ": % must be between 0 and 100.");
+      cleaned.push({ label: c.label || defaultLabel(idx), n: n, p: isFinite(p) ? p / 100 : NaN });
+    });
+    if (state.cross.length < 2) errs.push("Need at least 2 columns.");
+    if (state.cross.length > 10) errs.push("Maximum 10 columns.");
+    return { cols: cleaned, errs: errs };
+  }
+
+  function renderCross() {
+    var inp = readCross();
+    var err = $("c-err");
+    if (inp.errs.length) {
+      err.textContent = inp.errs.join(" ");
+      $("results").innerHTML = '<span class="empty">Fix the inputs above to see results.</span>';
+      $("results").classList.add("empty");
+      return;
+    }
+    err.textContent = "";
+    var out = S.crosstabPairwise(inp.cols);
+
+    var tbl =
+      '<table class="cross-table"><thead><tr>' +
+      "<th>Column</th><th>Base n</th><th>%</th><th>Higher than</th>" +
+      "</tr></thead><tbody>";
+    inp.cols.forEach(function (c, i) {
+      var upper = out.letters[i].upper.join(" ");
+      var lower = out.letters[i].lower.join(" ");
+      var cell = "";
+      if (upper) cell += '<span class="sig-letters-up">' + esc(upper) + "</span>";
+      if (upper && lower) cell += " ";
+      if (lower) cell += '<span class="sig-letters-lo">' + esc(lower) + "</span>";
+      if (!upper && !lower) cell = '<span class="sig-letters-lo">—</span>';
+      tbl +=
+        "<tr><td><strong>" + esc(c.label) + "</strong></td>" +
+        "<td>" + c.n + "</td><td>" + fmt(c.p * 100, 1) + "%</td>" +
+        "<td>" + cell + "</td></tr>";
+    });
+    tbl += "</tbody></table>";
+
+    var pairsHtml = "";
+    var sigPairs = out.pairs.filter(function (p) { return p.sig90; });
+    if (sigPairs.length) {
+      pairsHtml = "<h4>Significant pairs</h4><ul class=\"pairlist\">";
+      sigPairs.forEach(function (p) {
+        var higher = p.diff > 0 ? p.labelI : p.labelJ;
+        var lower = p.diff > 0 ? p.labelJ : p.labelI;
+        var at = p.sig95 ? "95%" : "90%";
+        pairsHtml +=
+          "<li><strong>" + esc(higher) + "</strong> is higher than <strong>" + esc(lower) + "</strong> by " +
+          fmtPp(Math.abs(p.diff)) + " (z = " + fmt(Math.abs(p.z), 3) + ", p = " + fmt(p.pValue, 4) + ") — significant at " + at + ".</li>";
+      });
+      pairsHtml += "</ul>";
+    } else {
+      pairsHtml = '<p class="hint" style="margin-top:0.75rem">No pair reaches 90% significance.</p>';
+    }
+
+    $("results").classList.remove("empty");
+    $("results").innerHTML =
+      "<h3>Crosstab row result</h3>" +
+      '<p class="hint">UPPERCASE = significant at 95%; lowercase = significant at 90%.</p>' +
+      tbl + pairsHtml;
+
+    // plain text summary
+    var lines = ["Crosstab row — pairwise sig letters"];
+    inp.cols.forEach(function (c, i) {
+      var up = out.letters[i].upper.join(" ");
+      var lo = out.letters[i].lower.join(" ");
+      var flag = (up || lo) ? " (" + [up, lo].filter(Boolean).join(" / ") + ")" : "";
+      lines.push(c.label + ": n=" + c.n + ", " + fmt(c.p * 100, 1) + "%" + flag);
+    });
+    sigPairs.forEach(function (p) {
+      var higher = p.diff > 0 ? p.labelI : p.labelJ;
+      var lower = p.diff > 0 ? p.labelJ : p.labelI;
+      lines.push(higher + " > " + lower + " by " + fmtPp(Math.abs(p.diff)) +
+        " (z=" + fmt(p.z, 3) + ", p=" + fmt(p.pValue, 4) + ", " + (p.sig95 ? "95%" : "90%") + ")");
+    });
+    state._lastSummary = lines.join("\n");
+  }
+
+  // ---------- recalc dispatcher ----------
+  function recalc() {
+    if (state.mode === "prop") renderProp();
+    else if (state.mode === "mean") renderMean();
+    else renderCross();
+  }
+
+  // ---------- share link encoding ----------
+  function encodeState() {
+    var q = new URLSearchParams();
+    q.set("m", state.mode);
+    q.set("c", String(state.confidence));
+    if (state.mode === "prop") {
+      q.set("n1", $("p-n1").value);
+      q.set("p1", $("p-p1").value);
+      q.set("n2", $("p-n2").value);
+      q.set("p2", $("p-p2").value);
+    } else if (state.mode === "mean") {
+      q.set("n1", $("m-n1").value);
+      q.set("m1", $("m-m1").value);
+      q.set("s1", $("m-s1").value);
+      q.set("n2", $("m-n2").value);
+      q.set("m2", $("m-m2").value);
+      q.set("s2", $("m-s2").value);
+    } else {
+      // columns as "L:n:p|L:n:p|..."
+      var cols = state.cross.map(function (c) {
+        return encodeURIComponent(c.label) + ":" + c.n + ":" + c.p;
+      }).join("|");
+      q.set("cols", cols);
+    }
+    return q.toString();
+  }
+
+  function restoreFromUrl() {
+    var q = new URLSearchParams(window.location.search);
+    if (!q.has("m") && !q.has("cols") && !q.get("selftest")) return;
+    var m = q.get("m") || "prop";
+    if (!/^(prop|mean|cross)$/.test(m)) m = "prop";
+    var c = parseFloat(q.get("c"));
+    if ([0.90, 0.95, 0.99].indexOf(c) >= 0) {
+      state.confidence = c;
+      $("confidence").value = String(c);
+    }
+    if (m === "prop") {
+      if (q.has("n1")) $("p-n1").value = q.get("n1");
+      if (q.has("p1")) $("p-p1").value = q.get("p1");
+      if (q.has("n2")) $("p-n2").value = q.get("n2");
+      if (q.has("p2")) $("p-p2").value = q.get("p2");
+    } else if (m === "mean") {
+      if (q.has("n1")) $("m-n1").value = q.get("n1");
+      if (q.has("m1")) $("m-m1").value = q.get("m1");
+      if (q.has("s1")) $("m-s1").value = q.get("s1");
+      if (q.has("n2")) $("m-n2").value = q.get("n2");
+      if (q.has("m2")) $("m-m2").value = q.get("m2");
+      if (q.has("s2")) $("m-s2").value = q.get("s2");
+    } else {
+      var raw = q.get("cols");
+      if (raw) {
+        var parsed = raw.split("|").map(function (chunk) {
+          var parts = chunk.split(":");
+          return {
+            label: decodeURIComponent(parts[0] || "A").slice(0, 4),
+            n: parseFloat(parts[1]),
+            p: parseFloat(parts[2]),
+          };
+        }).filter(function (c) {
+          return c.label && isFinite(c.n) && isFinite(c.p);
+        });
+        if (parsed.length >= 2 && parsed.length <= 10) state.cross = parsed;
+      }
+    }
+    selectTab(m);
+    if (m === "cross") renderCrossRows();
+  }
+
+  // ---------- events ----------
+  function attachEvents() {
+    document.querySelectorAll(".tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectTab(btn.getAttribute("data-mode"));
+      });
+    });
+
+    $("confidence").addEventListener("change", function () {
+      state.confidence = parseFloat($("confidence").value);
+      recalc();
+    });
+
+    ["p-n1", "p-p1", "p-n2", "p-p2"].forEach(function (id) {
+      $(id).addEventListener("input", recalc);
+    });
+    ["m-n1", "m-m1", "m-s1", "m-n2", "m-m2", "m-s2"].forEach(function (id) {
+      $(id).addEventListener("input", recalc);
+    });
+
+    $("cross-add").addEventListener("click", addCrossColumn);
+
+    $("btn-copy").addEventListener("click", function () {
+      var txt = state._lastSummary || "";
+      if (!txt) return;
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(fallback);
+      } else {
+        fallback();
+      }
+      $("btn-copy").textContent = "Copied ✓";
+      setTimeout(function () { $("btn-copy").textContent = "Copy result"; }, 1400);
+    });
+
+    $("btn-share").addEventListener("click", function () {
+      var url = window.location.origin + window.location.pathname + "?" + encodeState();
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(fallback);
+      } else {
+        fallback();
+      }
+      history.replaceState(null, "", "?" + encodeState());
+      $("btn-share").textContent = "Link copied ✓";
+      setTimeout(function () { $("btn-share").textContent = "Share link"; }, 1600);
+    });
+
+    $("btn-reset").addEventListener("click", function () {
+      $("p-n1").value = 200; $("p-p1").value = 45; $("p-n2").value = 200; $("p-p2").value = 35;
+      $("m-n1").value = 50;  $("m-m1").value = 7.2; $("m-s1").value = 1.5;
+      $("m-n2").value = 60;  $("m-m2").value = 6.6; $("m-s2").value = 1.8;
+      $("confidence").value = "0.95";
+      state.confidence = 0.95;
+      state.cross = [
+        { label: "A", n: 300, p: 45 },
+        { label: "B", n: 280, p: 38 },
+        { label: "C", n: 320, p: 52 },
+      ];
+      renderCrossRows();
+      history.replaceState(null, "", window.location.pathname);
+      selectTab("prop");
+    });
+  }
+
+  // ---------- self-test ----------
+  function runSelfTest() {
+    var box = $("selftest");
+    box.hidden = false;
+    var r = S.selfTest();
+    var lines = ["SELFTEST: " + (r.pass ? "PASS ✓" : "FAIL ✗"), ""];
+    r.results.forEach(function (item) {
+      lines.push(
+        (item.pass ? "  ✓ " : "  ✗ ") + item.name +
+        "  got=" + (typeof item.got === "number" ? item.got.toFixed(4) : item.got) +
+        "  expected≈" + item.expected +
+        (item.tol != null ? "  tol=" + item.tol : "")
+      );
+    });
+    box.textContent = lines.join("\n");
+    box.classList.toggle("pass", r.pass);
+    box.classList.toggle("fail", !r.pass);
+    if (window.console) {
+      console[r.pass ? "log" : "error"]("Self test: " + (r.pass ? "PASS" : "FAIL"), r);
+    }
+  }
+
+  // ---------- init ----------
+  function init() {
+    renderCrossRows();
+    attachEvents();
+    restoreFromUrl();
+    recalc();
+    var q = new URLSearchParams(window.location.search);
+    if (q.get("selftest") === "1") runSelfTest();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

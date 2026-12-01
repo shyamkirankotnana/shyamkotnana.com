@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Significance Test Calculator for Survey Crosstabs (Free) | Shyam Kotnana</title>
+    <meta name="description" content="Free online significance test calculator for survey crosstabs: two proportions, two means and pairwise sig letters. Works in your browser." />
+    <link rel="canonical" href="https://shyamkotnana.com/tools/sig-test/" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Significance Test Calculator for Survey Crosstabs" />
+    <meta property="og:description" content="Free online significance test calculator for survey crosstabs: two proportions, two means and pairwise sig letters." />
+    <meta property="og:url" content="https://shyamkotnana.com/tools/sig-test/" />
+    <meta property="og:site_name" content="Shyam Kotnana" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Significance Test Calculator for Survey Crosstabs" />
+    <meta name="twitter:description" content="Free online significance test calculator for survey crosstabs with sig letters." />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Significance Test Calculator for Survey Crosstabs",
+        "url": "https://shyamkotnana.com/tools/sig-test/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Shyamkiran Kotnana"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between 90% and 95% confidence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 95% test is stricter. It requires stronger evidence before calling a difference real, so you will see fewer significant differences but you are less likely to be fooled by noise. A 90% test is more lenient and useful for flagging directional reads in exploratory tables, which is why banner tables often show 95% in UPPERCASE letters and 90% in lowercase letters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use the pooled standard error for the test but unpooled for the confidence interval?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The null hypothesis says the two proportions are equal, so under the null we should estimate one common proportion by pooling both groups. That gives the most accurate standard error for the test statistic. The confidence interval describes the difference itself with no such assumption, so it uses each group's own proportion in an unpooled standard error."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my base size is small?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The normal approximation underlying the z-test becomes unreliable when any of n*p or n*(1-p) is below 5. The calculator warns you in that case. With very small bases, prefer an exact test such as Fisher's exact test, and treat the numbers as directional only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the p-value actually mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The p-value is the probability of seeing a difference at least as large as the one you observed, if the two groups actually had the same underlying percentage. A small p-value means the data would be surprising under 'no real difference', which is why we take it as evidence that a real difference exists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use weighted bases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but with care. Enter the effective base size, not the raw count. The effective base is the weighted base divided by the design effect from your weights. Using the raw weighted base will overstate significance because it ignores the loss of precision from weighting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work for top-2-box or NPS-style scores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For top-2-box or any percentage-based summary (yes to a statement, buy intent top-2, brand consideration), use the two proportions tab: enter the percentage and the base of each column. For mean ratings on a scale, use the two means tab with the mean, standard deviation and base. NPS as a net score has its own variance; a two-proportion test on promoters alone is often a safer practical approach."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">Shyam Kotnana</a>
+        <a class="nav-link" href="/tools/">Tools</a>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <h1>Significance Test Calculator for Survey Crosstabs</h1>
+      <p class="lede">A free, private, in-browser calculator for the two tests market researchers run all day: two proportions, two means, and pairwise sig letters across a crosstab row.</p>
+
+      <section class="card" aria-label="Calculator">
+        <div class="tabs" role="tablist" aria-label="Test type">
+          <button class="tab" role="tab" aria-selected="true" id="tab-prop" aria-controls="panel-prop" data-mode="prop">Two proportions</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-mean" aria-controls="panel-mean" data-mode="mean" tabindex="-1">Two means</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-cross" aria-controls="panel-cross" data-mode="cross" tabindex="-1">Crosstab row (sig letters)</button>
+        </div>
+
+        <div class="confidence-row">
+          <label for="confidence">Confidence</label>
+          <select id="confidence" aria-label="Confidence level">
+            <option value="0.90">90%</option>
+            <option value="0.95" selected>95%</option>
+            <option value="0.99">99%</option>
+          </select>
+        </div>
+
+        <!-- Two proportions panel -->
+        <section id="panel-prop" class="panel" role="tabpanel" aria-labelledby="tab-prop">
+          <div class="grid-2col">
+            <fieldset>
+              <legend>Group 1</legend>
+              <label for="p-n1">Base n<sub>1</sub></label>
+              <input id="p-n1" type="number" inputmode="decimal" min="2" step="1" value="200" />
+              <label for="p-p1">%</label>
+              <input id="p-p1" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="45" />
+            </fieldset>
+            <fieldset>
+              <legend>Group 2</legend>
+              <label for="p-n2">Base n<sub>2</sub></label>
+              <input id="p-n2" type="number" inputmode="decimal" min="2" step="1" value="200" />
+              <label for="p-p2">%</label>
+              <input id="p-p2" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="35" />
+            </fieldset>
+          </div>
+          <p class="errmsg" id="p-err" role="status"></p>
+        </section>
+
+        <!-- Two means panel -->
+        <section id="panel-mean" class="panel" role="tabpanel" aria-labelledby="tab-mean" hidden>
+          <div class="grid-2col">
+            <fieldset>
+              <legend>Group 1</legend>
+              <label for="m-n1">Base n<sub>1</sub></label>
+              <input id="m-n1" type="number" inputmode="decimal" min="2" step="1" value="50" />
+              <label for="m-m1">Mean</label>
+              <input id="m-m1" type="number" inputmode="decimal" step="0.01" value="7.2" />
+              <label for="m-s1">Std. deviation</label>
+              <input id="m-s1" type="number" inputmode="decimal" min="0" step="0.01" value="1.5" />
+            </fieldset>
+            <fieldset>
+              <legend>Group 2</legend>
+              <label for="m-n2">Base n<sub>2</sub></label>
+              <input id="m-n2" type="number" inputmode="decimal" min="2" step="1" value="60" />
+              <label for="m-m2">Mean</label>
+              <input id="m-m2" type="number" inputmode="decimal" step="0.01" value="6.6" />
+              <label for="m-s2">Std. deviation</label>
+              <input id="m-s2" type="number" inputmode="decimal" min="0" step="0.01" value="1.8" />
+            </fieldset>
+          </div>
+          <p class="errmsg" id="m-err" role="status"></p>
+        </section>
+
+        <!-- Crosstab panel -->
+        <section id="panel-cross" class="panel" role="tabpanel" aria-labelledby="tab-cross" hidden>
+          <p class="hint">Add 2 to 10 columns. UPPERCASE letters = significantly higher at 95%, lowercase = at 90%.</p>
+          <div id="cross-rows" class="cross-rows"></div>
+          <div class="cross-buttons">
+            <button type="button" id="cross-add" class="btn-ghost">+ Add column</button>
+          </div>
+          <p class="errmsg" id="c-err" role="status"></p>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="btn-copy" class="btn">Copy result</button>
+          <button type="button" id="btn-share" class="btn">Share link</button>
+          <button type="button" id="btn-reset" class="btn-ghost">Reset</button>
+        </div>
+
+        <div id="results" class="results" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="card prose" aria-label="Guide">
+        <h2>How to use this calculator</h2>
+        <p>Pick a tab for the test you need. For percentage questions (yes/no, top-2-box, brand consideration) use <strong>Two proportions</strong>. For rating or scale means use <strong>Two means</strong>. For a whole crosstab row where you want to see which columns are significantly higher than which, use <strong>Crosstab row</strong>. Type your base sizes and values straight from your banner table. Everything recalculates as you type. Nothing is uploaded; the maths runs in your browser.</p>
+
+        <h2>How it is calculated</h2>
+        <p><strong>Two proportions.</strong> Under the null hypothesis the two groups share one true proportion, so we pool them to estimate it. With x<sub>1</sub>=n<sub>1</sub>p<sub>1</sub> and x<sub>2</sub>=n<sub>2</sub>p<sub>2</sub>:</p>
+        <pre>p = (x1 + x2) / (n1 + n2)
+SE_pooled = sqrt( p (1 − p) (1/n1 + 1/n2) )
+z = (p1 − p2) / SE_pooled
+p-value = 2 · (1 − Φ(|z|))</pre>
+        <p>The confidence interval of the difference uses the unpooled standard error, because the interval is about the difference itself and makes no null assumption:</p>
+        <pre>SE_unpooled = sqrt( p1(1−p1)/n1 + p2(1−p2)/n2 )
+CI = (p1 − p2) ± z* · SE_unpooled</pre>
+        <p><strong>Two means (Welch).</strong> When variances may differ, Welch's t-test is the honest choice:</p>
+        <pre>SE = sqrt( s1²/n1 + s2²/n2 )
+t = (m1 − m2) / SE
+df = (s1²/n1 + s2²/n2)² / ( (s1²/n1)²/(n1−1) + (s2²/n2)²/(n2−1) )</pre>
+        <p>The Student-t CDF here is computed from the regularized incomplete beta function evaluated with a Lentz continued fraction, so p-values and critical values are accurate to many decimals without needing a table.</p>
+
+        <h2>Worked example</h2>
+        <p>Suppose column A has a top-2-box of 45% on a base of 200 and column B has 35% on a base of 200. Pooled proportion is 0.40, pooled SE is √(0.24·0.01) = 0.04899, so z = 0.10 / 0.04899 = 2.041 and the two-tailed p-value is 0.0412. That is below 0.05, so A is significantly higher than B at 95%. The unpooled SE for the interval is √(0.45·0.55/200 + 0.35·0.65/200) = 0.04873, giving a 95% confidence interval of the difference of +0.4 to +19.6 percentage points. In a banner table A would get an uppercase B next to it.</p>
+
+        <h2>Reading sig letters in a crosstab</h2>
+        <p>Each column is given a letter (A, B, C …). Under a column's percentage, you see the letters of the columns it is significantly <em>higher</em> than. Uppercase means the test cleared the 95% level, lowercase means it only cleared 90%. The letters are read from the column you are looking at, outwards; a column never prints its own letter. The pairwise comparisons here are stand-alone two-proportion z-tests; they do not apply a multiple-comparison correction by default, which matches how most banner table software behaves.</p>
+
+        <h2>Common mistakes</h2>
+        <p><strong>Dependent samples.</strong> If both columns come from the same respondents (say pre and post), a two-sample test is wrong. You want a paired test, usually McNemar's for proportions. <strong>Multiple comparisons.</strong> Running many pairwise tests inflates the chance of a false positive. For a wide crosstab, treat anything that is only borderline significant as directional. <strong>Tiny bases.</strong> If n·p or n·(1−p) is below 5, the normal approximation breaks down; the calculator warns you. Consider Fisher's exact test or wider confidence intervals. <strong>Weighting and design effect.</strong> Always test on the effective base (weighted base divided by the design effect), not the raw weighted base, or you will overstate significance.</p>
+
+        <h2>FAQ</h2>
+        <details>
+          <summary>What is the difference between 90% and 95% confidence?</summary>
+          <p>A 95% test is stricter. It requires stronger evidence before calling a difference real, so you will see fewer significant differences but you are less likely to be fooled by noise. A 90% test is more lenient and useful for flagging directional reads in exploratory tables, which is why banner tables often show 95% in UPPERCASE letters and 90% in lowercase letters.</p>
+        </details>
+        <details>
+          <summary>Why use the pooled standard error for the test but unpooled for the confidence interval?</summary>
+          <p>The null hypothesis says the two proportions are equal, so under the null we should estimate one common proportion by pooling both groups. That gives the most accurate standard error for the test statistic. The confidence interval describes the difference itself with no such assumption, so it uses each group's own proportion in an unpooled standard error.</p>
+        </details>
+        <details>
+          <summary>What if my base size is small?</summary>
+          <p>The normal approximation underlying the z-test becomes unreliable when any of n·p or n·(1−p) is below 5. The calculator warns you in that case. With very small bases, prefer an exact test such as Fisher's exact test, and treat the numbers as directional only.</p>
+        </details>
+        <details>
+          <summary>What does the p-value actually mean?</summary>
+          <p>The p-value is the probability of seeing a difference at least as large as the one you observed, if the two groups actually had the same underlying percentage. A small p-value means the data would be surprising under "no real difference", which is why we take it as evidence that a real difference exists.</p>
+        </details>
+        <details>
+          <summary>Can I use weighted bases?</summary>
+          <p>Yes, but with care. Enter the effective base size, not the raw count. The effective base is the weighted base divided by the design effect from your weights. Using the raw weighted base will overstate significance because it ignores the loss of precision from weighting.</p>
+        </details>
+        <details>
+          <summary>Does this work for top-2-box or NPS-style scores?</summary>
+          <p>For top-2-box or any percentage-based summary (yes to a statement, buy intent top-2, brand consideration), use the two proportions tab: enter the percentage and the base of each column. For mean ratings on a scale, use the two means tab with the mean, standard deviation and base. NPS as a net score has its own variance; a two-proportion test on promoters alone is often a safer practical approach.</p>
+        </details>
+      </section>
+
+      <section class="card" aria-label="More tools">
+        <h2>More free tools</h2>
+        <ul class="tool-list">
+          <li><a href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
+          <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
+          <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
+          <li><a href="/tools/income-tax-calculator/">Income Tax Calculator: Old vs New Regime</a></li>
+        </ul>
+      </section>
+
+      <div id="selftest" class="card selftest" hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 Shyamkiran Kotnana · Free and open source (MIT)</p>
+        <p><a href="/">Home</a> · <a href="/tools/">All tools</a></p>
+      </div>
+    </footer>
+
+    <script src="stats.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
