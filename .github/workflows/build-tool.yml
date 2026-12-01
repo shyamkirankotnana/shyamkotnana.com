@@ -58,6 +58,8 @@ jobs:
           rm -rf "tools/$SLUG"
           mkdir -p "tools/$SLUG"
           cp -r _src/dist/. "tools/$SLUG/"
+          # Bolt sometimes injects its own default share image; point it at ours.
+          sed -i "s#https://bolt.new/static/og_default.png#https://shyamkotnana.com/tools/$SLUG/og.png#g" "tools/$SLUG/index.html"
           SHA=$(git -C _src rev-parse --short HEAD)
           printf '# %s\n\nBuilt files. Source code: https://github.com/%s (commit %s).\nTo update, change the source repo and run the "Build tool" workflow again.\n' "$SLUG" "$SRC_REPO" "$SHA" > "tools/$SLUG/README.md"
 
