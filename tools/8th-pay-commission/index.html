@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8th Pay Commission Salary &amp; Arrears Calculator (Free) | Shyam Kotnana</title>
+<meta name="description" content="Free, estimate-only calculator for 8th CPC salary and arrears: pick a fitment factor, see new basic, new gross and month-wise arrears from Jan 2026.">
+<link rel="canonical" href="https://shyamkotnana.com/tools/8th-pay-commission/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="8th Pay Commission Salary & Arrears Calculator">
+<meta property="og:description" content="Estimate 8th CPC new basic pay, gross and arrears from January 2026. Free tool, no sign-in.">
+<meta property="og:url" content="https://shyamkotnana.com/tools/8th-pay-commission/">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "FinanceApplication"],
+  "name": "8th Pay Commission Salary & Arrears Calculator",
+  "url": "https://shyamkotnana.com/tools/8th-pay-commission/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "name": "Shyamkiran Kotnana" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What fitment factor will the 8th Pay Commission use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody knows yet. The commission's report is expected by late 2027. Government employee associations have asked for 3.68 to 3.83, while past practice (7th CPC used 2.57) sits lower. Use this tool to try several factors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When will the 8th Pay Commission be implemented?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The effective date is 1 January 2026, but implementation only happens after the report, cabinet approval and notification. Most forecasts point to late 2027 or 2028, with arrears paid from the effective date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will arrears be paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, arrears for central government employees and pensioners are usually paid from the effective date of 1 January 2026. The exact month of credit depends on when notification happens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will HRA arrears be paid too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Under the 7th CPC, revised HRA applied only from July 2017, not from the January 2016 effective date. This tool keeps HRA out of arrears by default; switch it on to see the maximum case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can pensioners use this calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the mode to Pensioner and enter your current basic pension. The new basic pension equals current pension times the fitment factor, with Dearness Relief instead of Dearness Allowance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to DA after the merger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the effective date, the existing DA is treated as merged into the new basic. The new DA counter restarts at zero and grows every six months based on CPI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an official government calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is an independent tool for planning only. The actual 8th Pay Commission recommendations, fitment factor and pay matrix will come from the Government of India."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <strong><a href="/" data-testid="header-home-link">Shyam Kotnana</a></strong>
+    <a href="/tools/" data-testid="header-tools-link">Tools</a>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <h1>8th Pay Commission Salary &amp; Arrears Calculator</h1>
+  <p class="intro">Estimate your new basic pay, gross salary and month-wise arrears under the 8th Central Pay Commission. Free, open and runs entirely in your browser.</p>
+
+  <div class="disclaimer" role="note" data-testid="disclaimer">
+    <strong>Not an official calculator.</strong> The 8th CPC report and the fitment factor are not yet decided. All numbers are estimates. Verified facts as of <span data-testid="asof-date">1 December 2026</span>.
+  </div>
+
+  <div id="selftest-box" class="selftest" hidden data-testid="selftest-box"></div>
+
+  <section class="card" aria-labelledby="inputs-h">
+    <h2 id="inputs-h">Your inputs</h2>
+
+    <div class="grid cols-2">
+      <div>
+        <label for="mode">Mode</label>
+        <select id="mode" data-testid="input-mode">
+          <option value="employee">Employee</option>
+          <option value="pensioner">Pensioner</option>
+        </select>
+      </div>
+      <div>
+        <label for="basic">Current basic pay / pension (₹ per month)</label>
+        <input id="basic" type="number" inputmode="numeric" min="1" step="1" value="18000" data-testid="input-basic">
+      </div>
+      <div>
+        <label for="level">Pay level (optional, 1&ndash;18)</label>
+        <input id="level" type="number" inputmode="numeric" min="1" max="18" step="1" placeholder="e.g. 7" data-testid="input-level">
+      </div>
+      <div id="city-field">
+        <label for="city">City class (HRA)</label>
+        <select id="city" data-testid="input-city">
+          <option value="X">X &mdash; metro (30% / 24%)</option>
+          <option value="Y">Y &mdash; tier 2 (20% / 16%)</option>
+          <option value="Z">Z &mdash; others (10% / 8%)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="factor-preset">Fitment factor</label>
+        <select id="factor-preset" data-testid="input-factor-preset"></select>
+      </div>
+      <div id="factor-custom-field" hidden>
+        <label for="factor-custom">Custom factor</label>
+        <input id="factor-custom" type="number" inputmode="decimal" min="1" step="0.01" value="2.57" data-testid="input-factor-custom">
+      </div>
+
+      <div>
+        <label for="newDa">Assumed new DA under 8th CPC (%)</label>
+        <input id="newDa" type="number" inputmode="numeric" min="0" step="1" value="0" data-testid="input-new-da">
+        <div class="hint">DA merges into the new basic, so it starts at 0%.</div>
+      </div>
+
+      <div>
+        <label for="da2027">DA from Jan 2027 (used for arrears, %)</label>
+        <input id="da2027" type="number" inputmode="numeric" min="0" step="1" value="63" data-testid="input-da-2027">
+        <div class="hint">Held flat at 63% by default; change if you expect hikes.</div>
+      </div>
+
+      <div>
+        <label for="newHraX">New HRA % &mdash; X city</label>
+        <input id="newHraX" type="number" inputmode="numeric" min="0" step="1" value="24" data-testid="input-new-hra-x">
+      </div>
+      <div>
+        <label for="newHraY">New HRA % &mdash; Y city</label>
+        <input id="newHraY" type="number" inputmode="numeric" min="0" step="1" value="16" data-testid="input-new-hra-y">
+      </div>
+      <div>
+        <label for="newHraZ">New HRA % &mdash; Z city</label>
+        <input id="newHraZ" type="number" inputmode="numeric" min="0" step="1" value="8" data-testid="input-new-hra-z">
+      </div>
+
+      <div>
+        <label for="impl">Expected implementation month</label>
+        <input id="impl" type="month" value="2028-01" data-testid="input-impl">
+        <div class="hint">Arrears run from Jan 2026 up to the month before this.</div>
+      </div>
+
+      <div>
+        <label for="incHra">
+          <input id="incHra" type="checkbox" data-testid="input-include-hra">
+          Include HRA in arrears
+        </label>
+        <div class="hint" title="Under the 7th CPC, revised HRA applied only from July 2017, not from the Jan 2016 effective date.">
+          In the 7th CPC, revised HRA applied only from July 2017 (not from the Jan 2016 effective date).
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn primary" id="copy-btn" type="button" data-testid="copy-btn">Copy result</button>
+      <button class="btn" id="share-btn" type="button" data-testid="share-btn">Share link</button>
+      <button class="btn" id="reset-btn" type="button" data-testid="reset-btn">Reset</button>
+      <span id="copy-flash" class="copy-flash" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="results-h" aria-live="polite" id="results-section" data-testid="results-section">
+    <h2 id="results-h">Results</h2>
+    <div class="result">
+      <div class="kpi"><div class="label">New basic</div><div class="value" id="k-new-basic" data-testid="kpi-new-basic">&mdash;</div></div>
+      <div class="kpi up"><div class="label">Monthly increase</div><div class="value" id="k-mo-inc" data-testid="kpi-monthly-increase">&mdash;</div></div>
+      <div class="kpi"><div class="label">Annual increase</div><div class="value" id="k-yr-inc" data-testid="kpi-annual-increase">&mdash;</div></div>
+      <div class="kpi"><div class="label">Total arrears</div><div class="value" id="k-arrears" data-testid="kpi-total-arrears">&mdash;</div></div>
+    </div>
+
+    <h3>Monthly comparison</h3>
+    <div class="scroll-x">
+      <table data-testid="monthly-summary-table">
+        <thead>
+          <tr><th>Component</th><th>Current (7th CPC)</th><th>New (8th CPC)</th></tr>
+        </thead>
+        <tbody id="t-summary"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="min-pay-line" data-testid="min-pay-line"></p>
+
+    <h3>Scenario comparison</h3>
+    <div class="scroll-x">
+      <table data-testid="scenario-table">
+        <thead>
+          <tr><th>Fitment factor</th><th>New basic</th><th>New gross (month)</th><th>Total arrears</th></tr>
+        </thead>
+        <tbody id="t-scenarios"></tbody>
+      </table>
+    </div>
+
+    <h3>Arrears, month by month</h3>
+    <div id="arrears-by-year" data-testid="arrears-by-year"></div>
+    <p class="hint">Limitation: annual increments in July each year are not modelled in this version.</p>
+  </section>
+
+  <section class="card">
+    <h2>Where the 8th Pay Commission stands (December 2026)</h2>
+    <p>The 8th Central Pay Commission has an effective date of <strong>1 January 2026</strong>, but its report and the final fitment factor are <strong>not yet decided</strong>. Consultations with ministries, staff associations and state governments are ongoing. Recommendations are expected by <strong>late 2027</strong>, with cabinet approval and notification following that. Until then, every number you read online, including on this page, is an estimate.</p>
+    <p>Until the 8th CPC begins, central government employees stay on the 7th CPC pay matrix. Dearness Allowance is currently <strong>60% from 1 January 2026</strong> and was raised to <strong>63% from 1 July 2026</strong> (approved on 28 October 2026). The DA for January 2027 onwards has not been announced. This calculator treats that as an editable assumption and defaults it to 63%, held flat, so arrears stay on the conservative side.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Pick <strong>Employee</strong> or <strong>Pensioner</strong>.</li>
+      <li>Type your <strong>current basic pay</strong> (or basic pension) per month.</li>
+      <li>Choose a <strong>city class</strong> for HRA (employees only).</li>
+      <li>Pick a <strong>fitment factor</strong>: 2.57 is the 7th CPC figure, 3.83 is the staff-side demand, and the other presets are commonly discussed numbers. Or type a custom factor.</li>
+      <li>Set the <strong>expected implementation month</strong>. Arrears are computed from January 2026 up to the month before this.</li>
+      <li>Optionally switch on <strong>Include HRA in arrears</strong> if you want the maximum-case estimate.</li>
+    </ol>
+    <p>Everything updates live. Use <strong>Share link</strong> to keep the URL for later, or <strong>Copy result</strong> to paste the summary into a note.</p>
+
+    <h2>What is the fitment factor?</h2>
+    <p>The fitment factor is the single multiplier a pay commission uses to convert old basic pay into new basic pay. The 7th CPC used <strong>2.57</strong>, so a 6th CPC basic of ₹7,000 became ₹7,000 &times; 2.57 = <strong>₹17,990</strong>, rounded up to the minimum of <strong>₹18,000</strong>. The 8th CPC will set a new factor. If it chose 2.57 again, ₹18,000 would become ₹46,260; at 3.00 it would be ₹54,000; at 3.83 it would be ₹68,940.</p>
+    <p>The factor is not just &ldquo;inflation plus a bump&rdquo;. Commissions look at price rise since the last award, growth in per-capita GDP, parity with the private sector and fiscal space. That is why demands (around 3.68&ndash;3.83) are usually higher than what gets accepted.</p>
+
+    <h2>How arrears are worked out</h2>
+    <p>Arrears are the difference between <em>what you should have been paid</em> under the new pay and <em>what was actually credited</em> under the old pay, summed across every month from the effective date to the month before implementation.</p>
+    <p>Worked example, basic ₹18,000, city X, factor 2.57, implementation January 2027, HRA excluded:</p>
+    <ul>
+      <li>Jan&ndash;Jun 2026 (DA 60%): new ₹46,260 minus old (18,000 + 10,800) = ₹17,460 &times; 6 = <strong>₹1,04,760</strong></li>
+      <li>Jul&ndash;Dec 2026 (DA 63%): new ₹46,260 minus old (18,000 + 11,340) = ₹16,920 &times; 6 = <strong>₹1,01,520</strong></li>
+      <li>Total: <strong>₹2,06,280</strong></li>
+    </ul>
+    <p>The deeper you go into 2027 and 2028 before implementation, the bigger the arrears cheque. This tool computes it month by month, so you can expand each year in the arrears table.</p>
+
+    <h2>Why your actual salary may differ</h2>
+    <ul>
+      <li><strong>Pay matrix rounding</strong>: the commission will publish a fresh pay matrix. Your new basic will be the nearest matrix cell to <em>old basic &times; factor</em>, not that exact number.</li>
+      <li><strong>Annual increment</strong>: you earn a 3% increment every July. This tool uses a single current basic and does not step it up for 2026 or 2027.</li>
+      <li><strong>DA reset</strong>: on the effective date, DA is merged and starts again from 0%. Any new DA announced between January 2026 and implementation is <em>within</em> the new scheme, not on top of it.</li>
+      <li><strong>Allowance rules</strong>: HRA, transport allowance, CEA and others follow their own rules. In particular, past commissions delayed revised HRA by 18 months.</li>
+      <li><strong>Income tax</strong>: arrears are taxable in the year of receipt. You can claim relief under Section 89(1) using Form 10E to spread the burden.</li>
+    </ul>
+
+    <h2 id="faq-h">FAQ</h2>
+    <div class="faq" data-testid="faq">
+      <details><summary>What fitment factor will the 8th Pay Commission use?</summary>
+        <p>Nobody knows yet. The commission's report is expected by late 2027. Government employee associations have asked for 3.68 to 3.83, while past practice (7th CPC used 2.57) sits lower. Use this tool to try several factors.</p></details>
+      <details><summary>When will the 8th Pay Commission be implemented?</summary>
+        <p>The effective date is 1 January 2026, but implementation only happens after the report, cabinet approval and notification. Most forecasts point to late 2027 or 2028, with arrears paid from the effective date.</p></details>
+      <details><summary>Will arrears be paid?</summary>
+        <p>Yes, arrears for central government employees and pensioners are usually paid from the effective date of 1 January 2026. The exact month of credit depends on when notification happens.</p></details>
+      <details><summary>Will HRA arrears be paid too?</summary>
+        <p>Not necessarily. Under the 7th CPC, revised HRA applied only from July 2017, not from the January 2016 effective date. This tool keeps HRA out of arrears by default; switch it on to see the maximum case.</p></details>
+      <details><summary>Can pensioners use this calculator?</summary>
+        <p>Yes. Switch the mode to Pensioner and enter your current basic pension. The new basic pension equals current pension times the fitment factor, with Dearness Relief instead of Dearness Allowance.</p></details>
+      <details><summary>What happens to DA after the merger?</summary>
+        <p>On the effective date, the existing DA is treated as merged into the new basic. The new DA counter restarts at zero and grows every six months based on CPI.</p></details>
+      <details><summary>Is this an official government calculator?</summary>
+        <p>No. This is an independent tool for planning only. The actual 8th Pay Commission recommendations, fitment factor and pay matrix will come from the Government of India.</p></details>
+    </div>
+  </section>
+
+  <section class="card more-tools">
+    <h2>More free tools</h2>
+    <ul>
+      <li><a href="/tools/income-tax-calculator/">Income Tax Calculator: Old vs New Regime</a></li>
+      <li><a href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
+      <li><a href="/tools/sig-test/">Significance Test Calculator</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Shyamkiran Kotnana &middot; Free and open source (MIT)</span>
+    <span>
+      <a href="/">Home</a>
+      <a href="/tools/">Tools</a>
+    </span>
+  </div>
+</footer>
+
+<script src="./assumptions.js"></script>
+<script src="./calc.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
