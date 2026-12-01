@@ -2,18 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Income Tax Calculator 2026-27: Old vs New Regime (Free) | Shyam Kotnana</title>
   <meta name="description" content="Free calculator comparing old vs new income-tax regime for tax year 2026-27. Slabs, rebate, surcharge, cess, HRA, 80C, 80D — all in one place.">
   <link rel="canonical" href="https://shyamkotnana.com/tools/income-tax-calculator/">
+  <meta name="theme-color" content="#2B0F4C">
   <meta property="og:title" content="Income Tax Calculator 2026-27: Old vs New Regime">
   <meta property="og:description" content="Free side-by-side calculator for India's old vs new regime, tax year 2026-27.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shyamkotnana.com/tools/income-tax-calculator/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://shyamkotnana.com/tools/income-tax-calculator/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Income Tax Calculator 2026-27: Old vs New Regime">
   <meta name="twitter:description" content="Free side-by-side calculator for India's old vs new regime, tax year 2026-27.">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="twitter:image" content="https://shyamkotnana.com/tools/income-tax-calculator/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,6 +28,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
+    "image": "https://shyamkotnana.com/tools/income-tax-calculator/og.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
     "author": { "@type": "Person", "name": "Shyamkiran Kotnana", "url": "https://shyamkotnana.com/" }
   }
@@ -70,218 +76,441 @@
     ]
   }
   </script>
+  <script src="./logic/tax-rules.js"></script>
+  <script src="./logic/calc.js"></script>
+  <script type="module" crossorigin src="./assets/index-BeXs3Uy0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CXgb5Rol.css">
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="site-header">
-  <a href="/" aria-label="Shyam Kotnana home">Shyam Kotnana</a>
-  <a href="/tools/" aria-label="All tools">Tools</a>
+  <a class="logo-sticker" href="/tools/" aria-label="Shyam Kotnana tools">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 9V7a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
+    <span>SHYAM KOTNANA · TOOLS</span>
+  </a>
+  <nav class="header-nav" aria-label="Site">
+    <a href="/" aria-label="Shyam Kotnana home">Home</a>
+    <a href="/tools/" aria-label="All tools">Tools</a>
+  </nav>
 </header>
 
-<main class="container">
-
-  <h1>Income Tax Calculator 2026-27: Old vs New Regime</h1>
-  <p class="intro">Free calculator for resident individuals in India. Under the new regime for tax year 2026-27, a salary of ₹12,75,000 is effectively tax-free after the ₹75,000 standard deduction.</p>
-
-  <div class="notice" role="note">
-    Estimates for resident individuals for tax year 2026-27. Not tax advice. Capital gains and other special-rate income are not covered.
-  </div>
-
-  <!-- Input form -->
-  <section class="card" aria-labelledby="form-h">
-    <h2 id="form-h">Your income</h2>
-    <div class="form-grid">
-      <div class="field">
-        <label for="age">Age band</label>
-        <select id="age" data-testid="input-age">
-          <option value="below60">Below 60</option>
-          <option value="60to79">60 to 79 (senior)</option>
-          <option value="80plus">80 and above (super senior)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="grossSalary">Annual gross salary (incl. HRA)</label>
-        <input id="grossSalary" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1275000" data-testid="input-grossSalary">
-      </div>
-      <div class="field">
-        <label for="otherIncome">Other income (interest, rent, etc.)</label>
-        <input id="otherIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherIncome">
-      </div>
-      <div class="field">
-        <label for="basicDa">Basic + DA (annual)</label>
-        <input id="basicDa" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-basicDa">
-        <span class="hint">Used for HRA and NPS caps.</span>
-      </div>
-      <div class="field">
-        <label for="employerNps">Employer's NPS contribution (annual)</label>
-        <input id="employerNps" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-employerNps">
-        <span class="hint">Up to 14% of basic+DA (new), 10% (old).</span>
-      </div>
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="sky" aria-hidden="true">
+      <div class="stars" data-parallax="0.15"></div>
+      <svg class="sun" data-parallax="0.35" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFC93C"/><stop offset="0.55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF3D81"/>
+          </linearGradient>
+          <mask id="sunStripes">
+            <rect width="200" height="200" fill="#fff"/>
+            <rect y="112" width="200" height="6" fill="#000"/><rect y="128" width="200" height="8" fill="#000"/>
+            <rect y="146" width="200" height="10" fill="#000"/><rect y="166" width="200" height="12" fill="#000"/>
+            <rect y="186" width="200" height="14" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#sunGrad)" mask="url(#sunStripes)"/>
+      </svg>
+      <div class="cloud c1" data-parallax="0.25"></div>
+      <div class="cloud c2" data-parallax="0.45"></div>
+      <div class="cloud c3" data-parallax="0.2"></div>
+      <svg class="palms" data-parallax="0.6" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+        <g fill="#170B26">
+          <path d="M120 260 C 128 190, 140 130, 168 86 L 176 90 C 150 134, 140 192, 136 260 Z"/>
+          <path d="M170 88 C 130 60, 90 62, 52 84 C 96 72, 130 78, 166 96 Z"/>
+          <path d="M170 88 C 150 46, 120 30, 84 30 C 120 44, 146 62, 164 94 Z"/>
+          <path d="M172 88 C 196 50, 232 40, 266 50 C 230 54, 204 70, 178 96 Z"/>
+          <path d="M172 90 C 214 80, 250 92, 276 122 C 240 104, 210 98, 176 98 Z"/>
+          <path d="M168 90 C 134 96, 108 118, 96 150 C 116 122, 140 108, 172 100 Z"/>
+          <path d="M1040 260 C 1034 200, 1020 150, 996 112 L 1004 108 C 1030 146, 1046 198, 1056 260 Z"/>
+          <path d="M1000 110 C 1040 84, 1080 86, 1112 108 C 1072 98, 1040 104, 1004 120 Z"/>
+          <path d="M1000 110 C 1016 70, 1046 56, 1080 58 C 1046 70, 1022 88, 1006 118 Z"/>
+          <path d="M998 110 C 970 74, 936 64, 902 72 C 938 78, 964 94, 992 120 Z"/>
+          <path d="M998 112 C 958 108, 924 124, 902 150 C 934 130, 964 124, 996 122 Z"/>
+          <path d="M0 236 Q 300 214 600 230 T 1200 222 V 260 H 0 Z"/>
+        </g>
+      </svg>
     </div>
 
-    <details>
-      <summary>Add deductions (old regime)</summary>
-      <div class="form-grid" style="margin-top:8px">
-        <div class="field">
-          <label for="hraReceived">HRA received (annual)</label>
-          <input id="hraReceived" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-hraReceived">
-        </div>
-        <div class="field">
-          <label for="rentPaid">Rent paid (annual)</label>
-          <input id="rentPaid" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-rentPaid">
-        </div>
-        <div class="field checkbox">
-          <input id="metro" type="checkbox" data-testid="input-metro">
-          <label for="metro">Live in a metro (Delhi, Mumbai, Kolkata, Chennai)</label>
-        </div>
-        <div class="field">
-          <label for="sec80C">80C investments (max 1,50,000)</label>
-          <input id="sec80C" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80C">
-        </div>
-        <div class="field">
-          <label for="sec80CCD1B">80CCD(1B) additional NPS (max 50,000)</label>
-          <input id="sec80CCD1B" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80CCD1B">
-        </div>
-        <div class="field">
-          <label for="sec80DSelf">80D health insurance — self/family</label>
-          <input id="sec80DSelf" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DSelf">
-          <span class="hint">Cap 25,000 (50,000 if self is senior).</span>
-        </div>
-        <div class="field">
-          <label for="sec80DParents">80D health insurance — parents</label>
-          <input id="sec80DParents" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DParents">
-          <span class="hint">Cap 25,000 (50,000 if parents are seniors).</span>
-        </div>
-        <div class="field checkbox">
-          <input id="parentsSenior" type="checkbox" data-testid="input-parentsSenior">
-          <label for="parentsSenior">Parents are senior citizens (60+)</label>
-        </div>
-        <div class="field">
-          <label for="homeLoanInterest">Home-loan interest, self-occupied (max 2,00,000)</label>
-          <input id="homeLoanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-homeLoanInterest">
-        </div>
-        <div class="field">
-          <label for="savingsInterest">Savings interest (80TTA / 80TTB)</label>
-          <input id="savingsInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-savingsInterest">
-          <span class="hint">Cap 10,000 (under 60) or 50,000 (60+).</span>
-        </div>
-        <div class="field">
-          <label for="professionalTax">Professional tax (max 2,500)</label>
-          <input id="professionalTax" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-professionalTax">
-        </div>
-        <div class="field full">
-          <label for="otherDeductions">Any other deductions</label>
-          <input id="otherDeductions" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherDeductions">
-        </div>
+    <div class="hero-inner">
+      <div class="hero-title">
+        <h1 class="display">
+          <span class="kicker">Income Tax Calculator 2026-27:</span>
+          <span class="big" data-text="Old vs New">Old vs New</span>
+          <span class="tail sticker tilt-r">Regime</span>
+        </h1>
+        <p class="tagline">Type your salary. Watch India's two tax regimes fight. <strong>The smaller tax bill wins.</strong></p>
       </div>
-    </details>
 
-    <div class="actions">
-      <button class="primary" id="copy-btn" type="button" data-testid="btn-copy">Copy result</button>
-      <button id="share-btn" type="button" data-testid="btn-share">Share link</button>
-      <button class="ghost" id="reset-btn" type="button" data-testid="btn-reset">Reset</button>
-      <span id="flash" class="muted" aria-live="polite" role="status"></span>
+      <div class="hero-grid">
+        <!-- Main inputs -->
+        <section class="card controls" aria-labelledby="form-h">
+          <div class="card-head">
+            <h2 id="form-h" class="card-title">Your income</h2>
+            <span class="sticker mini tilt-l">Player 1</span>
+          </div>
+
+          <div class="field salary-field">
+            <label for="grossSalary">Annual gross salary (incl. HRA)</label>
+            <div class="money-box">
+              <span class="rupee" aria-hidden="true">₹</span>
+              <input id="grossSalary" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1275000" data-testid="input-grossSalary">
+              <span class="words" id="salary-words" aria-hidden="true"></span>
+            </div>
+            <div class="slider-wrap">
+              <input id="salarySlider" type="range" min="0" max="1000" step="1" value="0" aria-label="Annual gross salary slider" aria-describedby="slider-help">
+              <div class="markers" id="salary-markers" aria-hidden="true"></div>
+            </div>
+            <p class="hint" id="slider-help">Level markers sit at each new-regime slab edge (taxable income).</p>
+            <div class="chips" role="group" aria-label="Try a salary">
+              <span class="chips-label">Try:</span>
+              <button type="button" class="chip key" data-salary="800000">₹8L</button>
+              <button type="button" class="chip key" data-salary="1275000">₹12.75L</button>
+              <button type="button" class="chip key" data-salary="1800000">₹18L</button>
+              <button type="button" class="chip key" data-salary="3000000">₹30L</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="age">Age band</label>
+              <select id="age" data-testid="input-age">
+                <option value="below60">Below 60</option>
+                <option value="60to79">60 to 79 (senior)</option>
+                <option value="80plus">80 and above (super senior)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="otherIncome">Other income (interest, rent, etc.)</label>
+              <input id="otherIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherIncome">
+            </div>
+          </div>
+
+          <details class="more-fields">
+            <summary>Basic + DA and employer NPS <span class="hint-inline">(optional)</span></summary>
+            <div class="form-row">
+              <div class="field">
+                <label for="basicDa">Basic + DA (annual)</label>
+                <input id="basicDa" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-basicDa">
+                <span class="hint">Used for HRA and NPS caps.</span>
+              </div>
+              <div class="field">
+                <label for="employerNps">Employer's NPS contribution (annual)</label>
+                <input id="employerNps" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-employerNps">
+                <span class="hint">Up to 14% of basic+DA (new), 10% (old).</span>
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="btn key btn-power" id="pu-open" aria-controls="powerups" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="#170B26" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Power-ups <small>Add deductions (old regime)</small></span>
+            <span class="pu-count" id="pu-count">0/9</span>
+          </button>
+
+          <div class="actions">
+            <button class="btn key primary" id="copy-btn" type="button" data-testid="btn-copy">Copy result</button>
+            <button class="btn key" id="share-btn" type="button" data-testid="btn-share">Share link</button>
+            <button class="btn key ghost" id="reset-btn" type="button" data-testid="btn-reset">Reset</button>
+            <span id="flash" class="flash" aria-live="polite" role="status"></span>
+          </div>
+          <p class="notice" role="note">Estimates for resident individuals for tax year 2026-27. Not tax advice. Capital gains and other special-rate income are not covered.</p>
+        </section>
+
+        <!-- Battle arena -->
+        <section class="arena card" id="arena" aria-labelledby="arena-h" data-testid="results">
+          <h2 id="arena-h" class="arena-title">Regime Battle</h2>
+          <div class="bars">
+            <div class="bar-side new">
+              <div class="bar-label"><span>NEW</span><span class="bar-cap">tax damage</span></div>
+              <div class="hbar"><div class="hbar-fill" id="bar-new"></div></div>
+            </div>
+            <div class="vs" aria-hidden="true">VS</div>
+            <div class="bar-side old">
+              <div class="bar-label"><span class="bar-cap">tax damage</span><span>OLD</span></div>
+              <div class="hbar"><div class="hbar-fill" id="bar-old"></div></div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="fighter new" id="fighter-new">
+              <svg class="crown" id="crown-new" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 8 8l14 14L32 4l10 18L56 8l4 28z" fill="#FFC93C" stroke="#170B26" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="4" fill="#FF3D81" stroke="#170B26" stroke-width="2"/></svg>
+              <svg class="body" viewBox="0 0 160 190" aria-hidden="true">
+                <ellipse cx="80" cy="182" rx="52" ry="7" fill="#170B26" opacity=".35"/>
+                <g stroke="#170B26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="56" y="140" width="18" height="38" rx="6" fill="#2B0F4C"/><rect x="86" y="140" width="18" height="38" rx="6" fill="#2B0F4C"/>
+                  <path d="M44 92 Q80 78 116 92 L112 148 H48 Z" fill="#3FA9F5"/>
+                  <path d="M48 128 H112" stroke="#FFC93C" stroke-width="6"/>
+                  <circle cx="80" cy="56" r="34" fill="#FFB07A"/>
+                  <path d="M46 46 Q80 20 114 46 L112 40 Q80 8 48 40 Z" fill="#170B26"/>
+                  <rect x="44" y="40" width="72" height="10" rx="4" fill="#FF3D81"/>
+                  <rect x="54" y="52" width="52" height="14" rx="7" fill="#00C9A7"/>
+                  <path d="M68 78 Q80 86 92 78" fill="none"/>
+                  <circle cx="34" cy="104" r="16" fill="#FF3D81"/><circle cx="128" cy="96" r="16" fill="#FF3D81"/>
+                </g>
+              </svg>
+              <div class="tag sticker tilt-l">NEW REGIME<small>The Default</small></div>
+            </div>
+
+            <div class="fighter old" id="fighter-old">
+              <svg class="crown" id="crown-old" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 8 8l14 14L32 4l10 18L56 8l4 28z" fill="#FFC93C" stroke="#170B26" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="4" fill="#FF3D81" stroke="#170B26" stroke-width="2"/></svg>
+              <svg class="body" viewBox="0 0 160 190" aria-hidden="true">
+                <ellipse cx="80" cy="182" rx="52" ry="7" fill="#170B26" opacity=".35"/>
+                <g stroke="#170B26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="56" y="140" width="18" height="38" rx="6" fill="#5B2A86"/><rect x="86" y="140" width="18" height="38" rx="6" fill="#5B2A86"/>
+                  <path d="M42 94 Q80 80 118 94 L114 148 H46 Z" fill="#FF7A1A"/>
+                  <path d="M80 86 V148" stroke-width="3"/>
+                  <circle cx="80" cy="56" r="34" fill="#E89A62"/>
+                  <path d="M50 38 Q80 14 110 38 Q96 30 80 30 Q64 30 50 38 Z" fill="#FFF3DC"/>
+                  <circle cx="66" cy="54" r="9" fill="#FFF3DC"/><circle cx="94" cy="54" r="9" fill="#FFF3DC"/>
+                  <path d="M75 54 H85"/>
+                  <circle cx="66" cy="54" r="2.5" fill="#170B26"/><circle cx="94" cy="54" r="2.5" fill="#170B26"/>
+                  <path d="M60 72 Q70 64 80 70 Q90 64 100 72 Q90 76 80 73 Q70 76 60 72 Z" fill="#170B26"/>
+                  <circle cx="30" cy="96" r="16" fill="#FFC93C"/><circle cx="130" cy="104" r="16" fill="#FFC93C"/>
+                </g>
+              </svg>
+              <div class="tag sticker tilt-r">OLD REGIME<small>The Deduction King</small></div>
+            </div>
+
+            <div class="save-sticker" id="save-sticker" aria-hidden="true"><span class="save-top">YOU SAVE</span><span class="save-amt" id="save-amt">₹0</span><span class="save-with" id="save-with">pick a salary</span></div>
+          </div>
+
+          <div class="scores">
+            <div class="score new"><span class="score-k">New tax</span><span class="score-v num-display" id="tax-new" data-testid="total-new">₹0</span><span class="score-sub" id="sub-new">₹0 / month</span></div>
+            <div class="score old"><span class="score-k">Old tax</span><span class="score-v num-display" id="tax-old" data-testid="total-old">₹0</span><span class="score-sub" id="sub-old">₹0 / month</span></div>
+          </div>
+
+          <div class="verdict" id="verdict" aria-live="polite" data-testid="verdict">—</div>
+
+          <div class="meter-box">
+            <div class="meter-head"><span class="meter-title">Old regime comeback meter</span><span class="meter-pct" id="be-pct">0%</span></div>
+            <div class="meter" role="progressbar" aria-labelledby="be-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="be-meter"><div class="meter-fill" id="be-fill"></div></div>
+            <p class="meter-label" id="be-label">Add your deductions to see if the old regime can catch up.</p>
+            <p class="breakeven" id="breakeven" aria-live="polite" data-testid="breakeven">—</p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="level-toast sticker" id="level-toast" aria-hidden="true"></div>
+  </section>
+
+  <div id="selftest" class="selftest card" style="display:none" aria-live="polite" data-testid="selftest"></div>
+
+  <!-- ================= STAIRCASE ================= -->
+  <section class="section paper" id="stairs-section" aria-labelledby="stairs-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker mini tilt-l">Stage 2</span>
+        <h2 id="stairs-h" class="display h2">The slab staircase</h2>
+        <p class="lead">Each step is a tax slab. Coins drop into the steps your income reaches. Shields block coins the rebate or marginal relief cancels; pink and green coins are surcharge and cess on top.</p>
+      </div>
+      <div class="legend reveal" aria-label="Legend">
+        <span><i class="coin"></i> slab tax</span>
+        <span><i class="coin blocked"></i> cancelled by a shield</span>
+        <span><i class="coin sur"></i> surcharge</span>
+        <span><i class="coin cess"></i> 4% cess</span>
+        <span class="unit sticker mini tilt-r" id="coin-unit">1 coin = ₹0</span>
+      </div>
+      <div class="stairs-grid">
+        <figure class="card stairs-card reveal" aria-labelledby="stairs-new-cap">
+          <figcaption id="stairs-new-cap"><span class="dot new"></span>New regime <strong id="stairs-new-total">₹0</strong></figcaption>
+          <div class="stairs" id="stairs-new"></div>
+          <div class="shields" id="shields-new"></div>
+        </figure>
+        <figure class="card stairs-card reveal" aria-labelledby="stairs-old-cap">
+          <figcaption id="stairs-old-cap"><span class="dot old"></span>Old regime <strong id="stairs-old-total">₹0</strong></figcaption>
+          <div class="stairs" id="stairs-old"></div>
+          <div class="shields" id="shields-old"></div>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Results -->
-  <section aria-labelledby="results-h">
-    <h2 id="results-h">Results</h2>
-    <div class="results-grid" aria-live="polite" id="results" data-testid="results">
-      <div class="card result-card" id="new-card" data-testid="result-new"></div>
-      <div class="card result-card" id="old-card" data-testid="result-old"></div>
+  <!-- ================= SCOREBOARD ================= -->
+  <section class="section night" id="scoreboard" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker mini tilt-r">Stage 3</span>
+        <h2 id="results-h" class="display h2 on-dark">Results</h2>
+        <p class="lead on-dark">The full scoreboard: every deduction, every slab, rebate, surcharge and cess, line by line.</p>
+      </div>
+      <div class="board-grid" aria-live="polite">
+        <div class="card board reveal" id="new-card" data-testid="result-new"></div>
+        <div class="card board reveal" id="old-card" data-testid="result-old"></div>
+      </div>
     </div>
-    <div class="verdict" id="verdict" aria-live="polite" data-testid="verdict">—</div>
-    <p class="muted" id="breakeven" aria-live="polite" data-testid="breakeven">—</p>
   </section>
 
-  <div id="selftest" class="selftest" style="display:none" aria-live="polite" data-testid="selftest"></div>
-
-  <!-- Content -->
-  <section>
-    <h2>How to use it</h2>
-    <p>Enter your age band, annual gross salary, and any other income. Add deductions only if you plan to claim the old regime. The calculator recomputes on every keystroke and shows the old and new regime side by side, with the full slab-wise breakdown, rebate, surcharge, cess and total tax. A verdict line tells you which regime saves more, and a break-even number tells you how many more deductions it would take for the old regime to win.</p>
-
-    <h2>New regime slabs for 2026-27</h2>
-    <p>The same slabs apply to every resident individual, regardless of age.</p>
-    <table>
-      <thead><tr><th>Total taxable income</th><th class="num">Rate</th></tr></thead>
-      <tbody>
-        <tr><td>Up to ₹4,00,000</td><td class="num">Nil</td></tr>
-        <tr><td>₹4,00,001 – ₹8,00,000</td><td class="num">5%</td></tr>
-        <tr><td>₹8,00,001 – ₹12,00,000</td><td class="num">10%</td></tr>
-        <tr><td>₹12,00,001 – ₹16,00,000</td><td class="num">15%</td></tr>
-        <tr><td>₹16,00,001 – ₹20,00,000</td><td class="num">20%</td></tr>
-        <tr><td>₹20,00,001 – ₹24,00,000</td><td class="num">25%</td></tr>
-        <tr><td>Above ₹24,00,000</td><td class="num">30%</td></tr>
-      </tbody>
-    </table>
-    <p>Standard deduction on salary and pension is ₹75,000. Employer's NPS contribution is deductible up to 14% of basic + DA. No 80C, 80D, HRA or home-loan interest on a self-occupied house.</p>
-
-    <h2>Old regime slabs</h2>
-    <p>The old regime uses an age-based basic exemption, then common slabs of 5%, 20% and 30%.</p>
-    <table>
-      <thead><tr><th>Age band</th><th>Basic exemption</th><th>5% band</th><th>20% band</th><th>30% band</th></tr></thead>
-      <tbody>
-        <tr><td>Below 60</td><td>₹2,50,000</td><td>₹2,50,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
-        <tr><td>60 – 79</td><td>₹3,00,000</td><td>₹3,00,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
-        <tr><td>80 and above</td><td>₹5,00,000</td><td>—</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
-      </tbody>
-    </table>
-    <p>Standard deduction on salary is ₹50,000. Common deductions include 80C (up to ₹1,50,000), 80CCD(1B) (up to ₹50,000), 80D health insurance, home-loan interest on self-occupied property (up to ₹2,00,000), HRA exemption, and 80TTA/80TTB on savings interest.</p>
-
-    <h2>How the ₹12 lakh rebate and marginal relief work</h2>
-    <p>Under the new regime, if your total taxable income is up to ₹12,00,000, section 87A gives you a full rebate so your tax is nil. Just above ₹12,00,000 the rebate withdraws and tax could jump sharply, so a marginal-relief rule caps the tax (before cess) at the amount by which your income exceeds ₹12,00,000.</p>
-    <p>Example: at ₹12,25,000 taxable income, the slab tax works out to ₹63,750. Marginal relief caps it at ₹25,000 (the ₹25,000 by which income exceeds ₹12,00,000). Adding 4% cess, the total comes to ₹26,000.</p>
-
-    <h2>Which regime should you choose?</h2>
-    <p>If you are a salaried person with a cost-to-company around ₹12–15 lakh and limited deductions, the new regime is usually ahead because of the generous slabs and the ₹12 lakh rebate. The old regime starts to win when your deductions get large: typically, 80C of ₹1,50,000, 80D, home-loan interest, a real HRA claim, and maybe 80CCD(1B). The break-even number in the results above tells you exactly how much more in deductions you would need for the old regime to catch up with the new one at your income.</p>
-
-    <h2>What changed with the Income-tax Act, 2025</h2>
-    <p>The Income-tax Act, 2025 replaces the Income-tax Act, 1961 from 1 April 2026. Most of the change is a cleaner rewrite: a single concept of "tax year" (TY 2026-27) replaces the older "previous year" and "assessment year", and sections are renumbered. For salaried individuals, the day-to-day rules are the same as the ones Budget 2025 introduced. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27. This calculator will be updated after Budget 2027 on 1 February 2027.</p>
-
-    <h2>FAQ</h2>
-
-    <details>
-      <summary>What is the tax-free salary limit under the new regime for tax year 2026-27?</summary>
-      <p>For a salaried resident, gross salary of ₹12,75,000 is effectively tax-free: ₹75,000 standard deduction leaves ₹12,00,000 taxable, which falls within the full rebate under section 87A.</p>
-    </details>
-    <details>
-      <summary>Are the slabs different for senior citizens under the new regime?</summary>
-      <p>No. Under the new regime the same slabs apply to everyone, regardless of age. Age-based basic exemption only exists in the old regime.</p>
-    </details>
-    <details>
-      <summary>How does marginal relief work near ₹12 lakh?</summary>
-      <p>If your taxable income just crosses ₹12,00,000, the tax before cess is capped at (taxable income − ₹12,00,000). For example, at ₹12,25,000 the slab tax would be ₹63,750 but marginal relief caps it at ₹25,000.</p>
-    </details>
-    <details>
-      <summary>Can I claim HRA under the new regime?</summary>
-      <p>No. HRA exemption is available only under the old regime. In the new regime, only standard deduction and employer NPS contribution (up to 14% of basic + DA) are allowed on salary.</p>
-    </details>
-    <details>
-      <summary>What is the standard deduction in each regime?</summary>
-      <p>Standard deduction on salary and pension is ₹75,000 in the new regime and ₹50,000 in the old regime.</p>
-    </details>
-    <details>
-      <summary>What surcharge applies for high incomes?</summary>
-      <p>Surcharge is 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore. In the new regime it is capped at 25%. The old regime also has a 37% band above ₹5 crore. Marginal relief applies at every threshold.</p>
-    </details>
-    <details>
-      <summary>What changed with the Income-tax Act, 2025?</summary>
-      <p>The Income-tax Act, 2025 replaces the 1961 Act from 1 April 2026. It uses a single concept of "tax year" instead of the earlier previous year and assessment year, and re-numbers many sections. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27.</p>
-    </details>
-
-    <section class="more-tools">
-      <h2>More free tools</h2>
-      <ul>
-        <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
-        <li><a href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
-        <li><a href="/tools/sig-test/">Significance Test Calculator</a></li>
-        <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
-      </ul>
-    </section>
+  <!-- ================= PINNED STORY ================= -->
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="story-pin">
+      <div class="wrap story-inner">
+        <div class="story-copy">
+          <span class="sticker mini tilt-l">Stage 4</span>
+          <h2 id="story-h" class="display h2 on-dark">How your rupees get taxed</h2>
+          <p class="lead on-dark">Four moves, using your own numbers in the new regime.</p>
+          <ol class="story-steps" id="story-steps">
+            <li class="is-active">Earn</li><li>Chop</li><li>Climb</li><li>Shield</li>
+          </ol>
+        </div>
+        <div class="story-frames">
+          <article class="frame card" data-step="0">
+            <span class="frame-no">1</span>
+            <h3>You earn</h3>
+            <p class="frame-big num-display" id="st-gross">₹0</p>
+            <p>Salary plus other income is your gross total income: the starting health of your wallet.</p>
+          </article>
+          <article class="frame card" data-step="1">
+            <span class="frame-no">2</span>
+            <h3>Deductions chop it down</h3>
+            <p class="frame-big num-display" id="st-taxable">₹0</p>
+            <p>After <strong id="st-ded">₹0</strong> of deductions (standard deduction and employer NPS), this is your taxable income.</p>
+          </article>
+          <article class="frame card" data-step="2">
+            <span class="frame-no">3</span>
+            <h3>Climb the slabs</h3>
+            <p class="frame-big num-display" id="st-slab">₹0</p>
+            <p>Each slab only taxes the slice of income inside it. Your top step: <strong id="st-top">0%</strong>.</p>
+          </article>
+          <article class="frame card" data-step="3">
+            <span class="frame-no">4</span>
+            <h3>Shields, then extras</h3>
+            <p class="frame-big num-display" id="st-total">₹0</p>
+            <p>Rebate and marginal relief block <strong id="st-shield">₹0</strong>. Surcharge and 4% cess add <strong id="st-extra">₹0</strong>. That's your final bill.</p>
+          </article>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- ================= CONTENT ================= -->
+  <section class="section paper content" aria-labelledby="guide-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker mini tilt-r">Player guide</span>
+        <h2 id="guide-h" class="display h2">The rulebook</h2>
+      </div>
+
+      <div class="comic">
+        <article class="panel reveal span-2">
+          <span class="panel-tag">Panel 1</span>
+          <h2>Income Tax Calculator 2026-27 at a glance</h2>
+          <p class="intro">Free calculator for resident individuals in India. Under the new regime for tax year 2026-27, a salary of ₹12,75,000 is effectively tax-free after the ₹75,000 standard deduction.</p>
+        </article>
+
+        <article class="panel reveal">
+          <span class="panel-tag">Panel 2</span>
+          <h2>How to use it</h2>
+          <p>Enter your age band, annual gross salary, and any other income. Add deductions only if you plan to claim the old regime. The calculator recomputes on every keystroke and shows the old and new regime side by side, with the full slab-wise breakdown, rebate, surcharge, cess and total tax. A verdict line tells you which regime saves more, and a break-even number tells you how many more deductions it would take for the old regime to win.</p>
+        </article>
+
+        <article class="panel reveal">
+          <span class="panel-tag">Panel 3</span>
+          <h2>New regime slabs for 2026-27</h2>
+          <p>The same slabs apply to every resident individual, regardless of age.</p>
+          <div class="table-scroll">
+            <table class="sticker-table">
+              <thead><tr><th>Total taxable income</th><th class="num">Rate</th></tr></thead>
+              <tbody>
+                <tr><td>Up to ₹4,00,000</td><td class="num">Nil</td></tr>
+                <tr><td>₹4,00,001 – ₹8,00,000</td><td class="num">5%</td></tr>
+                <tr><td>₹8,00,001 – ₹12,00,000</td><td class="num">10%</td></tr>
+                <tr><td>₹12,00,001 – ₹16,00,000</td><td class="num">15%</td></tr>
+                <tr><td>₹16,00,001 – ₹20,00,000</td><td class="num">20%</td></tr>
+                <tr><td>₹20,00,001 – ₹24,00,000</td><td class="num">25%</td></tr>
+                <tr><td>Above ₹24,00,000</td><td class="num">30%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Standard deduction on salary and pension is ₹75,000. Employer's NPS contribution is deductible up to 14% of basic + DA. No 80C, 80D, HRA or home-loan interest on a self-occupied house.</p>
+        </article>
+
+        <article class="panel reveal span-2">
+          <span class="panel-tag">Panel 4</span>
+          <h2>Old regime slabs</h2>
+          <p>The old regime uses an age-based basic exemption, then common slabs of 5%, 20% and 30%.</p>
+          <div class="table-scroll">
+            <table class="sticker-table">
+              <thead><tr><th>Age band</th><th>Basic exemption</th><th>5% band</th><th>20% band</th><th>30% band</th></tr></thead>
+              <tbody>
+                <tr><td>Below 60</td><td>₹2,50,000</td><td>₹2,50,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+                <tr><td>60 – 79</td><td>₹3,00,000</td><td>₹3,00,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+                <tr><td>80 and above</td><td>₹5,00,000</td><td>—</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Standard deduction on salary is ₹50,000. Common deductions include 80C (up to ₹1,50,000), 80CCD(1B) (up to ₹50,000), 80D health insurance, home-loan interest on self-occupied property (up to ₹2,00,000), HRA exemption, and 80TTA/80TTB on savings interest.</p>
+        </article>
+
+        <article class="panel reveal tone-mango">
+          <span class="panel-tag">Panel 5</span>
+          <h2>How the ₹12 lakh rebate and marginal relief work</h2>
+          <p>Under the new regime, if your total taxable income is up to ₹12,00,000, section 87A gives you a full rebate so your tax is nil. Just above ₹12,00,000 the rebate withdraws and tax could jump sharply, so a marginal-relief rule caps the tax (before cess) at the amount by which your income exceeds ₹12,00,000.</p>
+          <p>Example: at ₹12,25,000 taxable income, the slab tax works out to ₹63,750. Marginal relief caps it at ₹25,000 (the ₹25,000 by which income exceeds ₹12,00,000). Adding 4% cess, the total comes to ₹26,000.</p>
+        </article>
+
+        <article class="panel reveal tone-lagoon">
+          <span class="panel-tag">Panel 6</span>
+          <h2>Which regime should you choose?</h2>
+          <p>If you are a salaried person with a cost-to-company around ₹12–15 lakh and limited deductions, the new regime is usually ahead because of the generous slabs and the ₹12 lakh rebate. The old regime starts to win when your deductions get large: typically, 80C of ₹1,50,000, 80D, home-loan interest, a real HRA claim, and maybe 80CCD(1B). The break-even number in the results above tells you exactly how much more in deductions you would need for the old regime to catch up with the new one at your income.</p>
+        </article>
+
+        <article class="panel reveal span-2">
+          <span class="panel-tag">Panel 7</span>
+          <h2>What changed with the Income-tax Act, 2025</h2>
+          <p>The Income-tax Act, 2025 replaces the Income-tax Act, 1961 from 1 April 2026. Most of the change is a cleaner rewrite: a single concept of "tax year" (TY 2026-27) replaces the older "previous year" and "assessment year", and sections are renumbered. For salaried individuals, the day-to-day rules are the same as the ones Budget 2025 introduced. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27. This calculator will be updated after Budget 2027 on 1 February 2027.</p>
+        </article>
+      </div>
+
+      <div class="faq">
+        <div class="section-head reveal">
+          <span class="sticker mini tilt-l">Bonus round</span>
+          <h2 class="display h2">FAQ</h2>
+        </div>
+        <details class="faq-card reveal">
+          <summary>What is the tax-free salary limit under the new regime for tax year 2026-27?</summary>
+          <p>For a salaried resident, gross salary of ₹12,75,000 is effectively tax-free: ₹75,000 standard deduction leaves ₹12,00,000 taxable, which falls within the full rebate under section 87A.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>Are the slabs different for senior citizens under the new regime?</summary>
+          <p>No. Under the new regime the same slabs apply to everyone, regardless of age. Age-based basic exemption only exists in the old regime.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>How does marginal relief work near ₹12 lakh?</summary>
+          <p>If your taxable income just crosses ₹12,00,000, the tax before cess is capped at (taxable income − ₹12,00,000). For example, at ₹12,25,000 the slab tax would be ₹63,750 but marginal relief caps it at ₹25,000.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>Can I claim HRA under the new regime?</summary>
+          <p>No. HRA exemption is available only under the old regime. In the new regime, only standard deduction and employer NPS contribution (up to 14% of basic + DA) are allowed on salary.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>What is the standard deduction in each regime?</summary>
+          <p>Standard deduction on salary and pension is ₹75,000 in the new regime and ₹50,000 in the old regime.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>What surcharge applies for high incomes?</summary>
+          <p>Surcharge is 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore. In the new regime it is capped at 25%. The old regime also has a 37% band above ₹5 crore. Marginal relief applies at every threshold.</p>
+        </details>
+        <details class="faq-card reveal">
+          <summary>What changed with the Income-tax Act, 2025?</summary>
+          <p>The Income-tax Act, 2025 replaces the 1961 Act from 1 April 2026. It uses a single concept of "tax year" instead of the earlier previous year and assessment year, and re-numbers many sections. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27.</p>
+        </details>
+      </div>
+
+      <section class="more-tools reveal" aria-labelledby="more-h">
+        <h2 id="more-h" class="display h3">More free tools</h2>
+        <ul>
+          <li><a class="tool-sticker tilt-l" href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
+          <li><a class="tool-sticker tilt-r" href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
+          <li><a class="tool-sticker tilt-l" href="/tools/sig-test/">Significance Test Calculator</a></li>
+          <li><a class="tool-sticker tilt-r" href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -289,8 +518,94 @@
   <span><a href="/">Home</a> · <a href="/tools/">Tools</a></span>
 </footer>
 
-<script src="tax-rules.js"></script>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<!-- ================= POWER-UPS DRAWER ================= -->
+<div class="drawer-scrim" id="pu-scrim" hidden></div>
+<aside class="drawer" id="powerups" aria-labelledby="pu-title" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <div>
+      <h2 id="pu-title" class="display h3">Power-ups</h2>
+      <p class="drawer-sub">Old-regime deductions. Each one lowers the old regime's tax.</p>
+    </div>
+    <button type="button" class="btn key icon-btn" id="pu-close" aria-label="Close power-ups">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-score">
+    <span class="ds new">NEW <b id="pu-score-new">₹0</b></span>
+    <span class="ds old">OLD <b id="pu-score-old">₹0</b></span>
+    <div class="meter small"><div class="meter-fill" id="pu-be-fill"></div></div>
+    <span class="ds-msg" id="pu-be-msg">—</span>
+  </div>
+  <div class="drawer-body">
+    <div class="pu-card" data-pu="hra">
+      <div class="pu-top"><span class="pu-icon">HRA</span><span class="pu-name">House rent</span><span class="pu-stamp">ON</span></div>
+      <div class="field"><label for="hraReceived">HRA received (annual)</label><input id="hraReceived" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-hraReceived"></div>
+      <div class="field"><label for="rentPaid">Rent paid (annual)</label><input id="rentPaid" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-rentPaid"></div>
+      <div class="field checkbox"><input id="metro" type="checkbox" data-testid="input-metro"><label for="metro">Live in a metro (Delhi, Mumbai, Kolkata, Chennai)</label></div>
+      <p class="pu-note" id="hra-note">HRA exempt: ₹0. Needs Basic + DA too.</p>
+    </div>
+    <div class="pu-card" data-pu="sec80C" data-cap="sec80C">
+      <div class="pu-top"><span class="pu-icon">80C</span><span class="pu-name">Investments</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="sec80C">80C investments (max 1,50,000)</label><input id="sec80C" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80C"></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="sec80C">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="sec80CCD1B" data-cap="sec80CCD1B">
+      <div class="pu-top"><span class="pu-icon">NPS</span><span class="pu-name">Extra NPS</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="sec80CCD1B">80CCD(1B) additional NPS (max 50,000)</label><input id="sec80CCD1B" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80CCD1B"></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="sec80CCD1B">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="sec80DSelf" data-cap="sec80DSelf">
+      <div class="pu-top"><span class="pu-icon">80D</span><span class="pu-name">Health cover, you</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="sec80DSelf">80D health insurance — self/family</label><input id="sec80DSelf" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DSelf"><span class="hint">Cap 25,000 (50,000 if self is senior).</span></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="sec80DSelf">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="sec80DParents" data-cap="sec80DParents">
+      <div class="pu-top"><span class="pu-icon">80D</span><span class="pu-name">Health cover, parents</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="sec80DParents">80D health insurance — parents</label><input id="sec80DParents" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DParents"><span class="hint">Cap 25,000 (50,000 if parents are seniors).</span></div>
+      <div class="field checkbox"><input id="parentsSenior" type="checkbox" data-testid="input-parentsSenior"><label for="parentsSenior">Parents are senior citizens (60+)</label></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="sec80DParents">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="homeLoanInterest" data-cap="homeLoanInterest">
+      <div class="pu-top"><span class="pu-icon">24B</span><span class="pu-name">Home loan</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="homeLoanInterest">Home-loan interest, self-occupied (max 2,00,000)</label><input id="homeLoanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-homeLoanInterest"></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="homeLoanInterest">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="savingsInterest" data-cap="savingsInterest">
+      <div class="pu-top"><span class="pu-icon">TTA</span><span class="pu-name">Savings interest</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="savingsInterest">Savings interest (80TTA / 80TTB)</label><input id="savingsInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-savingsInterest"><span class="hint">Cap 10,000 (under 60) or 50,000 (60+).</span></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="savingsInterest">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="professionalTax" data-cap="professionalTax">
+      <div class="pu-top"><span class="pu-icon">PT</span><span class="pu-name">Professional tax</span><span class="pu-stamp">MAXED</span></div>
+      <div class="field"><label for="professionalTax">Professional tax (max 2,500)</label><input id="professionalTax" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-professionalTax"></div>
+      <div class="pu-cap"><div class="meter small"><div class="meter-fill"></div></div><button type="button" class="chip key pu-max" data-for="professionalTax">Max</button></div>
+    </div>
+    <div class="pu-card" data-pu="otherDeductions">
+      <div class="pu-top"><span class="pu-icon">+</span><span class="pu-name">Anything else</span><span class="pu-stamp">ON</span></div>
+      <div class="field"><label for="otherDeductions">Any other deductions</label><input id="otherDeductions" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherDeductions"></div>
+    </div>
+  </div>
+  <div class="drawer-foot"><button type="button" class="btn key primary" id="pu-done">Back to the battle</button></div>
+</aside>
+
+<!-- ================= MOBILE RESULT BAR ================= -->
+<div class="mbar" id="mbar" aria-label="Result summary">
+  <button type="button" class="mbar-row" id="mbar-toggle" aria-expanded="false" aria-controls="mbar-panel">
+    <span class="mb new"><small>NEW</small><b id="mbar-new">₹0</b></span>
+    <span class="mb old"><small>OLD</small><b id="mbar-old">₹0</b></span>
+    <span class="mb-win" id="mbar-win">—</span>
+    <svg class="mb-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="mbar-panel" id="mbar-panel" hidden>
+    <p id="mbar-verdict">—</p>
+    <p class="mbar-sub" id="mbar-monthly">—</p>
+    <p class="mbar-sub" id="mbar-be">—</p>
+    <a class="btn key primary" href="#arena" id="mbar-jump">See the battle</a>
+  </div>
+</div>
+
+<div class="fx-layer" id="fx" aria-hidden="true"></div>
+
+
 </body>
 </html>
