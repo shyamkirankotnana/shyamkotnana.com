@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income Tax Calculator 2026-27: Old vs New Regime (Free) | Shyam Kotnana</title>
+  <meta name="description" content="Free calculator comparing old vs new income-tax regime for tax year 2026-27. Slabs, rebate, surcharge, cess, HRA, 80C, 80D — all in one place.">
+  <link rel="canonical" href="https://shyamkotnana.com/tools/income-tax-calculator/">
+  <meta property="og:title" content="Income Tax Calculator 2026-27: Old vs New Regime">
+  <meta property="og:description" content="Free side-by-side calculator for India's old vs new regime, tax year 2026-27.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shyamkotnana.com/tools/income-tax-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Income Tax Calculator 2026-27: Old vs New Regime">
+  <meta name="twitter:description" content="Free side-by-side calculator for India's old vs new regime, tax year 2026-27.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Income Tax Calculator 2026-27: Old vs New Regime",
+    "url": "https://shyamkotnana.com/tools/income-tax-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Person", "name": "Shyamkiran Kotnana", "url": "https://shyamkotnana.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the tax-free salary limit under the new regime for tax year 2026-27?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For a salaried resident, gross salary of ₹12,75,000 is effectively tax-free: ₹75,000 standard deduction leaves ₹12,00,000 taxable, which falls within the full rebate under section 87A." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the slabs different for senior citizens under the new regime?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Under the new regime the same slabs apply to everyone, regardless of age. Age-based basic exemption only exists in the old regime." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does marginal relief work near ₹12 lakh?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If your taxable income just crosses ₹12,00,000, the tax before cess is capped at (taxable income − ₹12,00,000). For example, at ₹12,25,000 the slab tax would be ₹63,750 but marginal relief caps it at ₹25,000." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I claim HRA under the new regime?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. HRA exemption is available only under the old regime. In the new regime, only standard deduction and employer NPS contribution (up to 14% of basic + DA) are allowed on salary." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the standard deduction in each regime?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Standard deduction on salary and pension is ₹75,000 in the new regime and ₹50,000 in the old regime." }
+      },
+      {
+        "@type": "Question",
+        "name": "What surcharge applies for high incomes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Surcharge is 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore. In the new regime it is capped at 25%. The old regime also has a 37% band above ₹5 crore. Marginal relief applies at every threshold." }
+      },
+      {
+        "@type": "Question",
+        "name": "What changed with the Income-tax Act, 2025?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The Income-tax Act, 2025 replaces the 1961 Act from 1 April 2026. It uses a single concept of “tax year” instead of the earlier previous year and assessment year, and re-numbers many sections. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" aria-label="Shyam Kotnana home">Shyam Kotnana</a>
+  <a href="/tools/" aria-label="All tools">Tools</a>
+</header>
+
+<main class="container">
+
+  <h1>Income Tax Calculator 2026-27: Old vs New Regime</h1>
+  <p class="intro">Free calculator for resident individuals in India. Under the new regime for tax year 2026-27, a salary of ₹12,75,000 is effectively tax-free after the ₹75,000 standard deduction.</p>
+
+  <div class="notice" role="note">
+    Estimates for resident individuals for tax year 2026-27. Not tax advice. Capital gains and other special-rate income are not covered.
+  </div>
+
+  <!-- Input form -->
+  <section class="card" aria-labelledby="form-h">
+    <h2 id="form-h">Your income</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="age">Age band</label>
+        <select id="age" data-testid="input-age">
+          <option value="below60">Below 60</option>
+          <option value="60to79">60 to 79 (senior)</option>
+          <option value="80plus">80 and above (super senior)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="grossSalary">Annual gross salary (incl. HRA)</label>
+        <input id="grossSalary" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1275000" data-testid="input-grossSalary">
+      </div>
+      <div class="field">
+        <label for="otherIncome">Other income (interest, rent, etc.)</label>
+        <input id="otherIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherIncome">
+      </div>
+      <div class="field">
+        <label for="basicDa">Basic + DA (annual)</label>
+        <input id="basicDa" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-basicDa">
+        <span class="hint">Used for HRA and NPS caps.</span>
+      </div>
+      <div class="field">
+        <label for="employerNps">Employer's NPS contribution (annual)</label>
+        <input id="employerNps" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-employerNps">
+        <span class="hint">Up to 14% of basic+DA (new), 10% (old).</span>
+      </div>
+    </div>
+
+    <details>
+      <summary>Add deductions (old regime)</summary>
+      <div class="form-grid" style="margin-top:8px">
+        <div class="field">
+          <label for="hraReceived">HRA received (annual)</label>
+          <input id="hraReceived" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-hraReceived">
+        </div>
+        <div class="field">
+          <label for="rentPaid">Rent paid (annual)</label>
+          <input id="rentPaid" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-rentPaid">
+        </div>
+        <div class="field checkbox">
+          <input id="metro" type="checkbox" data-testid="input-metro">
+          <label for="metro">Live in a metro (Delhi, Mumbai, Kolkata, Chennai)</label>
+        </div>
+        <div class="field">
+          <label for="sec80C">80C investments (max 1,50,000)</label>
+          <input id="sec80C" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80C">
+        </div>
+        <div class="field">
+          <label for="sec80CCD1B">80CCD(1B) additional NPS (max 50,000)</label>
+          <input id="sec80CCD1B" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80CCD1B">
+        </div>
+        <div class="field">
+          <label for="sec80DSelf">80D health insurance — self/family</label>
+          <input id="sec80DSelf" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DSelf">
+          <span class="hint">Cap 25,000 (50,000 if self is senior).</span>
+        </div>
+        <div class="field">
+          <label for="sec80DParents">80D health insurance — parents</label>
+          <input id="sec80DParents" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-sec80DParents">
+          <span class="hint">Cap 25,000 (50,000 if parents are seniors).</span>
+        </div>
+        <div class="field checkbox">
+          <input id="parentsSenior" type="checkbox" data-testid="input-parentsSenior">
+          <label for="parentsSenior">Parents are senior citizens (60+)</label>
+        </div>
+        <div class="field">
+          <label for="homeLoanInterest">Home-loan interest, self-occupied (max 2,00,000)</label>
+          <input id="homeLoanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-homeLoanInterest">
+        </div>
+        <div class="field">
+          <label for="savingsInterest">Savings interest (80TTA / 80TTB)</label>
+          <input id="savingsInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-savingsInterest">
+          <span class="hint">Cap 10,000 (under 60) or 50,000 (60+).</span>
+        </div>
+        <div class="field">
+          <label for="professionalTax">Professional tax (max 2,500)</label>
+          <input id="professionalTax" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-professionalTax">
+        </div>
+        <div class="field full">
+          <label for="otherDeductions">Any other deductions</label>
+          <input id="otherDeductions" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-testid="input-otherDeductions">
+        </div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button class="primary" id="copy-btn" type="button" data-testid="btn-copy">Copy result</button>
+      <button id="share-btn" type="button" data-testid="btn-share">Share link</button>
+      <button class="ghost" id="reset-btn" type="button" data-testid="btn-reset">Reset</button>
+      <span id="flash" class="muted" aria-live="polite" role="status"></span>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <div class="results-grid" aria-live="polite" id="results" data-testid="results">
+      <div class="card result-card" id="new-card" data-testid="result-new"></div>
+      <div class="card result-card" id="old-card" data-testid="result-old"></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite" data-testid="verdict">—</div>
+    <p class="muted" id="breakeven" aria-live="polite" data-testid="breakeven">—</p>
+  </section>
+
+  <div id="selftest" class="selftest" style="display:none" aria-live="polite" data-testid="selftest"></div>
+
+  <!-- Content -->
+  <section>
+    <h2>How to use it</h2>
+    <p>Enter your age band, annual gross salary, and any other income. Add deductions only if you plan to claim the old regime. The calculator recomputes on every keystroke and shows the old and new regime side by side, with the full slab-wise breakdown, rebate, surcharge, cess and total tax. A verdict line tells you which regime saves more, and a break-even number tells you how many more deductions it would take for the old regime to win.</p>
+
+    <h2>New regime slabs for 2026-27</h2>
+    <p>The same slabs apply to every resident individual, regardless of age.</p>
+    <table>
+      <thead><tr><th>Total taxable income</th><th class="num">Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Up to ₹4,00,000</td><td class="num">Nil</td></tr>
+        <tr><td>₹4,00,001 – ₹8,00,000</td><td class="num">5%</td></tr>
+        <tr><td>₹8,00,001 – ₹12,00,000</td><td class="num">10%</td></tr>
+        <tr><td>₹12,00,001 – ₹16,00,000</td><td class="num">15%</td></tr>
+        <tr><td>₹16,00,001 – ₹20,00,000</td><td class="num">20%</td></tr>
+        <tr><td>₹20,00,001 – ₹24,00,000</td><td class="num">25%</td></tr>
+        <tr><td>Above ₹24,00,000</td><td class="num">30%</td></tr>
+      </tbody>
+    </table>
+    <p>Standard deduction on salary and pension is ₹75,000. Employer's NPS contribution is deductible up to 14% of basic + DA. No 80C, 80D, HRA or home-loan interest on a self-occupied house.</p>
+
+    <h2>Old regime slabs</h2>
+    <p>The old regime uses an age-based basic exemption, then common slabs of 5%, 20% and 30%.</p>
+    <table>
+      <thead><tr><th>Age band</th><th>Basic exemption</th><th>5% band</th><th>20% band</th><th>30% band</th></tr></thead>
+      <tbody>
+        <tr><td>Below 60</td><td>₹2,50,000</td><td>₹2,50,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+        <tr><td>60 – 79</td><td>₹3,00,000</td><td>₹3,00,001 – ₹5,00,000</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+        <tr><td>80 and above</td><td>₹5,00,000</td><td>—</td><td>₹5,00,001 – ₹10,00,000</td><td>Above ₹10,00,000</td></tr>
+      </tbody>
+    </table>
+    <p>Standard deduction on salary is ₹50,000. Common deductions include 80C (up to ₹1,50,000), 80CCD(1B) (up to ₹50,000), 80D health insurance, home-loan interest on self-occupied property (up to ₹2,00,000), HRA exemption, and 80TTA/80TTB on savings interest.</p>
+
+    <h2>How the ₹12 lakh rebate and marginal relief work</h2>
+    <p>Under the new regime, if your total taxable income is up to ₹12,00,000, section 87A gives you a full rebate so your tax is nil. Just above ₹12,00,000 the rebate withdraws and tax could jump sharply, so a marginal-relief rule caps the tax (before cess) at the amount by which your income exceeds ₹12,00,000.</p>
+    <p>Example: at ₹12,25,000 taxable income, the slab tax works out to ₹63,750. Marginal relief caps it at ₹25,000 (the ₹25,000 by which income exceeds ₹12,00,000). Adding 4% cess, the total comes to ₹26,000.</p>
+
+    <h2>Which regime should you choose?</h2>
+    <p>If you are a salaried person with a cost-to-company around ₹12–15 lakh and limited deductions, the new regime is usually ahead because of the generous slabs and the ₹12 lakh rebate. The old regime starts to win when your deductions get large: typically, 80C of ₹1,50,000, 80D, home-loan interest, a real HRA claim, and maybe 80CCD(1B). The break-even number in the results above tells you exactly how much more in deductions you would need for the old regime to catch up with the new one at your income.</p>
+
+    <h2>What changed with the Income-tax Act, 2025</h2>
+    <p>The Income-tax Act, 2025 replaces the Income-tax Act, 1961 from 1 April 2026. Most of the change is a cleaner rewrite: a single concept of "tax year" (TY 2026-27) replaces the older "previous year" and "assessment year", and sections are renumbered. For salaried individuals, the day-to-day rules are the same as the ones Budget 2025 introduced. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27. This calculator will be updated after Budget 2027 on 1 February 2027.</p>
+
+    <h2>FAQ</h2>
+
+    <details>
+      <summary>What is the tax-free salary limit under the new regime for tax year 2026-27?</summary>
+      <p>For a salaried resident, gross salary of ₹12,75,000 is effectively tax-free: ₹75,000 standard deduction leaves ₹12,00,000 taxable, which falls within the full rebate under section 87A.</p>
+    </details>
+    <details>
+      <summary>Are the slabs different for senior citizens under the new regime?</summary>
+      <p>No. Under the new regime the same slabs apply to everyone, regardless of age. Age-based basic exemption only exists in the old regime.</p>
+    </details>
+    <details>
+      <summary>How does marginal relief work near ₹12 lakh?</summary>
+      <p>If your taxable income just crosses ₹12,00,000, the tax before cess is capped at (taxable income − ₹12,00,000). For example, at ₹12,25,000 the slab tax would be ₹63,750 but marginal relief caps it at ₹25,000.</p>
+    </details>
+    <details>
+      <summary>Can I claim HRA under the new regime?</summary>
+      <p>No. HRA exemption is available only under the old regime. In the new regime, only standard deduction and employer NPS contribution (up to 14% of basic + DA) are allowed on salary.</p>
+    </details>
+    <details>
+      <summary>What is the standard deduction in each regime?</summary>
+      <p>Standard deduction on salary and pension is ₹75,000 in the new regime and ₹50,000 in the old regime.</p>
+    </details>
+    <details>
+      <summary>What surcharge applies for high incomes?</summary>
+      <p>Surcharge is 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore. In the new regime it is capped at 25%. The old regime also has a 37% band above ₹5 crore. Marginal relief applies at every threshold.</p>
+    </details>
+    <details>
+      <summary>What changed with the Income-tax Act, 2025?</summary>
+      <p>The Income-tax Act, 2025 replaces the 1961 Act from 1 April 2026. It uses a single concept of "tax year" instead of the earlier previous year and assessment year, and re-numbers many sections. Budget 2026 kept the new-regime slabs and rates unchanged for tax year 2026-27.</p>
+    </details>
+
+    <section class="more-tools">
+      <h2>More free tools</h2>
+      <ul>
+        <li><a href="/tools/8th-pay-commission/">8th Pay Commission Calculator</a></li>
+        <li><a href="/tools/sample-size/">Sample Size &amp; Quota Planner</a></li>
+        <li><a href="/tools/sig-test/">Significance Test Calculator</a></li>
+        <li><a href="/tools/nccs-isec/">NCCS &amp; ISEC Classifier</a></li>
+      </ul>
+    </section>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Shyamkiran Kotnana · Free and open source (MIT)</span>
+  <span><a href="/">Home</a> · <a href="/tools/">Tools</a></span>
+</footer>
+
+<script src="tax-rules.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
