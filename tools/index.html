@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Tools for Researchers and Salaried Indians | Shyam Kotnana</title>
+  <meta name="description" content="Free, private calculators by Shyamkiran Kotnana: survey sample size, significance tests, income tax old vs new regime and 8th Pay Commission arrears." />
+  <link rel="canonical" href="https://shyamkotnana.com/tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Tools | Shyam Kotnana" />
+  <meta property="og:description" content="Free, private calculators for market researchers and salaried Indians. No sign-up, everything runs in your browser." />
+  <meta property="og:url" content="https://shyamkotnana.com/tools/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Free tools by Shyamkiran Kotnana",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "url": "https://shyamkotnana.com/tools/sample-size/", "name": "Sample Size, Margin of Error & Quota Planner"},
+      {"@type": "ListItem", "position": 2, "url": "https://shyamkotnana.com/tools/sig-test/", "name": "Significance Test Calculator for Survey Crosstabs"},
+      {"@type": "ListItem", "position": 3, "url": "https://shyamkotnana.com/tools/income-tax-calculator/", "name": "Income Tax Calculator 2026-27: Old vs New Regime"},
+      {"@type": "ListItem", "position": 4, "url": "https://shyamkotnana.com/tools/8th-pay-commission/", "name": "8th Pay Commission Salary & Arrears Calculator"}
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #111318; --muted: #4a5160; --border: #e4e6ea;
+      --card: #ffffff; --soft: #f7f7f8; --accent: #4f46e5; --accent-soft: #eef0ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0f14; --fg: #e8eaf0; --muted: #a3aab8; --border: #262a33;
+        --card: #13161d; --soft: #181c24; --accent: #8b85ff; --accent-soft: #1f1d3d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header.site { border-bottom: 1px solid var(--border); }
+    header.site .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    header.site a { color: var(--fg); text-decoration: none; font-weight: 600; }
+    header.site nav a { font-weight: 400; color: var(--muted); }
+    main.wrap { padding: 40px 20px 24px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 12px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      display: block; padding: 20px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card); color: var(--fg); text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      transition: border-color .15s ease;
+    }
+    a.card:hover { border-color: var(--accent); }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .card.soon { background: var(--soft); }
+    .tag { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
+    .note { margin-top: 40px; padding: 16px 20px; border-radius: 12px; background: var(--soft); color: var(--muted); font-size: .95rem; }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 20px 0 32px; color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a href="/">Shyam Kotnana</a>
+      <nav><a href="/tools/" aria-current="page">Tools</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Free tools</h1>
+    <p class="lead">Small, private calculators for market researchers and salaried Indians. No sign-up and no tracking. Everything runs in your browser, and the code is open source.</p>
+
+    <h2>Market research</h2>
+    <div class="grid">
+      <a class="card" href="/tools/sample-size/">
+        <h3>Sample Size, Margin of Error &amp; Quota Planner</h3>
+        <p>Completes needed for a target margin of error, subgroup MOE, quota splits by city or NCCS, Kish weighting efficiency and CSV export.</p>
+      </a>
+      <a class="card" href="/tools/sig-test/">
+        <h3>Significance Test Calculator for Crosstabs</h3>
+        <p>Compare two percentages or two means, or paste a banner row to get A/B/C sig letters at 90% and 95%.</p>
+      </a>
+      <div class="card soon">
+        <span class="tag">Coming soon</span>
+        <h3>NCCS &amp; ISEC Classifier</h3>
+        <p>Classify a household into NCCS and ISEC grades from screener answers.</p>
+      </div>
+    </div>
+
+    <h2>Money</h2>
+    <div class="grid">
+      <a class="card" href="/tools/income-tax-calculator/">
+        <h3>Income Tax Calculator 2026-27: Old vs New Regime</h3>
+        <p>Side-by-side tax with rebate, marginal relief, surcharge and cess, plus the deductions you'd need for the old regime to win.</p>
+      </a>
+      <a class="card" href="/tools/8th-pay-commission/">
+        <h3>8th Pay Commission Salary &amp; Arrears Calculator</h3>
+        <p>New basic and gross pay under different fitment factors, with month-wise arrears from January 2026.</p>
+      </a>
+    </div>
+
+    <h2>Just for fun</h2>
+    <div class="grid">
+      <div class="card soon">
+        <span class="tag">Coming soon</span>
+        <h3>What to Watch Tonight</h3>
+        <p>Pick a mood, language and runtime and get a film streaming in India.</p>
+      </div>
+    </div>
+
+    <p class="note">These tools give estimates for planning. They are not tax, legal or financial advice. Found a bug or want a tool? The source is on <a href="https://github.com/shyamkirankotnana/shyamkotnana.com/tree/main/tools">GitHub</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Shyamkiran Kotnana &middot; Free and open source (MIT)</span>
+      <span><a href="/">Home</a> &middot; <a href="/tools/">Tools</a></span>
+    </div>
+  </footer>
+</body>
+</html>
