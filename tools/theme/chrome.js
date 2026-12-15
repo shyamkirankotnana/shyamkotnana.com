@@ -124,6 +124,15 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   window.addEventListener("resize", function () { if (window.innerWidth > 1000) setOpen(false); });
 
+  // How far down the site's bars reach right now: the menu while it is showing, the breadcrumb bar while it
+  // is still on screen. skin.css uses this (--sk-clear) to keep a tool's floating parts (side panel, toasts,
+  // sticky result card) clear of the bars.
+  function setClear() {
+    var nav = header.classList.contains("is-away") ? 0 : header.offsetHeight;
+    var bar = crumb.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty("--sk-clear", Math.round(Math.max(nav, bar, 0)) + "px");
+  }
+
   // The header slides away while you scroll down, so the tool has the whole screen, and returns as soon as
   // you scroll up.
   var lastY = window.scrollY, ticking = false;
@@ -135,7 +144,11 @@
       if (!open && y > 160 && y > lastY + 4) header.classList.add("is-away");
       else if (y < lastY - 4 || y <= 160) header.classList.remove("is-away");
       lastY = y; ticking = false;
+      setClear();
     });
   }, { passive: true });
-  header.addEventListener("focusin", function () { header.classList.remove("is-away"); });
+  header.addEventListener("focusin", function () { header.classList.remove("is-away"); setClear(); });
+  window.addEventListener("resize", setClear);
+  window.addEventListener("load", setClear);
+  setClear();
 })();
