@@ -64,9 +64,9 @@
   --body: "Geist", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Geist", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  /* no sunset skies, no halftone dots */
-  --sky-gradient: none;
-  --sunset-sky: none;
+  /* no sunset skies (whatever was painted with one becomes a plain black band), no halftone dots */
+  --sky-gradient: linear-gradient(#0a0a0a, #0a0a0a);
+  --sunset-sky: linear-gradient(#0a0a0a, #0a0a0a);
   --halftone: none;
 }
 
@@ -139,6 +139,8 @@ html[data-tool="world-radio"] .toast, html[data-tool="income-tax-calculator"] .l
 
 /* World Radio: the tags of the station that is playing sit on its black row */
 html[data-tool="world-radio"][data-tool][data-tool][data-tool] .station.is-current .tag { background: transparent !important; border-color: currentColor !important; }
+/* World Radio: passport stamps were inked in six colours; one black ink now */
+html[data-tool="world-radio"] .stamp { --stamp: #0a0a0a !important; }
 
 /* Local Radar: the story band fills the screen while its three cards arrive; the two hero buttons were left
    40px low by the tool's own entrance animation; the station list opens above the button under it */
@@ -148,6 +150,16 @@ html[data-tool="world-radio"][data-tool][data-tool][data-tool] .station.is-curre
 }
 html[data-tool="mumbai-local"] .hero-copy > :is(.arcade-btn, .ghost-btn) { transform: none !important; }
 html[data-tool="mumbai-local"] .hero-copy > .search { z-index: 5; }
+/* Local Radar: on the black "Where's my train?" band the chosen tab is the light one */
+html[data-tool="mumbai-local"][data-tool][data-tool][data-tool] .radar-shell .seg-btn { background: transparent !important; color: #f3f2ee !important; border: 1px solid rgba(243, 242, 238, 0.4) !important; }
+html[data-tool="mumbai-local"][data-tool][data-tool][data-tool] .radar-shell .seg-btn[aria-selected="true"] { background: #f3f2ee !important; color: #0a0a0a !important; border-color: #f3f2ee !important; }
+html[data-tool="mumbai-local"] .radar-shell .seg-btn .dot { border-color: currentColor !important; }
+/* Local Radar: "My card" slots. Empty ones are grey dashes, collected ones solid black */
+html[data-tool="mumbai-local"][data-tool][data-tool] .album-slot { color: #6b6b6b !important; border-color: #9a9a9a !important; transform: none !important; }
+html[data-tool="mumbai-local"][data-tool][data-tool] .album-slot.got { background: #0a0a0a !important; color: #f3f2ee !important; border: 1px solid #0a0a0a !important; }
+/* Local Radar: railway line names were told apart by colour; they are plain black labels now */
+html[data-tool="mumbai-local"][data-tool][data-tool] .stamp { background: #f3f2ee !important; color: #0a0a0a !important; border-color: #0a0a0a !important; }
+html[data-tool="mumbai-local"][data-tool][data-tool] .line-badge { background: #0a0a0a !important; color: #f3f2ee !important; border: 1px solid #f3f2ee !important; transform: none !important; }
 
 /* Ruthuvulu: its page title is a small label above the season line, not a headline */
 html[data-tool="ruthuvulu"] h1.hero__kicker { font-size: 0.8125rem !important; line-height: 1.5 !important; letter-spacing: 0.12em !important; padding: 6px 12px !important; }
