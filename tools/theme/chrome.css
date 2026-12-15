@@ -1,0 +1,90 @@
+/* shyamkotnana.com header, breadcrumb and footer for the pages under /tools/ (added by chrome.js).
+   Black and white, Geist and Geist Mono: the same look as the home page.
+   Every tool page loads this file. The tools themselves are restyled by skin.css, which imports it. */
+
+@font-face { font-family: "Geist"; src: url("/tools/theme/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/tools/theme/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --sk-ink: #0a0a0a;
+  --sk-ink-2: #141414;
+  --sk-line-dark: #262626;
+  --sk-paper: #f3f2ee;
+  --sk-white: #ffffff;
+  --sk-line-light: #d6d4cd;
+  --sk-grey: #8b8b8b;
+  --sk-grey-dark: #5e5e5e;
+  --sk-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --sk-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sk-pad: clamp(1.25rem, 4vw, 3rem);
+  --sk-max: 1440px;
+  --sk-nav-h: 72px;
+  --sk-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.sk-locked { overflow: hidden; }
+.sk-wrap { width: 100%; max-width: var(--sk-max); margin: 0 auto; padding: 0 var(--sk-pad); box-sizing: border-box; }
+.sk-nav, .sk-nav *, .sk-menu, .sk-menu *, .sk-crumb, .sk-crumb *, .sk-footer, .sk-footer * { box-sizing: border-box; }
+.sk-mono { font-family: var(--sk-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+
+/* header: stays at the top, slides away while you scroll down a tool and comes back when you scroll up */
+.sk-nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; background: var(--sk-ink); color: var(--sk-paper); border-bottom: 1px solid var(--sk-line-dark); font-family: var(--sk-sans); line-height: 1.5; transition: transform 0.45s var(--sk-ease); }
+.sk-nav.is-away { transform: translateY(-101%); }
+.sk-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: var(--sk-nav-h); }
+.sk-brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; color: var(--sk-paper); text-decoration: none; font-weight: 500; letter-spacing: 0.1em; }
+.sk-brand-mark { display: grid; grid-template-columns: repeat(2, 6px); gap: 2px; }
+.sk-brand-mark i { width: 6px; height: 6px; background: currentColor; }
+.sk-brand-mark i:nth-child(2) { opacity: 0.35; }
+.sk-brand-mark i:nth-child(3) { opacity: 0.6; }
+.sk-links { display: flex; gap: 2rem; }
+.sk-links a { position: relative; padding: 0.5rem 0; color: var(--sk-paper); text-decoration: none; }
+.sk-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--sk-ease); }
+.sk-links a:hover::after, .sk-links a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+.sk-cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1.125rem; border: 1px solid currentColor; color: var(--sk-paper); text-decoration: none; transition: background 0.3s var(--sk-ease), color 0.3s var(--sk-ease); }
+.sk-cta:hover { background: var(--sk-paper); color: var(--sk-ink); }
+.sk-toggle { display: none; background: none; border: 0; color: var(--sk-paper); min-width: 64px; min-height: 44px; padding: 0 0 0 1rem; text-align: right; cursor: pointer; }
+
+.sk-menu { position: fixed; inset: 0; z-index: 999; background: var(--sk-ink); color: var(--sk-paper); padding: calc(var(--sk-nav-h) + 2rem) var(--sk-pad) 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; clip-path: inset(0 0 100% 0); transition: clip-path 0.6s var(--sk-ease), visibility 0s 0.6s; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; font-family: var(--sk-sans); }
+.sk-menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 0.6s var(--sk-ease); }
+.sk-menu ul { list-style: none; margin: 0; padding: 0; }
+.sk-menu ul a { display: flex; align-items: baseline; gap: 1rem; padding: 0.25rem 0; font-size: clamp(2.5rem, 12vw, 4.5rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.1; color: var(--sk-paper); text-decoration: none; }
+.sk-menu ul a span { color: var(--sk-grey); }
+.sk-menu-foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid var(--sk-line-dark); padding-top: 1.25rem; }
+.sk-menu-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sk-paper); text-decoration: none; }
+
+/* breadcrumb: Home / Tools / this tool, with the tool's own buttons on the right */
+.sk-crumb { background: var(--sk-ink); color: var(--sk-grey); border-bottom: 1px solid var(--sk-line-dark); font-family: var(--sk-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; }
+.sk-crumb .sk-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 48px; }
+.sk-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.5rem 0; }
+.sk-trail a { color: var(--sk-paper); text-decoration: none; padding: 0.5rem 0; }
+.sk-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sk-trail [aria-current] { color: var(--sk-grey); }
+.sk-crumb-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-left: auto; min-height: 2rem; padding: 0.4rem 0; }
+.sk-onpage { display: flex; gap: 1.5rem; }
+.sk-onpage a { color: var(--sk-paper); text-decoration: none; padding: 0.5rem 0; }
+.sk-onpage a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* footer */
+.sk-footer { background: var(--sk-ink); color: var(--sk-grey); border-top: 1px solid var(--sk-line-dark); padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.5rem; font-family: var(--sk-sans); font-size: 1rem; line-height: 1.5; text-align: left; }
+.sk-footer a { color: var(--sk-paper); text-decoration: none; }
+.sk-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sk-footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.sk-footer-name { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; color: var(--sk-paper); }
+.sk-footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.sk-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.sk-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: 1.25rem; border-top: 1px solid var(--sk-line-dark); }
+
+@media (max-width: 1000px) {
+  :root { --sk-nav-h: 64px; }
+  .sk-links, .sk-cta { display: none; }
+  .sk-toggle { display: block; }
+}
+@media (max-width: 700px) {
+  .sk-onpage, .sk-trail-root { display: none; }
+  .sk-crumb-extra { margin-left: 0; }
+  .sk-crumb-extra:empty, .sk-crumb-extra:has(.sk-onpage:only-child) { display: none; }
+}
+
+/* room for the fixed header */
+html { scroll-padding-top: 16px; }
+html.sk-chrome body { padding-top: var(--sk-nav-h); }
