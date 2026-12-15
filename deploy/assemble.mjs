@@ -1,7 +1,8 @@
 // Finishes a built site folder before it goes to GitHub Pages.
 // Usage: node deploy/assemble.mjs <site-folder> <origin>   e.g. node deploy/assemble.mjs _site https://shyamkotnana.com
-// It writes redirect pages for old addresses (deploy/redirects.json), copies deploy/pages/ and deploy/404.html,
-// then writes sitemap.xml, robots.txt and .nojekyll.
+// It gives every tool page the site's look (tools/theme/), writes redirect pages for old addresses
+// (deploy/redirects.json), copies deploy/pages/ and deploy/404.html, then writes sitemap.xml, robots.txt
+// and .nojekyll.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,35 @@ if (!out || !/^https:\/\/[a-z0-9.-]+$/.test(origin || '')) {
 }
 const here = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+// 0. Tool pages get the site's look. Every tools/<name>/index.html loads the black and white skin and the
+//    script that adds the site header, breadcrumb and footer (both in tools/theme/). Doing it here, at
+//    publish time, means a tool can be rebuilt from its own repo without losing the look.
+const toolsDir = path.join(out, 'tools');
+if (fs.existsSync(path.join(toolsDir, 'theme', 'skin.css'))) {
+  const THEME = '<!-- shyamkotnana.com look and site menu (tools/theme/) -->\n' +
+    '<link rel="stylesheet" href="/tools/theme/skin.css">\n<script defer src="/tools/theme/chrome.js"></script>\n';
+  const themed = [];
+  for (const name of fs.readdirSync(toolsDir).sort()) {
+    const file = path.join(toolsDir, name, 'index.html');
+    if (name === 'theme' || name === 'assets' || name.startsWith('_') || !fs.existsSync(file)) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    if (html.includes('/tools/theme/')) continue; // the page already asks for the theme itself
+    // The old display fonts (Bungee, Space Grotesk) are no longer used; other families (Telugu) stay.
+    html = html.replace(/[ \t]*<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?([^"]*)"[^>]*>\n?/g, (tag, query) => {
+      const keep = query.replace(/&amp;/g, '&').split('&').filter((part) => part.startsWith('family=') && !/^family=(Bungee|Space\+Grotesk)/.test(part));
+      return keep.length ? tag.replace(query, keep.join('&amp;') + '&amp;display=swap') : '';
+    });
+    if (!html.includes('fonts.googleapis.com/css2')) html = html.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '');
+    html = html.replace(/<html([^>]*)>/, (tag, attrs) => (/data-tool=/.test(attrs) ? tag : `<html${attrs} data-tool="${name}">`));
+    html = html.replace(/(<meta name="theme-color" content=")[^"]*(")/, '$1#0a0a0a$2');
+    if (!html.includes('</head>')) { console.log('no </head>, left as it is:', name); continue; }
+    html = html.replace('</head>', THEME + '</head>');
+    fs.writeFileSync(file, html);
+    themed.push(name);
+  }
+  console.log('tools given the site look:', themed.join(', ') || 'none');
+}
 
 // 1. Hand-made pages (old articles kept at their old addresses) and the 404 page.
 const pagesDir = path.join(here, 'pages');
