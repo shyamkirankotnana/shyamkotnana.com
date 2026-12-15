@@ -14,3 +14,10 @@ once a day at 01:23 UTC (to pick up home page changes), and by hand from the Act
 
 The old static pages in the repo root (index.html, about.html, expertise.html, projects.html,
 training.html, css/, js/) are no longer published; their addresses redirect into the new home page.
+
+## deploy/pages/madchatter.in/
+
+A website design concept prepared for Madchatter Brand Solutions (pitch, December 2026), served at
+`/madchatter.in/`. Static HTML with GSAP, ScrollTrigger, SplitText and Lenis in `assets/vendor/`.
+Every page is `noindex`, carries a "Concept by Digitalveda" label, and loads Madchatter's own images
+from madchatter.in (nothing of theirs is stored in this repo). Remove the folder when the pitch is over.
