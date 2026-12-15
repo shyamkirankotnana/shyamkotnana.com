@@ -90,6 +90,21 @@
       tl.to(photo, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power4.inOut' }, 0.3);
       gsap.to(photo.querySelector('img'), { yPercent: -12, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } });
     }
+    /* the logo writes itself in behind the headline, then drifts with the pointer and the scroll */
+    var mark = document.querySelector('.logo-mark');
+    if (mark) {
+      tl.to(mark, { clipPath: 'inset(0 0% 0 0)', duration: 1.9, ease: 'power2.inOut' }, 0.1);
+      gsap.to(mark, { yPercent: -45, scale: 1.12, opacity: 0, ease: 'none', scrollTrigger: { trigger: mark.parentNode, start: 'top top', end: 'bottom 35%', scrub: true } });
+      if (window.matchMedia('(pointer: fine)').matches) {
+        var mx = gsap.quickTo(mark, 'x', { duration: 1.2, ease: 'power3.out' });
+        var my = gsap.quickTo(mark, 'y', { duration: 1.2, ease: 'power3.out' });
+        window.addEventListener('pointermove', function (e) {
+          mx((e.clientX / window.innerWidth - 0.5) * -46);
+          my((e.clientY / window.innerHeight - 0.5) * -28);
+        }, { passive: true });
+      }
+    }
+    if (photo) tl.from(photo.querySelector('img'), { scale: 1.22, duration: 1.8, ease: 'power3.out' }, 0.3);
     gsap.to('.glow', { xPercent: 8, yPercent: 10, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true });
     gsap.to('.glow.b', { xPercent: -10, yPercent: -6, duration: 11, ease: 'sine.inOut', repeat: -1, yoyo: true });
   }
@@ -165,6 +180,136 @@
     });
   }
 
+  /* ---------- a soft glow that follows the pointer across every section ---------- */
+  function pointerGlow() {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    var g = document.createElement('div');
+    g.className = 'pglow';
+    document.body.appendChild(g);
+    var gx = gsap.quickTo(g, 'x', { duration: 0.9, ease: 'power3.out' });
+    var gy = gsap.quickTo(g, 'y', { duration: 0.9, ease: 'power3.out' });
+    var shown = false;
+    window.addEventListener('pointermove', function (e) {
+      gx(e.clientX); gy(e.clientY);
+      if (!shown) { shown = true; gsap.to(g, { opacity: 1, duration: 0.8 }); }
+    }, { passive: true });
+  }
+
+  /* ---------- the thread ----------
+     PR is about relations, so one line starts at the Madchatter logo and links every section:
+     it runs down one side, crosses over where two sections meet, and lights a node as it arrives. */
+  var thread = null;
+  function buildThread() {
+    var main = document.getElementById('main');
+    if (!main) return;
+    if (thread && thread.svg.parentNode) thread.svg.parentNode.removeChild(thread.svg);
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = document.documentElement.clientWidth;
+    var H = document.documentElement.scrollHeight;
+    var ref = document.querySelector('main .wrap');
+    var cl = 24;
+    if (ref) { var rr = ref.getBoundingClientRect(); cl = rr.left + parseFloat(getComputedStyle(ref).paddingLeft); }
+    var gl = Math.max(9, Math.min(cl / 2, 70));
+    var gr = W - gl;
+
+    /* blocks = the page's sections, top to bottom; short strips are merged into their neighbour */
+    var blocks = [];
+    Array.prototype.forEach.call(main.children, function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height < 4 || getComputedStyle(el).position === 'fixed') return;
+      var top = r.top + window.scrollY;
+      var target = el.classList.contains('pin-spacer') ? (el.firstElementChild || el) : el;
+      if (blocks.length && (r.height < 320 || blocks[blocks.length - 1].h < 320)) { blocks[blocks.length - 1].h += r.height; return; }
+      blocks.push({ el: target, top: top, h: r.height });
+    });
+    if (blocks.length < 2) return;
+    var footer = document.querySelector('.ftr');
+    var endY = footer ? footer.getBoundingClientRect().top + window.scrollY : H - 200;
+
+    var rad = Math.min(28, gl * 0.9);
+    var logo = document.querySelector('.hdr .logo img');
+    var lx = logo ? logo.getBoundingClientRect().left + 30 : cl;
+    var startY = (document.querySelector('.hdr') || { offsetHeight: 84 }).offsetHeight + 6;
+    var d = 'M' + lx + ',' + startY + ' Q' + gl + ',' + startY + ' ' + gl + ',' + (startY + 60);
+    var side = 0, x = gl, nodes = [];
+    for (var i = 1; i < blocks.length; i++) {
+      var y = Math.round(blocks[i].top);
+      var nx = side ? gl : gr, dir = side ? -1 : 1;
+      d += ' L' + x + ',' + (y - rad) + ' Q' + x + ',' + y + ' ' + (x + dir * rad) + ',' + y;
+      d += ' L' + (nx - dir * rad) + ',' + y + ' Q' + nx + ',' + y + ' ' + nx + ',' + (y + rad);
+      nodes.push({ x: nx, y: y + rad + 26, el: blocks[i].el });
+      x = nx; side = side ? 0 : 1;
+    }
+    d += ' L' + x + ',' + (endY - 40);
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'thread');
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.height = H + 'px';
+    var cols = ['#f6c445', '#f08a3c', '#e8457c', '#8b4fe0'];
+    var stops = '';
+    var reps = Math.max(2, Math.round(H / 1400));
+    for (var k = 0; k <= reps * 3; k++) stops += '<stop offset="' + (k / (reps * 3)) + '" stop-color="' + cols[k % 4 === 3 ? 3 : k % 4] + '"/>';
+    svg.innerHTML = '<defs><linearGradient id="thr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' + stops + '</linearGradient></defs>' +
+      '<path class="base" d="' + d + '"/><path class="draw" stroke="url(#thr)" d="' + d + '"/>';
+    document.body.appendChild(svg);
+    var path = svg.querySelector('.draw');
+    var total = path.getTotalLength();
+    path.style.strokeDasharray = total;
+    path.style.strokeDashoffset = total;
+
+    /* sample the path so a scroll position can be turned into a length along it */
+    var N = Math.min(1400, Math.max(300, Math.round(total / 12))), ys = [], ls = [];
+    for (var s2 = 0; s2 <= N; s2++) { var l = total * s2 / N; ys.push(path.getPointAtLength(l).y); ls.push(l); }
+    function lenAtY(yv) {
+      var lo = 0, hi = N;
+      if (yv <= ys[0]) return 0;
+      if (yv >= ys[N]) return total;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (ys[mid] < yv) lo = mid + 1; else hi = mid; }
+      /* when the line is crossing sideways many samples share one y: jump to the end of the crossing */
+      while (lo < N && ys[lo + 1] - ys[lo] < 0.5) lo++;
+      return ls[lo];
+    }
+    nodes.forEach(function (n) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'node'); c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', 5);
+      svg.appendChild(c); n.c = c; n.len = lenAtY(n.y);
+    });
+    var tip = document.createElementNS(NS, 'circle');
+    tip.setAttribute('class', 'tip'); tip.setAttribute('r', 5);
+    svg.appendChild(tip);
+
+    var state = { len: thread ? Math.min(thread.state.len, total) : 0 };
+    function render() {
+      path.style.strokeDashoffset = total - state.len;
+      var p = path.getPointAtLength(state.len);
+      tip.setAttribute('cx', p.x); tip.setAttribute('cy', p.y);
+      for (var j = 0; j < nodes.length; j++) {
+        var on = state.len >= nodes[j].len - 2;
+        if (on !== nodes[j].on) {
+          nodes[j].on = on;
+          nodes[j].c.setAttribute('class', on ? 'node on' : 'node');
+          nodes[j].c.setAttribute('r', on ? 7 : 5);
+          if (nodes[j].el) nodes[j].el.classList.toggle('thread-in', on);
+        }
+      }
+    }
+    var to = gsap.quickTo(state, 'len', { duration: 0.85, ease: 'power3.out', onUpdate: render });
+    function update() { to(lenAtY(window.scrollY + window.innerHeight * 0.58)); }
+    thread = { svg: svg, state: state, update: update };
+    render(); update();
+  }
+  var threadTimer = null;
+  function threadSoon() { clearTimeout(threadTimer); threadTimer = setTimeout(buildThread, 180); }
+  function startThread() {
+    buildThread();
+    window.addEventListener('scroll', function () { if (thread) thread.update(); }, { passive: true });
+    ScrollTrigger.addEventListener('refresh', threadSoon);
+    window.addEventListener('load', threadSoon);
+  }
+
   /* ---------- page wipe between pages ---------- */
   var wipe = document.querySelector('.wipe');
   function leaveTo(url) {
@@ -187,11 +332,14 @@
   /* ---------- start ---------- */
   function start() {
     scrollMotion();
+    pointerGlow();
+    startThread();
     var loader = document.querySelector('.loader');
     var first = root.classList.contains('first-visit') && loader;
     var tl = gsap.timeline({ onComplete: function () { ScrollTrigger.refresh(); } });
     if (first) {
-      tl.to('.loader .bar', { scaleX: 1, duration: 0.9, ease: 'power2.inOut' })
+      tl.to('.loader img', { clipPath: 'inset(0 0% 0 0)', duration: 1.0, ease: 'power2.inOut' })
+        .to('.loader .bar', { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, 0)
         .to(loader, { yPercent: -100, duration: 0.7, ease: 'power4.inOut' })
         .set(loader, { display: 'none' })
         .add(function () { root.classList.remove('first-visit', 'is-loading'); intro(); }, '-=0.35');
