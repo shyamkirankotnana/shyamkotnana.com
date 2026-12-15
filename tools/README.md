@@ -1,7 +1,11 @@
 # Free tools on shyamkotnana.com
 
-Small, playful browser tools that live at `https://shyamkotnana.com/tools/<name>/`.
+Small browser tools that live at `https://shyamkotnana.com/tools/<name>/`.
 Everything runs in the browser: no account, no database, no tracking.
+
+On the published site every tool is shown in the site's black and white look, with the site menu on top.
+That is done at publish time by the files in [`theme/`](theme/); see `deploy/README.md`. The tool folders
+here keep their original code and colours.
 
 | Folder | Tool | Source repo | Self-test |
 | --- | --- | --- | --- |
