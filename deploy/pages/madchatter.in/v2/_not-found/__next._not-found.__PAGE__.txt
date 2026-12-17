@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"static/chunks/c15bf2b0-c080c4e45c5fb392.js"
+3:"static/chunks/500-4af1453abe7ff604.js"
+4:"static/chunks/270-79a220fe43b44171.js"
+5:"static/chunks/243-2ab0927de772389f.js"
+6:"static/chunks/app/layout-010414a6ed82c0e4.js"
+7:I[45,["592","$2","500","$3","270","$4","243","$5","177","$6"],"default"]
+8:I[9796,["592","$2","500","$3","270","$4","243","$5","177","$6"],"default"]
+9:I[7121,[],""]
+a:"static/chunks/app/template-dba2b5ade2d79ff5.js"
+b:I[7860,["592","$2","500","$3","270","$4","397","$a"],"default"]
+c:I[4581,[],""]
+d:"static/chunks/app/page-6fb6ef3d6b3f7e80.js"
+e:I[8500,["592","$2","500","$3","270","$4","243","$5","974","$d"],""]
+15:I[484,[],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+:HL["/madchatter.in/v2/_next/static/css/89b40b5a99a10c46.css","style"]
+10:X
+13:X
+13:C
+14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"main","className":"nf","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":["This page is ",["$","span",null,{"className":"grad","children":"off the record"}]]}],["$","p",null,{"className":"lead","style":{"margin":"0 auto 30px"},"children":"It doesn’t exist in this concept yet."}],["$","$Le",null,{"className":"btn btn-grad","href":"/","children":["Back to the home page ",["$","span",null,{"className":"arr","children":"→"}]]}]]}]}],null,["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$10"}}]]
+11:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$Lc",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/madchatter.in/v2/_next/static/css/89b40b5a99a10c46.css","precedence":"next"}]],["$","html",null,{"lang":"en-IN","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('js-late')},3000)"}}],["$","link",null,{"rel":"preconnect","href":"https://madchatter.in"}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L7",null,{"children":[["$","$L8",null,{}],["$","$L9",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{"children":["$","$Lc",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","main",null,{"id":"main","className":"nf","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":["This page is ",["$","span",null,{"className":"grad","children":"off the record"}]]}],["$","p",null,{"className":"lead","style":{"margin":"0 auto 30px"},"children":"It doesn’t exist in this concept yet."}],["$","$Le",null,{"className":"btn btn-grad","href":"/","children":["Back to the home page ",["$","span",null,{"className":"arr","children":"→"}]]}]]}]}],[]]}]]}],["$","div",null,{"className":"concept","style":{"viewTransitionName":"concept-badge"},"children":[["$","i",null,{}],["$","span",null,{"children":"Concept by Digitalveda · not the official site"}]]}]]}]]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0d0d0d"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Madchatter concept"}],["$","meta","1",{"name":"description","content":"A website concept for Madchatter Brand Solutions: India’s PR and branding agency for B2B, fintech, AI, deep-tech and high-growth startups."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow, nocache"}],["$","meta","3",{"property":"og:title","content":"Madchatter website concept by Digitalveda"}],["$","meta","4",{"property":"og:description","content":"India’s PR agency for fintech, B2B and deep-tech brands. A design concept, not the official site."}],["$","meta","5",{"property":"og:image","content":"https://madchatter.in/wp-content/uploads/2026/03/DSCF8798-1536x1024.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Madchatter website concept by Digitalveda"}],["$","meta","9",{"name":"twitter:description","content":"India’s PR agency for fintech, B2B and deep-tech brands. A design concept, not the official site."}],["$","meta","10",{"name":"twitter:image","content":"https://madchatter.in/wp-content/uploads/2026/03/DSCF8798-1536x1024.jpg"}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$10"}},"u":"$@1e","b":"f1lKP6L-pBI16gx4pDzyA"}
+17:null
+10:300
+1e:true
+10:C
+12:"$undefined"
+f:"$undefined"
+1d:"$undefined"
+18:"$undefined"

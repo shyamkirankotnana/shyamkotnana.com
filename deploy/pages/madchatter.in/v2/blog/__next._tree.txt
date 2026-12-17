@@ -1,0 +1,4 @@
+:HL["/madchatter.in/v2/_next/static/css/89b40b5a99a10c46.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"blog","h":96,"c":"$Q2"}]]
+0:{"b":"f1lKP6L-pBI16gx4pDzyA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
