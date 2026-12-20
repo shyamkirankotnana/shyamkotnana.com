@@ -1,3 +1,3 @@
-:HL["/madchatter.in/v2/_next/static/css/31e0a9cc0bba54c9.css","style"]
+:HL["/madchatter.in/v2/_next/static/css/68e2f7095e1dc5ff.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"lNdPlxSTChb3mnrMbT-Gk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"49XaYE5cnS-9wzMWHTMyE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
