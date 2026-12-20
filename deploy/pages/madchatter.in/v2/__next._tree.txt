@@ -1,3 +1,4 @@
-:HL["/madchatter.in/v2/_next/static/css/e1b629a17cc4f5d2.css","style"]
+:HL["/madchatter.in/v2/_next/static/css/daab23ef279fda23.css","style"]
+:HL["/madchatter.in/v2/_next/static/css/e1c0e6046079c9be.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"atNd7P1I5VugPQ40xrq96","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Yp2RDvA6Ig876rmfKKJm2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
