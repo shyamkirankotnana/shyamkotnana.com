@@ -1,5 +1,5 @@
-:HL["/madchatter.in/v2/_next/static/css/7099b991d660553d.css","style"]
+:HL["/madchatter.in/v2/_next/static/css/31e0a9cc0bba54c9.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"rang-de","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
-0:{"b":"K2jJmFBBj4OXbSNHhmmte","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"lNdPlxSTChb3mnrMbT-Gk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
